@@ -1549,7 +1549,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
  .win-word{font-size:clamp(34px,calc(15 * var(--u-vw)),92px)}
 }
 
-/* ===== 0.46.24: свайп окна идей без нативного снапа, панель не ездит вбок, плавные ползунки, карточки идей ===== */
+/* ===== 0.46.25: свайп окна идей без нативного снапа, панель не ездит вбок, плавные ползунки, карточки идей ===== */
 @media (pointer:coarse) and (max-width:700px){.ex-item::after{top:62px!important}}
 .sidebar{overflow-x:hidden!important;overscroll-behavior-x:none;touch-action:pan-y}
 .sidebar .field,.sidebar section,.finale-field,.finale-row{min-width:0;max-width:100%}
@@ -1568,7 +1568,7 @@ input[type=range][data-smooth]:active::-moz-range-thumb{transform:scale(1.28)}
 
 
 
-/* ===== 0.46.24: кнопка Тагун и ободок — в стиле наших кнопок: тёмное стекло, тонкая зелёная кромка, верхний глянец, свечение снизу ===== */
+/* ===== 0.46.25: кнопка Тагун и ободок — в стиле наших кнопок: тёмное стекло, тонкая зелёная кромка, верхний глянец, свечение снизу ===== */
 .hub{border:calc(2px*var(--hu,1)) solid rgb(var(--c-5b8c49));background:radial-gradient(circle at 34% 24%,rgb(var(--c-354b35)) 0,rgb(var(--c-17271b)) 48%,rgb(var(--c-09110c)) 100%);animation:none}
 .hub::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
  background:linear-gradient(180deg,rgb(255 255 255 / .11) 0,rgb(255 255 255 / .035) 30%,rgb(255 255 255 / .01) 49%,rgb(0 0 0 / 0) 50%,rgb(0 0 0 / .24) 100%),
@@ -1580,10 +1580,10 @@ input[type=range][data-smooth]:active::-moz-range-thumb{transform:scale(1.28)}
 .hub.dead{border-color:rgb(var(--c-3a463c))!important}
 .hub.dead::after{opacity:.3}
 
-/* ===== 0.46.24: свет на ободке не вращается — убрана бегущая по кругу полоса при прокрутке ===== */
+/* ===== 0.46.25: свет на ободке не вращается — убрана бегущая по кругу полоса при прокрутке ===== */
 .wheel-stage.spinning:after{display:none!important;animation:none!important}
 
-/* ===== 0.46.24: плашка «ранний доступ» над шапкой + карточка ===== */
+/* ===== 0.46.25: плашка «ранний доступ» над шапкой + карточка ===== */
 :root{--eab:28px}
 body{margin-top:var(--eab)}
 header{top:var(--eab)}
@@ -1612,11 +1612,11 @@ body.lang-ar .ea-card,body.lang-ar .ea-bar{direction:rtl}
 body.lang-ar .ea-more::after{content:" ‹"}
 @media(min-width:1181px){.sidebar{top:calc(144px + var(--eab));height:calc(calc(100 * var(--u-vh)) - 164px - var(--eab));max-height:calc(calc(100 * var(--u-vh)) - 164px - var(--eab))}}
 
-/* ===== 0.46.24: в установленном приложении (PWA / «На экран Домой») лишние кнопки скрыты ===== */
+/* ===== 0.46.25: в установленном приложении (PWA / «На экран Домой») лишние кнопки скрыты ===== */
 @media (display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui){#fullscreenBtn,#exportBtn,#importBtn,#fullBtnSide,#expBtnSide,#impBtnSide{display:none!important}}
 html.tw-standalone #fullscreenBtn,html.tw-standalone #exportBtn,html.tw-standalone #importBtn,html.tw-standalone #fullBtnSide,html.tw-standalone #expBtnSide,html.tw-standalone #impBtnSide{display:none!important}
 
-/* ===== 0.46.24: единицы окна (vh/vw/vmin) учитывают авто-масштаб ===== */
+/* ===== 0.46.25: единицы окна (vh/vw/vmin) учитывают авто-масштаб ===== */
 :root{--u-vh:1vh;--u-svh:1vh;--u-dvh:1vh;--u-lvh:1vh;--u-vw:1vw;--u-vmin:1vmin;--u-vmax:1vmax}
 @supports (height:1svh){:root{--u-svh:1svh}}
 @supports (height:1dvh){:root{--u-dvh:1dvh}}
@@ -1803,7 +1803,7 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.46.24</span><span>Все данные хранятся локально в браузере. Делай резервные копии через экспорт.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.46.25</span><span>Все данные хранятся локально в браузере. Делай резервные копии через экспорт.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3100,7 +3100,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.46.24';
+const BUILD='0.46.25';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -8544,5 +8544,28 @@ function mxCapMs(){const r=window.__rcap;return(r===undefined||r===null)?(window
 try{const _sa=()=>{let on=navigator.standalone===true;['standalone','fullscreen','minimal-ui'].forEach(m=>{try{if(matchMedia('(display-mode: '+m+')').matches)on=true}catch(e){}});document.documentElement.classList.toggle('tw-standalone',on)};_sa();['standalone','fullscreen'].forEach(m=>{try{matchMedia('(display-mode: '+m+')').addEventListener('change',_sa)}catch(e){}})}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})})}</script>
+<script>/* 0.46.25: iPhone — настоящий щелчок Taptic Engine от касания пальцем (iOS 26.5+ принимает только живое касание по переключателю) */
+(function(){try{
+const ua=navigator.userAgent||'';
+if(!/iPhone/i.test(ua)||navigator.vibrate)return;
+if(/tgWebApp/i.test(location.hash+location.search)||window.TelegramWebviewProxy)return;
+const inputs=[];
+function mk(btn){
+ if(btn.querySelector(':scope>label.twtick'))return;
+ if(getComputedStyle(btn).position==='static')btn.style.position='relative';
+ const l=document.createElement('label');l.className='twtick';l.setAttribute('aria-hidden','true');
+ l.style.cssText='position:absolute;inset:0;border-radius:inherit;margin:0;padding:0;opacity:.011;overflow:hidden;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation';
+ const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;
+ i.style.cssText='position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.011';
+ i.addEventListener('click',e=>e.stopPropagation());
+ l.appendChild(i);btn.appendChild(l);inputs.push(i);
+}
+function on(){try{return !(state&&state.settings&&state.settings.haptics===false)}catch(e){return true}}
+function scan(){document.querySelectorAll('button').forEach(b=>{if(!b.closest('.modal-card')||true)mk(b)})}
+document.addEventListener('touchstart',()=>{const o=on();inputs.forEach(i=>{i.disabled=!o})},{capture:true,passive:true});
+const go=()=>{scan();try{new MutationObserver(()=>scan()).observe(document.body,{childList:true,subtree:true})}catch(e){}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+}catch(e){}})();
+</script>
 </body>
 </html>
