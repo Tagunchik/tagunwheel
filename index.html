@@ -1549,7 +1549,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
  .win-word{font-size:clamp(34px,calc(15 * var(--u-vw)),92px)}
 }
 
-/* ===== 0.46.27: свайп окна идей без нативного снапа, панель не ездит вбок, плавные ползунки, карточки идей ===== */
+/* ===== 0.46.29: свайп окна идей без нативного снапа, панель не ездит вбок, плавные ползунки, карточки идей ===== */
 @media (pointer:coarse) and (max-width:700px){.ex-item::after{top:62px!important}}
 .sidebar{overflow-x:hidden!important;overscroll-behavior-x:none;touch-action:pan-y}
 .sidebar .field,.sidebar section,.finale-field,.finale-row{min-width:0;max-width:100%}
@@ -1568,7 +1568,7 @@ input[type=range][data-smooth]:active::-moz-range-thumb{transform:scale(1.28)}
 
 
 
-/* ===== 0.46.27: кнопка Тагун и ободок — в стиле наших кнопок: тёмное стекло, тонкая зелёная кромка, верхний глянец, свечение снизу ===== */
+/* ===== 0.46.29: кнопка Тагун и ободок — в стиле наших кнопок: тёмное стекло, тонкая зелёная кромка, верхний глянец, свечение снизу ===== */
 .hub{border:calc(2px*var(--hu,1)) solid rgb(var(--c-5b8c49));background:radial-gradient(circle at 34% 24%,rgb(var(--c-354b35)) 0,rgb(var(--c-17271b)) 48%,rgb(var(--c-09110c)) 100%);animation:none}
 .hub::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
  background:linear-gradient(180deg,rgb(255 255 255 / .11) 0,rgb(255 255 255 / .035) 30%,rgb(255 255 255 / .01) 49%,rgb(0 0 0 / 0) 50%,rgb(0 0 0 / .24) 100%),
@@ -1580,10 +1580,10 @@ input[type=range][data-smooth]:active::-moz-range-thumb{transform:scale(1.28)}
 .hub.dead{border-color:rgb(var(--c-3a463c))!important}
 .hub.dead::after{opacity:.3}
 
-/* ===== 0.46.27: свет на ободке не вращается — убрана бегущая по кругу полоса при прокрутке ===== */
+/* ===== 0.46.29: свет на ободке не вращается — убрана бегущая по кругу полоса при прокрутке ===== */
 .wheel-stage.spinning:after{display:none!important;animation:none!important}
 
-/* ===== 0.46.27: плашка «ранний доступ» над шапкой + карточка ===== */
+/* ===== 0.46.29: плашка «ранний доступ» над шапкой + карточка ===== */
 :root{--eab:28px}
 body{margin-top:var(--eab)}
 header{top:var(--eab)}
@@ -1612,11 +1612,11 @@ body.lang-ar .ea-card,body.lang-ar .ea-bar{direction:rtl}
 body.lang-ar .ea-more::after{content:" ‹"}
 @media(min-width:1181px){.sidebar{top:calc(144px + var(--eab));height:calc(calc(100 * var(--u-vh)) - 164px - var(--eab));max-height:calc(calc(100 * var(--u-vh)) - 164px - var(--eab))}}
 
-/* ===== 0.46.27: в установленном приложении (PWA / «На экран Домой») лишние кнопки скрыты ===== */
+/* ===== 0.46.29: в установленном приложении (PWA / «На экран Домой») лишние кнопки скрыты ===== */
 @media (display-mode: standalone),(display-mode: fullscreen),(display-mode: minimal-ui){#fullscreenBtn,#exportBtn,#importBtn,#fullBtnSide,#expBtnSide,#impBtnSide{display:none!important}}
 html.tw-standalone #fullscreenBtn,html.tw-standalone #exportBtn,html.tw-standalone #importBtn,html.tw-standalone #fullBtnSide,html.tw-standalone #expBtnSide,html.tw-standalone #impBtnSide{display:none!important}
 
-/* ===== 0.46.27: единицы окна (vh/vw/vmin) учитывают авто-масштаб ===== */
+/* ===== 0.46.29: единицы окна (vh/vw/vmin) учитывают авто-масштаб ===== */
 :root{--u-vh:1vh;--u-svh:1vh;--u-dvh:1vh;--u-lvh:1vh;--u-vw:1vw;--u-vmin:1vmin;--u-vmax:1vmax}
 @supports (height:1svh){:root{--u-svh:1svh}}
 @supports (height:1dvh){:root{--u-dvh:1dvh}}
@@ -1628,6 +1628,7 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 </style>
 <script>function togglePanel(){var lay=document.getElementById('layout');if(!lay)return;lay.classList.toggle('collapsed');try{localStorage.setItem('tagunwheel.panel',JSON.stringify({w:360,c:lay.classList.contains('collapsed')}))}catch(e){}}</script>
 <style>html,body{overscroll-behavior-x:none}</style>
+<style>html.in-tg.tg-fs body{padding-top:var(--tg-top,0px);padding-bottom:var(--tg-bot,0px);box-sizing:border-box}html.in-tg.tg-fs .sidebar{top:calc(144px + var(--tg-top,0px))!important;height:calc(calc(100 * var(--u-vh)) - 164px - var(--tg-top,0px) - var(--tg-bot,0px))!important;max-height:calc(calc(100 * var(--u-vh)) - 164px - var(--tg-top,0px) - var(--tg-bot,0px))!important}</style>
 </head>
 <body>
 <div id="nojs" style="position:fixed;inset:0;z-index:100;background:#0c140f;color:#f4ffe4;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:Segoe UI,sans-serif">
@@ -1804,7 +1805,7 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.46.27</span><span>Все данные хранятся локально в браузере. Делай резервные копии через экспорт.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.46.29</span><span>Все данные хранятся локально в браузере. Делай резервные копии через экспорт.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -2209,7 +2210,7 @@ function changeLang(code,opts){
  if(!INTRO){LANG=next;try{localStorage.setItem('tagunwheel.lang',next)}catch(e){}
  try{i18nRefresh()}catch(e){console.warn(e)}
  ovScrollLive(ov)}
- else{/* 0.46.27: интерфейс открывается в первом кадре анимации, а не раньше */}
+ else{/* 0.46.29: интерфейс открывается в первом кадре анимации, а не раньше */}
  try{_i18nMO.disconnect()}catch(e){}
  /* надписи: настоящий текст «ебашится» символами, вёрстка зафиксирована построчно */
  mxPrewarm();
@@ -3097,11 +3098,22 @@ function tgSync(){
 function tgHaptic(k){try{const h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred(k||'light')}catch(e){}}
 if(IN_TG){
  document.documentElement.classList.add('in-tg');
- const go=()=>{try{const w=Telegram.WebApp;try{paintHapUI()}catch(e){}w.ready();w.expand();if(w.isVersionAtLeast&&w.isVersionAtLeast('7.7'))w.disableVerticalSwipes();tgSync()}catch(e){}};
+ const go=()=>{try{const w=Telegram.WebApp;try{paintHapUI()}catch(e){}w.ready();w.expand();if(w.isVersionAtLeast&&w.isVersionAtLeast('7.7'))w.disableVerticalSwipes();tgSync();
+  /* 0.46.29: полный экран в мини-приложении Telegram (Bot API 8.0+) на телефонах; отступы — по безопасным зонам */
+  try{
+   const de=document.documentElement,ph=/^(ios|android|android_x)$/.test(w.platform||'');
+   const ins=()=>{try{const a=w.safeAreaInset||{},c=w.contentSafeAreaInset||{};
+    de.style.setProperty('--tg-top',((a.top||0)+(c.top||0))+'px');de.style.setProperty('--tg-bot',((a.bottom||0)+(c.bottom||0))+'px');
+    de.classList.toggle('tg-fs',!!w.isFullscreen)}catch(e){}};
+   ['safeAreaChanged','contentSafeAreaChanged','fullscreenChanged'].forEach(ev=>{try{w.onEvent(ev,ins)}catch(e){}});
+   if(ph&&w.isVersionAtLeast&&w.isVersionAtLeast('8.0')&&w.requestFullscreen){try{w.requestFullscreen()}catch(e){}}
+   ins();setTimeout(ins,400);setTimeout(ins,1200);
+  }catch(e){}
+ }catch(e){}};
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.46.27';
+const BUILD='0.46.29';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -8545,7 +8557,7 @@ function mxCapMs(){const r=window.__rcap;return(r===undefined||r===null)?(window
 try{const _sa=()=>{let on=navigator.standalone===true;['standalone','fullscreen','minimal-ui'].forEach(m=>{try{if(matchMedia('(display-mode: '+m+')').matches)on=true}catch(e){}});document.documentElement.classList.toggle('tw-standalone',on)};_sa();['standalone','fullscreen'].forEach(m=>{try{matchMedia('(display-mode: '+m+')').addEventListener('change',_sa)}catch(e){}})}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})})}</script>
-<script>/* 0.46.27: iPhone — щелчок Taptic Engine от живого касания; клик по кнопке выполняется программно ровно один раз. Выключить: ?notick в адресе или localStorage tw_notick=1 */
+<script>/* 0.46.29: iPhone — щелчок Taptic Engine от живого касания; клик по кнопке выполняется программно ровно один раз. Выключить: ?notick в адресе или localStorage tw_notick=1 */
 (function(){try{
 const ua=navigator.userAgent||'';
 if(!/iPhone/i.test(ua)||navigator.vibrate)return;
@@ -8570,7 +8582,7 @@ const go=()=>{scan();try{new MutationObserver(()=>scan()).observe(document.body,
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 }catch(e){}})();
 </script>
-<script>/* 0.46.27: Android — свайп от края у кнопки меню открывает панель, а не уходит «назад»; iPhone Safari — карточка результата не выглядывает под кнопкой */
+<script>/* 0.46.29: Android — свайп от края у кнопки меню открывает панель, а не уходит «назад»; iPhone Safari — карточка результата не выглядывает под кнопкой */
 (function(){try{
 const ua=navigator.userAgent||'',$=id=>document.getElementById(id);
 if(/Android/i.test(ua)&&!/tgWebApp/i.test(location.hash+location.search)&&!window.TelegramWebviewProxy){
@@ -8587,18 +8599,20 @@ if(/Android/i.test(ua)&&!/tgWebApp/i.test(location.hash+location.search)&&!windo
  });
 }
 if(/iPhone/i.test(ua)&&!navigator.standalone&&!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)&&!/tgWebApp/i.test(location.hash+location.search)){
- let to=0;
+ let to=0,probe=null;
+ const lvh=()=>{try{if(!probe){probe=document.createElement('div');probe.style.cssText='position:fixed;left:0;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';document.body.appendChild(probe)}return Math.max(innerHeight,probe.offsetHeight||0)}catch(e){return innerHeight}};
  const fix=()=>{try{
-  const c=$('resultCard');if(!c)return;
-  if(!matchMedia('(orientation:portrait)').matches||innerWidth>700){c.style.removeProperty('margin-top');return}
-  c.style.removeProperty('margin-top');
-  const top=c.getBoundingClientRect().top+(window.scrollY||0),need=innerHeight-top+8;
-  if(need>0){const base=parseFloat(getComputedStyle(c).marginTop)||0;c.style.setProperty('margin-top',(base+need).toFixed(0)+'px','important')}
+  const g=document.querySelector('.below-grid');if(!g)return;
+  g.style.removeProperty('margin-top');
+  if(!matchMedia('(orientation:portrait)').matches||innerWidth>700)return;
+  const top=g.getBoundingClientRect().top+(window.scrollY||0),need=lvh()-top+10;
+  if(need>0){const base=parseFloat(getComputedStyle(g).marginTop)||0;g.style.setProperty('margin-top',(base+need).toFixed(0)+'px','important')}
  }catch(e){}};
- const sched=()=>{clearTimeout(to);to=setTimeout(fix,350)};
- addEventListener('load',()=>{setTimeout(fix,1200);setTimeout(fix,3500)});
+ const sched=()=>{clearTimeout(to);to=setTimeout(fix,250)};
+ addEventListener('load',()=>{setTimeout(fix,800);setTimeout(fix,2500)});
  addEventListener('orientationchange',()=>setTimeout(fix,500));
  addEventListener('pageshow',sched);
+ try{const st=document.querySelector('.stage-side');if(st&&window.ResizeObserver)new ResizeObserver(sched).observe(st)}catch(e){}
 }
 }catch(e){}})();
 </script>
