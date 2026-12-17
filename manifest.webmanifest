@@ -1,0 +1,33 @@
+{
+ "name": "TagunWheel",
+ "short_name": "TagunWheel",
+ "description": "Колесо выбора TagunWheel",
+ "lang": "ru",
+ "start_url": "./?app=1",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0a100c",
+ "theme_color": "#0a100c",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
