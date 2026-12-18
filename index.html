@@ -1897,7 +1897,6 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 
 
 #twAcc .ta-avw{outline:none}
-#twAcc .ta-cam svg{width:16px;height:16px}
 .acc-btn.open .acc-av.ph{box-shadow:0 0 0 2px rgb(var(--c-a9ec5d) / .95)!important}
 #twConfirm button small{display:block}
 #twAcc .ta-hero{position:relative;z-index:5}
@@ -1906,14 +1905,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 
 .acc-btn .acc-av.ph{background:var(--av)!important;box-shadow:0 0 0 1px rgba(255,255,255,.16)!important}
 #twAcc .ta-av,#twAcc .ta-av.ph{box-shadow:0 12px 28px -8px rgba(0,0,0,.65)}
-#twAcc .ta-avbox::before{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgb(var(--c-d9ff91)),rgb(var(--c-a9ec5d) / .12) 26%,rgb(var(--c-6eaf39)) 50%,rgb(var(--c-a9ec5d) / .1) 76%,rgb(var(--c-d9ff91)));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));filter:drop-shadow(0 0 7px rgb(var(--c-a9ec5d) / .8));animation:taRing 7s linear infinite}
-#twAcc .ta-avbox::after{content:"";position:absolute;inset:-16px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgb(var(--c-a9ec5d) / .26),rgb(var(--c-a9ec5d) / 0) 68%)}
 #twAcc .ta-avw::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.16) 24%,rgba(255,255,255,0) 44%),radial-gradient(circle at 74% 90%,rgba(255,255,255,.2),rgba(255,255,255,0) 46%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 -12px 24px rgba(0,0,0,.32),inset 0 10px 16px rgba(255,255,255,.1)}
-@keyframes taRing{to{transform:rotate(360deg)}}
-#twAcc .ta-cam{position:absolute;right:-3px;bottom:-3px;z-index:4;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:rgb(var(--c-14200d));border:2px solid rgb(var(--c-0e1811));cursor:pointer;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.85),rgba(255,255,255,0) 46%),linear-gradient(145deg,rgb(var(--c-d9ff91)),rgb(var(--c-a9ec5d)) 55%,rgb(var(--c-6eaf39)));box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -4px 6px rgb(var(--c-14200d) / .4),0 5px 12px rgba(0,0,0,.65),0 0 16px rgb(var(--c-a9ec5d) / .55);transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .2s;-webkit-tap-highlight-color:transparent}
-#twAcc .ta-cam:hover{box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -4px 6px rgb(var(--c-14200d) / .4),0 5px 12px rgba(0,0,0,.65),0 0 22px rgb(var(--c-a9ec5d) / .85)}
-#twAcc .ta-cam:active{transform:scale(.88)}
-#twAcc .ta-cam svg{width:17px;height:17px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
 #twAcc .ta-avw{cursor:default}
 #twAcc .ta-rb{display:flex;align-items:center;gap:10px;width:100%;height:48px;min-height:0;padding:0 14px;margin:0 0 8px;border-radius:14px;border:1px solid rgb(var(--c-a9ec5d) / .25);background:rgb(var(--c-a9ec5d) / .07);color:rgb(var(--c-e4f5d0));font:800 14px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;text-align:left;cursor:pointer;transition:background .2s,transform .15s}
 #twAcc .ta-rb:hover{background:rgb(var(--c-a9ec5d) / .16)}
@@ -1937,6 +1929,16 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 @keyframes taOutCard{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px) scale(.88)}}
 @keyframes taDown{to{opacity:0;transform:translateY(-12px)}}
 @keyframes taPopOut{to{opacity:0;transform:scale(.55)}}
+
+
+#twAcc .ta-avbox{width:122px;height:122px;padding:6px;border-radius:50%;border:1px solid rgb(var(--c-5b8c49));background:linear-gradient(155deg,rgb(var(--c-1b2b20)),rgb(var(--c-0b130e)));box-shadow:inset 0 1px 0 #ffffff1f,0 10px 26px #000a,0 0 22px -6px rgb(var(--c-a9ec5d) / .5)}
+#twAcc .ta-av,#twAcc .ta-av.ph{box-shadow:none}
+
+
+#twAcc .ta-cam{position:absolute;right:-5px;bottom:-5px;z-index:4;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:rgb(var(--c-a9ec5d));cursor:pointer;background:linear-gradient(180deg,rgb(var(--c-1d2c1e)) 0%,rgb(var(--c-142018)) 100%);border:1px solid rgb(var(--c-2a3a2d));border-top-color:#ffffff33;box-shadow:0 0 0 3px rgb(var(--c-0e1811)),inset 0 1px 0 #ffffff12,0 9px 18px -5px rgb(var(--c-a9ec5d) / .8),0 0 22px -2px rgb(var(--c-a9ec5d) / .5);transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .2s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+#twAcc .ta-cam:hover{background:rgb(var(--c-26382a));border-color:rgb(var(--c-789c5d));box-shadow:0 0 0 3px rgb(var(--c-0e1811)),inset 0 1px 0 #ffffff12,0 11px 22px -5px rgb(var(--c-a9ec5d) / .95),0 0 28px -2px rgb(var(--c-a9ec5d) / .75)}
+#twAcc .ta-cam:active{transform:scale(.88)}
+#twAcc .ta-cam svg{width:18px;height:18px;filter:drop-shadow(0 0 4px rgb(var(--c-a9ec5d) / .85))}
 </style>
 
 </head>
@@ -2184,7 +2186,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.8</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.11</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3465,7 +3467,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.8';
+const BUILD='0.47.11';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -9260,6 +9262,19 @@ function bindAcc(){
  });
  $('taOut').addEventListener('click',askOut);
  menu.addEventListener('keydown',function(e){e.stopPropagation()});
+ menu.addEventListener('wheel',function(e){
+  var dy=e.deltaMode===1?e.deltaY*40:e.deltaY,max=menu.scrollHeight-menu.clientHeight;
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(max<=1||(dy>0&&menu.scrollTop>=max-1)||(dy<0&&menu.scrollTop<=0)){if(e.cancelable)e.preventDefault()}
+ },{passive:false});
+ var ty=0;
+ menu.addEventListener('touchstart',function(e){if(e.touches[0])ty=e.touches[0].clientY},{passive:true});
+ menu.addEventListener('touchmove',function(e){
+  if(!e.touches[0])return;
+  var dy=e.touches[0].clientY-ty,max=menu.scrollHeight-menu.clientHeight;
+  if(max<=1||(dy>0&&menu.scrollTop<=0)||(dy<0&&menu.scrollTop>=max-1)){if(e.cancelable)e.preventDefault()}
+ },{passive:false});
+ ['twConfirm','twChoice','twCrop'].forEach(function(id){var el=$(id);if(el)el.addEventListener('wheel',function(e){e.preventDefault()},{passive:false})});
  setInterval(function(){if(menu.classList.contains('show')&&S.status==='ok')paintStatus()},15000);
 }
 
