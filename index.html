@@ -1935,10 +1935,10 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 #twAcc .ta-av,#twAcc .ta-av.ph{box-shadow:none}
 
 
-#twAcc .ta-cam{position:absolute;right:-5px;bottom:-5px;z-index:4;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:rgb(var(--c-a9ec5d));cursor:pointer;background:linear-gradient(180deg,rgb(var(--c-1d2c1e)) 0%,rgb(var(--c-142018)) 100%);border:1px solid rgb(var(--c-2a3a2d));border-top-color:#ffffff33;box-shadow:0 0 0 3px rgb(var(--c-0e1811)),inset 0 1px 0 #ffffff12,0 9px 18px -5px rgb(var(--c-a9ec5d) / .8),0 0 22px -2px rgb(var(--c-a9ec5d) / .5);transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .2s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
-#twAcc .ta-cam:hover{background:rgb(var(--c-26382a));border-color:rgb(var(--c-789c5d));box-shadow:0 0 0 3px rgb(var(--c-0e1811)),inset 0 1px 0 #ffffff12,0 11px 22px -5px rgb(var(--c-a9ec5d) / .95),0 0 28px -2px rgb(var(--c-a9ec5d) / .75)}
-#twAcc .ta-cam:active{transform:scale(.88)}
-#twAcc .ta-cam svg{width:18px;height:18px;filter:drop-shadow(0 0 4px rgb(var(--c-a9ec5d) / .85))}
+
+
+#twAcc .ta-cam{position:absolute;right:-4px;bottom:-4px;z-index:4;width:32px;height:32px;min-width:0;min-height:0;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;color:rgb(var(--c-a9ec5d))}
+#twAcc .ta-cam svg{width:16px;height:16px;position:relative;z-index:1;filter:drop-shadow(0 0 4px rgb(var(--c-a9ec5d) / .7))}
 </style>
 
 </head>
@@ -1984,7 +1984,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 </div>
 <div id="twAcc" role="dialog" aria-label="Аккаунт">
  <div class="ta-hero">
-  <div class="ta-avbox"><div class="ta-avw" id="taAvB" role="button" tabindex="0" aria-label="Фото"><span class="ta-av" id="taAv">A</span></div><div class="ta-cam" id="taCam" role="button" tabindex="0" aria-label="Сменить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg></div></div>
+  <div class="ta-avbox"><div class="ta-avw" id="taAvB" role="button" tabindex="0" aria-label="Фото"><span class="ta-av" id="taAv">A</span></div><button type="button" class="ta-cam" id="taCam" aria-label="Сменить фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg></button></div>
   <div class="ta-name" id="taName"></div><div class="ta-mail" id="taMail"></div>
   <div class="ta-ver" id="taVer"><span id="taVerT"></span><button type="button" id="taVerB">Отправить письмо</button></div>
  </div>
@@ -2186,7 +2186,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.11</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.12</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3467,7 +3467,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.11';
+const BUILD='0.47.12';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
