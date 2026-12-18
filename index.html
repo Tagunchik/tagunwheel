@@ -1632,22 +1632,20 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 
 <style id="twAuthCss">
 #twAuth,#twChoice,#twAcc{pointer-events:auto!important;visibility:visible!important;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
-#twAuth{display:none;position:fixed;inset:0;z-index:2147483600;background:#070c09;color:#f1f8ed;overflow:hidden;-webkit-text-size-adjust:100%}
+#twAuth{display:none;position:fixed;inset:0;z-index:2147483600;background:#070c09;color:#f1f8ed;overflow:hidden;-webkit-text-size-adjust:100%;touch-action:none;overscroll-behavior:none}
 html.tw-gate-on #twAuth,#twAuth.show{display:block}
+html.tw-gate-on,html.tw-gate-on body{overflow:hidden!important;overscroll-behavior:none!important}
+html.tw-gate-on body>*:not(#twAuth):not(#twAcc):not(#twChoice):not(script):not(style){visibility:hidden!important}
 #twAuth *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #twAuth .au-bg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#173321 0%,#0b140e 48%,#060a07 100%)}
 #twAuth .au-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;will-change:transform}
 #twAuth .o1{width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:radial-gradient(circle,#a9ec5d66,transparent 66%);animation:auDrift1 19s ease-in-out infinite alternate}
 #twAuth .o2{width:52vmax;height:52vmax;right:-18vmax;bottom:-16vmax;background:radial-gradient(circle,#3fd0a055,transparent 66%);animation:auDrift2 23s ease-in-out infinite alternate}
 #twAuth .o3{width:36vmax;height:36vmax;left:40%;top:48%;background:radial-gradient(circle,#6bc3ff33,transparent 66%);animation:auDrift3 27s ease-in-out infinite alternate}
-#twAuth .au-ring{position:absolute;left:50%;top:50%;width:max(150vmin,980px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);opacity:.5;
- background:conic-gradient(#a9ec5d38,#3fd0a024,#6bc3ff22,#b69cff22,#ff7aa820,#ffb44d24,#a9ec5d38);
- -webkit-mask:radial-gradient(circle,transparent 41%,#000 41.4%,#000 58%,transparent 58.4%);mask:radial-gradient(circle,transparent 41%,#000 41.4%,#000 58%,transparent 58.4%);animation:auSpin 120s linear infinite;will-change:transform}
-#twAuth .au-scroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));scrollbar-width:none}
+#twAuth .au-ring{position:absolute;left:50%;top:50%;width:max(150vmin,980px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);opacity:.5;background:conic-gradient(#a9ec5d38,#3fd0a024,#6bc3ff22,#b69cff22,#ff7aa820,#ffb44d24,#a9ec5d38);-webkit-mask:radial-gradient(circle,transparent 41%,#000 41.4%,#000 58%,transparent 58.4%);mask:radial-gradient(circle,transparent 41%,#000 41.4%,#000 58%,transparent 58.4%);animation:auSpin 120s linear infinite;will-change:transform}
+#twAuth .au-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;display:flex;padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));scrollbar-width:none}
 #twAuth .au-scroll::-webkit-scrollbar{display:none}
-#twAuth .au-card{margin:auto;width:min(430px,100%);position:relative;padding:26px 24px 20px;border-radius:30px;background:linear-gradient(180deg,rgba(24,38,28,.78),rgba(14,24,17,.82));border:1px solid rgba(169,236,93,.22);
- box-shadow:0 30px 80px -20px #000d,0 0 0 1px rgba(255,255,255,.03) inset,0 1px 0 rgba(255,255,255,.07) inset,0 0 70px -24px rgba(169,236,93,.35);
- -webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);animation:auIn .8s cubic-bezier(.2,.9,.22,1) both;transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.22,1),filter .45s}
+#twAuth .au-card{margin:auto;width:min(430px,100%);position:relative;padding:30px 28px 24px;border-radius:30px;background:linear-gradient(180deg,rgba(24,38,28,.78),rgba(14,24,17,.82));border:1px solid rgba(169,236,93,.22);box-shadow:0 30px 80px -20px #000d,0 0 0 1px rgba(255,255,255,.03) inset,0 1px 0 rgba(255,255,255,.07) inset,0 0 70px -24px rgba(169,236,93,.35);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);animation:auIn .8s cubic-bezier(.2,.9,.22,1) both;transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.22,1),filter .45s}
 #twAuth .au-logo{text-align:center;margin-bottom:18px}
 #twAuth .au-emb{width:92px;height:92px;margin:0 auto 4px;display:grid;place-items:center;animation:auFloat 5.5s ease-in-out infinite}
 #twAuth .au-emb img{width:100%;height:100%;object-fit:contain;filter:hue-rotate(var(--lh,0deg)) saturate(var(--ls,1)) drop-shadow(0 0 18px rgba(169,236,93,.55));-webkit-user-drag:none;pointer-events:none}
@@ -1693,9 +1691,7 @@ html.tw-gate-on #twAuth,#twAuth.show{display:block}
 #twAuth .au-msg{background:rgba(169,236,93,.1);border:1px solid rgba(169,236,93,.35);color:#d6f5a8}
 #twAuth .au-err.show,#twAuth .au-msg.show{max-height:120px;opacity:1;margin:0 0 12px;padding:10px 14px}
 #twAuth .au-err svg,#twAuth .au-msg svg{flex:none;width:18px;height:18px;margin-top:1px}
-#twAuth .au-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;min-height:56px;border:0;border-radius:18px;margin:6px 0 0;padding:0 20px;cursor:pointer;overflow:hidden;font:900 16px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;letter-spacing:.01em;color:#14200d;
- background:linear-gradient(145deg,#d9ff91,#a9ec5d 52%,#74b83b);box-shadow:0 14px 30px -10px rgba(169,236,93,.6),0 1px 0 #fffa inset,0 -3px 0 rgba(0,0,0,.14) inset;transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .25s,filter .25s}
-#twAuth .au-btn::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:auShine 3.8s 1.2s ease-in-out infinite}
+#twAuth .au-btn{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;min-height:56px;border:0;border-radius:18px;margin:6px 0 0;padding:0 20px;cursor:pointer;overflow:hidden;font:900 16px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;letter-spacing:.01em;color:#14200d;background:linear-gradient(145deg,#d9ff91,#a9ec5d 52%,#74b83b);box-shadow:0 14px 30px -10px rgba(169,236,93,.6),0 1px 0 #fffa inset,0 -3px 0 rgba(0,0,0,.14) inset;transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .25s,filter .25s}
 #twAuth .au-btn:hover{filter:brightness(1.06);box-shadow:0 18px 38px -10px rgba(169,236,93,.75),0 1px 0 #fffa inset,0 -3px 0 rgba(0,0,0,.14) inset}
 #twAuth .au-btn:active{transform:scale(.97)}
 #twAuth .au-btn .sp{display:none;width:20px;height:20px;border-radius:50%;border:3px solid rgba(20,32,13,.25);border-top-color:#14200d;animation:auRot .7s linear infinite}
@@ -1710,9 +1706,13 @@ html.tw-gate-on #twAuth,#twAuth.show{display:block}
 #twAuth .au-net.show{display:block;animation:auIn .5s both}
 #twAuth .au-net .au-links{margin-top:8px}
 #twAuth .au-foot{margin:16px 6px 0;text-align:center;color:#6f836f;font-size:11.5px;line-height:1.45}
-#twAuth .au-back{display:flex;align-items:center;gap:6px;border:0;background:none;color:#a9ec5d;font:800 14px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;padding:6px 8px 6px 0;margin:-4px 0 10px;cursor:pointer;width:auto;height:auto;min-height:0}
-#twAuth .au-h{margin:0 0 4px;font-size:20px;font-weight:900;letter-spacing:-.3px}
-#twAuth .au-ok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s .1s}
+#twAuth .au-back{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;width:auto;height:42px;min-height:42px;margin:0 0 16px;padding:0 18px 0 12px;border-radius:999px;border:1px solid rgba(169,236,93,.3);background:rgba(169,236,93,.08);color:#d9ff91;font:800 14px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;transition:background .2s,transform .15s,border-color .2s}
+#twAuth .au-back svg{width:20px;height:20px;flex:none;transition:transform .25s}
+#twAuth .au-back:hover{background:rgba(169,236,93,.15);border-color:rgba(169,236,93,.5)}
+#twAuth .au-back:hover svg{transform:translateX(-3px)}
+#twAuth .au-back:active{transform:scale(.96)}
+#twAuth .au-back::before,#twAuth .au-back::after{content:none!important}
+#twAuth .au-ok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s .1s;padding:20px;text-align:center}
 #twAuth.done .au-ok{opacity:1;visibility:visible}
 #twAuth.done .au-card{opacity:0;transform:scale(.94) translateY(-12px);filter:blur(8px);pointer-events:none}
 #twAuth .au-ok svg{width:116px;height:116px;filter:drop-shadow(0 0 22px rgba(169,236,93,.6))}
@@ -1728,18 +1728,15 @@ html.tw-gate-on #twAuth,#twAuth.show{display:block}
 @keyframes auUp{to{opacity:1;transform:none}}
 @keyframes auDraw{to{stroke-dashoffset:0}}
 @keyframes auShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
-@keyframes auShine{0%,55%{left:-60%}100%{left:130%}}
 @keyframes auRot{to{transform:rotate(360deg)}}
 @keyframes auSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes auFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes auDrift1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
 @keyframes auDrift2{to{transform:translate(-12vmax,-9vmax) scale(1.2)}}
 @keyframes auDrift3{to{transform:translate(-16vmax,8vmax) scale(.85)}}
-@media(max-width:380px){#twAuth .au-card{padding:22px 16px 16px;border-radius:26px}#twAuth .au-title{font-size:30px!important}}
+@media(max-width:380px){#twAuth .au-card{padding:26px 22px 20px;border-radius:26px}#twAuth .au-title{font-size:30px!important}}
 @media(max-height:640px){#twAuth .au-emb{width:64px;height:64px}#twAuth .au-sub{min-height:0}}
-@media(prefers-reduced-motion:reduce){#twAuth *,#twAuth::before{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
-
-/* кружок аккаунта */
+@media(prefers-reduced-motion:reduce){#twAuth *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 .acc-btn{padding:0!important;margin:0;overflow:visible}
 .acc-btn .acc-av{display:grid;place-items:center;border-radius:50%;font-weight:900;color:#14200d;background:var(--av,linear-gradient(145deg,#d9ff91,#a9ec5d 55%,#6eaf39));box-shadow:0 0 14px rgba(169,236,93,.45),0 1px 0 #fff8 inset;transition:transform .35s cubic-bezier(.3,1.4,.4,1),box-shadow .3s}
 .acc-btn .acc-av b{font-weight:900;line-height:1;display:none;font-family:inherit}
@@ -1761,10 +1758,7 @@ header .header-actions>#accBtn .acc-av{width:26px;height:26px;font-size:13px}
  header #themeBtnTop>span{display:none!important}
  header #themeBtnTop .tb-dot{width:20px;height:20px}
 }
-
-/* меню аккаунта */
-#twAcc{position:fixed;z-index:2147483300;width:min(310px,calc(100vw - 24px));padding:16px;border-radius:22px;background:linear-gradient(180deg,rgba(26,40,30,.97),rgba(14,24,17,.98));border:1px solid rgba(169,236,93,.3);box-shadow:0 26px 60px -12px #000e,0 0 40px -14px rgba(169,236,93,.4);color:#f1f8ed;
- opacity:0;visibility:hidden!important;transform:translateY(-8px) scale(.94);transform-origin:top right;transition:opacity .22s,transform .38s cubic-bezier(.3,1.3,.4,1),visibility 0s .38s;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#twAcc{position:fixed;z-index:2147483300;width:min(310px,calc(100vw - 24px));padding:16px;border-radius:22px;background:linear-gradient(180deg,rgba(26,40,30,.97),rgba(14,24,17,.98));border:1px solid rgba(169,236,93,.3);box-shadow:0 26px 60px -12px #000e,0 0 40px -14px rgba(169,236,93,.4);color:#f1f8ed;opacity:0;visibility:hidden!important;transform:translateY(-8px) scale(.94);transform-origin:top right;transition:opacity .22s,transform .38s cubic-bezier(.3,1.3,.4,1),visibility 0s .38s;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 #twAcc.show{opacity:1;visibility:visible!important;transform:none;transition:opacity .22s,transform .38s cubic-bezier(.3,1.3,.4,1),visibility 0s}
 #twAcc *{box-sizing:border-box}
 #twAcc .ta-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -1785,14 +1779,12 @@ header .header-actions>#accBtn .acc-av{width:26px;height:26px;font-size:13px}
 #twAcc .ta-edit input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid rgba(169,236,93,.4);background:rgba(7,13,9,.8);color:#f1f8ed;padding:0 12px;font:600 16px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;outline:none;margin:0;-webkit-user-select:text!important;user-select:text!important}
 #twAcc .ta-edit button{width:auto;height:44px;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#a9ec5d;color:#14200d;font:900 14px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;margin:0}
 #twAcc .ta-btns{display:grid;gap:8px;margin-top:4px}
-#twAcc .ta-btns button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;min-height:44px;padding:0 14px;margin:0;border-radius:14px;border:1px solid rgba(169,236,93,.22);background:rgba(169,236,93,.07);color:#e4f5d0;font:800 14px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
+#twAcc .ta-btns button{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;min-height:44px;padding:0 14px;margin:0;border-radius:14px;border:1px solid rgba(169,236,93,.22);background:rgba(169,236,93,.07);color:#e4f5d0;font:800 14px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
 #twAcc .ta-btns button:hover{background:rgba(169,236,93,.16)}
 #twAcc .ta-btns button:active{transform:scale(.97)}
 #twAcc .ta-btns button.danger{border-color:rgba(255,122,122,.3);background:rgba(255,100,100,.07);color:#ffb3b3}
 #twAcc .ta-btns button.danger:hover{background:rgba(255,100,100,.16)}
 @keyframes taPulse{50%{opacity:.35;transform:scale(.75)}}
-
-/* выбор данных при входе */
 #twChoice{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,4,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden!important;transition:opacity .3s,visibility 0s .3s}
 #twChoice.show{opacity:1;visibility:visible!important;transition:opacity .3s,visibility 0s}
 #twChoice .tc{width:min(400px,100%);padding:24px;border-radius:26px;background:linear-gradient(180deg,#1a281e,#0e1811);border:1px solid rgba(169,236,93,.3);box-shadow:0 30px 70px -10px #000;color:#f1f8ed;transform:translateY(20px) scale(.95);transition:transform .5s cubic-bezier(.3,1.3,.4,1)}
@@ -1810,7 +1802,7 @@ header .header-actions>#accBtn .acc-av{width:26px;height:26px;font-size:13px}
 
 <div id="twAuth" role="dialog" aria-modal="true" aria-label="Вход в TAGUNWHEEL">
  <div class="au-bg" aria-hidden="true"><i class="au-orb o1"></i><i class="au-orb o2"></i><i class="au-orb o3"></i><div class="au-ring"></div></div>
- <div class="au-scroll"><main class="au-card" id="auCard">
+ <div class="au-scroll"><div class="au-card" id="auCard" role="main">
   <div class="au-logo"><div class="au-emb"><img id="auEmb" alt="" draggable="false"></div>
    <div class="brand-title au-title"><span class="tagun">TAGUN</span><span class="wheel">WHEEL</span></div>
    <p class="au-sub" id="auSub"></p></div>
@@ -1831,16 +1823,16 @@ header .header-actions>#accBtn .acc-av{width:26px;height:26px;font-size:13px}
     <button type="submit" class="au-btn"><span class="sp"></span><span class="bt">Создать аккаунт</span></button>
    </form>
    <form class="au-view" data-v="reset" novalidate>
-    <button type="button" class="au-back" data-go="login">‹ Назад ко входу</button>
+    <button type="button" class="au-back" data-go="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Назад ко входу</span></button>
     <div class="au-err" role="alert"></div><div class="au-msg" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></svg><span></span></div>
     <div class="au-f"><span class="au-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 8 8 5.5L20 8"/></svg></span><input id="auXE" type="email" placeholder=" " autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><span class="au-l">Почта</span></div>
     <button type="submit" class="au-btn"><span class="sp"></span><span class="bt">Отправить письмо</span></button>
    </form>
   </div>
-  <div class="au-net" id="auNet"><span id="auNetT">Не удаётся связаться с сервером входа. Проверь интернет.</span>
+  <div class="au-net" id="auNet"><span id="auNetT">Не удаётся связаться с сервером входа. Проверьте интернет.</span>
    <div class="au-links"><button type="button" class="au-link" id="auRetry">Повторить</button><button type="button" class="au-link alt" id="auGuest">Продолжить без аккаунта</button></div></div>
-  <p class="au-foot">Почту видишь только ты. Данные колёс хранятся в облаке Google Firebase.</p>
- </main></div>
+  <p class="au-foot">Почту видите только вы. Данные колёс хранятся в облаке Google Firebase.</p>
+ </div></div>
  <div class="au-ok" id="auOk"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" transform="rotate(-90 60 60)"/><path d="M38 61l15 15 29-31"/></svg><b id="auOkName"></b></div>
 </div>
 <div id="twAcc" role="dialog" aria-label="Аккаунт">
@@ -1850,7 +1842,7 @@ header .header-actions>#accBtn .acc-av{width:26px;height:26px;font-size:13px}
  <div class="ta-edit" id="taEdit"><input id="taNameIn" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Новое имя"><button type="button" id="taNameOk">OK</button></div>
  <div class="ta-btns"><button type="button" id="taRename">Сменить имя</button><button type="button" id="taSync">Синхронизировать сейчас</button><button type="button" id="taOut" class="danger">Выйти из аккаунта</button></div>
 </div>
-<div id="twChoice"><div class="tc" role="dialog" aria-modal="true"><h3>Какие колёса оставить?</h3><p>На этом устройстве уже есть свои колёса, а в аккаунте сохранены другие. Выбери, какие данные оставить.</p>
+<div id="twChoice"><div class="tc" role="dialog" aria-modal="true"><h3>Какие колёса оставить?</h3><p>На этом устройстве уже есть свои колёса, а в аккаунте сохранены другие. Выберите, какие данные оставить.</p>
  <button type="button" class="pri" id="tcCloud">Взять из аккаунта<small>Колёса с этого устройства будут заменены</small></button>
  <button type="button" id="tcLocal">Оставить с этого устройства<small>Они заменят данные в аккаунте</small></button></div></div>
 
@@ -2030,7 +2022,7 @@ header .header-actions>#accBtn .acc-av{width:26px;height:26px;font-size:13px}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.0</span><span>Все данные хранятся локально в браузере. Делай резервные копии через экспорт.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.2</span><span>Все данные хранятся локально в браузере. Делай резервные копии через экспорт.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3327,7 +3319,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.0';
+const BUILD='0.47.2';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -8843,13 +8835,13 @@ function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lset(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function ldel(k){try{localStorage.removeItem(k)}catch(e){}}
 function say(m){try{if(typeof toast==='function')toast(m)}catch(e){}}
-var S={user:null,m:null,auth:null,db:null,ready:false,synced:false,view:'login',busy:false,status:'idle',statusAt:0,pushT:0,retryT:0,regName:null,justReg:false,pushing:false,sdkP:null,failed:false};
+var S={user:null,m:null,auth:null,db:null,ready:false,synced:false,view:'login',busy:false,status:'idle',statusAt:0,pushT:0,retryT:0,regName:null,justReg:false,won:false,pushing:false,sdkP:null,failed:false};
 var gate=$('twAuth'),menu=$('twAcc'),views=$('auViews'),tabs=$('auTabs'),sub=$('auSub');
-var SUB={login:'С возвращением! Войди, чтобы твои колёса всегда были с тобой.',reg:'Создай аккаунт: колёса и настройки сохранятся и откроются на любом устройстве.',reset:'Укажи почту — пришлём письмо со ссылкой для нового пароля.'};
+var SUB={login:'С возвращением! Войдите, чтобы ваши колёса всегда были с вами.',reg:'Создайте аккаунт: колёса и настройки сохранятся и откроются на любом устройстве.',reset:'Укажите почту — мы пришлём письмо со ссылкой для нового пароля.'};
 var ORDER={login:0,reg:1,reset:2};
 var PALETTE=['#a9ec5d','#5ed6a5','#6bc3ff','#ffb44d','#ff7aa8','#b69cff','#f2e35a','#7be0e0'];
+var NAMERE=/^[\p{L}\p{N}_.\-]{2,20}$/u;
 
-/* ---------- SDK ---------- */
 function loadSdk(){
  if(S.sdkP)return S.sdkP;
  S.sdkP=(async function(){
@@ -8874,7 +8866,6 @@ async function ensure(){
  try{await loadSdk();S.failed=false;netBanner(false)}catch(e){S.failed=true;netBanner(true);var er=new Error('net');er.code='tw/net';throw er}
 }
 
-/* ---------- gate ---------- */
 function gateVisible(){return gate.classList.contains('show')}
 function showGate(){
  closeAcc();
@@ -8884,8 +8875,9 @@ function showGate(){
  }
 }
 function leaveGate(cb){
+ html.classList.remove('tw-gate-on');
  gate.classList.add('leave');
- setTimeout(function(){gate.classList.remove('show','leave','done');html.classList.remove('tw-gate-on');resetForms();if(cb)cb()},560);
+ setTimeout(function(){gate.classList.remove('show','leave','done');resetForms();if(cb)cb()},560);
 }
 function resetForms(){
  Array.prototype.forEach.call(gate.querySelectorAll('input'),function(i){i.value='';if(i.dataset.pw)i.type='password'});
@@ -8902,6 +8894,7 @@ function setSub(v){
  sub.classList.add('sw');
  setTimeout(function(){sub.textContent=SUB[v];sub.classList.remove('sw')},180);
 }
+function syncTabs(v){Array.prototype.forEach.call(tabs.querySelectorAll('[data-go]'),function(b){b.classList.toggle('on',b.dataset.go===(v==='reset'?'login':v))})}
 function setView(v,instant){
  if(v===S.view)return;
  var old=views.querySelector('.au-view.on'),nw=views.querySelector('[data-v="'+v+'"]');
@@ -8919,7 +8912,6 @@ function setView(v,instant){
  setTimeout(function(){views.style.height=''},520);
  setTimeout(function(){try{if(!matchMedia('(pointer:coarse)').matches){var f=nw.querySelector('input');if(f)f.focus()}}catch(e){}},360);
 }
-function syncTabs(v){Array.prototype.forEach.call(tabs.querySelectorAll('[data-go]'),function(b){b.classList.toggle('on',b.dataset.go===(v==='reset'?'login':v))})}
 function viewEl(){return views.querySelector('.au-view.on')}
 function clearErr(){Array.prototype.forEach.call(gate.querySelectorAll('.au-err,.au-msg'),function(e){e.classList.remove('show')});Array.prototype.forEach.call(gate.querySelectorAll('.au-f.bad'),function(f){f.classList.remove('bad')})}
 var ICON_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg>';
@@ -8928,7 +8920,6 @@ function fail(msg,fieldId){
  var m=v.querySelector('.au-msg');if(m)m.classList.remove('show');
  er.innerHTML=ICON_WARN+'<span></span>';er.lastChild.textContent=msg;
  er.classList.remove('show');void er.offsetWidth;er.classList.add('show');
- setTimeout(function(){views.style.height=''},0);
  if(fieldId){var inp=$(fieldId),f=inp&&inp.parentNode;if(f){f.classList.add('bad');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');try{inp.focus()}catch(e){}}}
  try{if(navigator.vibrate)navigator.vibrate(18)}catch(e){}
  return false;
@@ -8936,8 +8927,9 @@ function fail(msg,fieldId){
 function good(msg){var v=viewEl(),m=v.querySelector('.au-msg');if(!m)return;m.lastChild.textContent=msg;m.classList.add('show')}
 function errText(e){
  var c=(e&&e.code)||'';
- var M={'auth/invalid-email':'Проверь адрес почты — похоже, в нём опечатка.','auth/invalid-credential':'Неверная почта или пароль. Проверь и попробуй ещё раз.','auth/wrong-password':'Неверная почта или пароль. Проверь и попробуй ещё раз.','auth/user-not-found':'Неверная почта или пароль. Проверь и попробуй ещё раз.','auth/email-already-in-use':'Эта почта уже зарегистрирована. Попробуй войти.','auth/weak-password':'Пароль слишком простой. Нужно минимум 8 символов.','auth/too-many-requests':'Слишком много попыток. Подожди пару минут и попробуй снова.','auth/network-request-failed':'Нет связи с сервером. Проверь интернет.','auth/operation-not-allowed':'Вход по почте выключен в настройках Firebase.','auth/user-disabled':'Этот аккаунт заблокирован.','auth/missing-password':'Введи пароль.','tw/net':'Не удаётся связаться с сервером входа. Проверь интернет.'};
- return M[c]||('Что-то пошло не так'+(c?' ('+c+')':'')+'. Попробуй ещё раз.');
+ var BAD='Неверная почта или пароль. Проверьте данные и попробуйте ещё раз.';
+ var M={'auth/invalid-email':'Проверьте адрес почты — похоже, в нём опечатка.','auth/invalid-credential':BAD,'auth/wrong-password':BAD,'auth/user-not-found':BAD,'auth/email-already-in-use':'Эта почта уже зарегистрирована. Попробуйте войти.','auth/weak-password':'Пароль слишком простой. Нужно минимум 8 символов.','auth/too-many-requests':'Слишком много попыток. Подождите пару минут и попробуйте снова.','auth/network-request-failed':'Нет связи с сервером. Проверьте интернет.','auth/operation-not-allowed':'Вход по почте выключен в настройках Firebase.','auth/user-disabled':'Этот аккаунт заблокирован.','auth/missing-password':'Введите пароль.','tw/net':'Не удаётся связаться с сервером входа. Проверьте интернет.'};
+ return M[c]||('Что-то пошло не так'+(c?' ('+c+')':'')+'. Попробуйте ещё раз.');
 }
 function validEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)}
 function strength(p){
@@ -8950,46 +8942,47 @@ function strength(p){
 }
 async function run(btn,fn){
  if(S.busy)return;S.busy=true;btn.classList.add('load');var okk=false;
- try{await fn();okk=true}catch(e){fail(errText(e),e&&e.field||null)}
+ try{await fn();okk=true}catch(e){fail(errText(e),null)}
  finally{S.busy=false;if(!okk||S.view==='reset')btn.classList.remove('load')}
 }
+var BADMAIL='Проверьте адрес почты — похоже, в нём опечатка.';
 function bindForms(){
  var fl=views.querySelector('[data-v="login"]'),fr=views.querySelector('[data-v="reg"]'),fx=views.querySelector('[data-v="reset"]');
  fl.addEventListener('submit',function(e){e.preventDefault();clearErr();
   var em=$('auLE').value.trim(),pw=$('auLP').value;
-  if(!validEmail(em))return fail('Проверь адрес почты — похоже, в нём опечатка.','auLE');
-  if(!pw)return fail('Введи пароль.','auLP');
+  if(!validEmail(em))return fail(BADMAIL,'auLE');
+  if(!pw)return fail('Введите пароль.','auLP');
   run(fl.querySelector('.au-btn'),async function(){await ensure();S.won=true;try{await S.m.auth.signInWithEmailAndPassword(S.auth,em,pw)}catch(x){S.won=false;throw x}});
  });
  fr.addEventListener('submit',function(e){e.preventDefault();clearErr();
   var nm=$('auRN').value.trim(),em=$('auRE').value.trim(),pw=$('auRP').value;
-  if(!/^[\p{L}\p{N}_.\-]{2,20}$/u.test(nm))return fail('Имя: от 2 до 20 символов — буквы, цифры, _ . - (без пробелов).','auRN');
-  if(!validEmail(em))return fail('Проверь адрес почты — похоже, в нём опечатка.','auRE');
+  if(!NAMERE.test(nm))return fail('Имя: от 2 до 20 символов — буквы, цифры, _ . - (без пробелов).','auRN');
+  if(!validEmail(em))return fail(BADMAIL,'auRE');
   if(pw.length<8)return fail('Пароль — минимум 8 символов.','auRP');
   run(fr.querySelector('.au-btn'),async function(){await ensure();S.regName=nm;S.justReg=true;S.won=true;try{await S.m.auth.createUserWithEmailAndPassword(S.auth,em,pw)}catch(x){S.regName=null;S.justReg=false;S.won=false;throw x}});
  });
  fx.addEventListener('submit',function(e){e.preventDefault();clearErr();
   var em=$('auXE').value.trim();
-  if(!validEmail(em))return fail('Проверь адрес почты — похоже, в нём опечатка.','auXE');
-  run(fx.querySelector('.au-btn'),async function(){await ensure();try{await S.m.auth.sendPasswordResetEmail(S.auth,em)}catch(x){if(x&&x.code==='auth/user-not-found'){}else throw x}good('Если такой аккаунт есть, письмо уже в пути на '+em+'. Загляни и в «Спам».')});
+  if(!validEmail(em))return fail(BADMAIL,'auXE');
+  run(fx.querySelector('.au-btn'),async function(){await ensure();try{await S.m.auth.sendPasswordResetEmail(S.auth,em)}catch(x){if(!(x&&x.code==='auth/user-not-found'))throw x}good('Если такой аккаунт есть, письмо уже в пути на '+em+'. Загляните и в «Спам».')});
  });
  Array.prototype.forEach.call(gate.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){setView(b.dataset.go)})});
  Array.prototype.forEach.call(gate.querySelectorAll('.au-eye'),function(b){b.addEventListener('click',function(){var i=$(b.dataset.eye);var on=i.type==='password';i.type=on?'text':'password';i.dataset.pw='1';b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Скрыть пароль':'Показать пароль')})});
  Array.prototype.forEach.call(gate.querySelectorAll('input'),function(i){i.addEventListener('input',function(){var f=i.parentNode;if(f.classList.contains('bad')){f.classList.remove('bad');viewEl().querySelector('.au-err').classList.remove('show')}if(i.id==='auRP')strength(i.value)})});
  ['keydown','keyup','keypress'].forEach(function(n){gate.addEventListener(n,function(e){e.stopPropagation()})});
+ gate.addEventListener('touchmove',function(e){var sc=gate.querySelector('.au-scroll');if(sc.scrollHeight<=sc.clientHeight+1&&e.cancelable)e.preventDefault()},{passive:false});
  menu.addEventListener('keydown',function(e){e.stopPropagation()});
  $('auRetry').addEventListener('click',function(){S.sdkP=null;S.failed=false;netBanner(false);boot()});
  $('auGuest').addEventListener('click',function(){try{sessionStorage.setItem(GUEST,'1')}catch(e){}leaveGate();renderAcc()});
 }
 function successAndLeave(u){
  return new Promise(function(res){
-  $('auOkName').textContent='Привет, '+nameOf(u)+'!';
+  $('auOkName').textContent='Добро пожаловать, '+nameOf(u)+'!';
   gate.classList.add('done');
   setTimeout(function(){leaveGate(res)},1250);
  });
 }
 
-/* ---------- аккаунт ---------- */
 function nameOf(u){return (u&&(u.displayName||(u.email||'').split('@')[0]))||'Игрок'}
 function colorOf(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length]}
 function avBg(c){return 'linear-gradient(145deg,#ffffffcc,'+c+' 45%,'+c+')'}
@@ -9016,17 +9009,17 @@ function renderAcc(){
 function setStatus(s){S.status=s;if(s==='ok')S.statusAt=Date.now();paintStatus()}
 function ago(t){var d=Math.max(0,Math.round((Date.now()-t)/1000));if(d<10)return 'только что';if(d<60)return d+' с назад';if(d<3600)return Math.round(d/60)+' мин назад';return Math.round(d/3600)+' ч назад'}
 function paintStatus(){
- var T={idle:'Синхронизация…',saving:'Сохраняю в облако…',pending:'Есть несохранённые изменения…',offline:'Нет связи — сохраню, когда появится',big:'Данные слишком большие для облака',ok:'Всё сохранено · '+ago(S.statusAt)};
+ var T={idle:'Синхронизация…',saving:'Сохраняем в облако…',pending:'Есть несохранённые изменения…',offline:'Нет связи — сохраним, когда появится',big:'Данные слишком большие для облака',ok:'Всё сохранено · '+ago(S.statusAt)};
  $('taSt').textContent=T[S.status]||'';$('taDot').className='ta-dot '+S.status;
 }
 function openAcc(btn){
  if(!S.user&&!(ls(HINT)==='1')){showGate();return}
- if(!S.user){say('Подожди секунду — аккаунт ещё загружается');return}
- var r=btn.getBoundingClientRect(),w=Math.min(310,innerWidth-24);
+ if(!S.user){say('Подождите секунду — аккаунт ещё загружается');return}
+ var r=btn.getBoundingClientRect();
  menu.style.top=Math.round(r.bottom+10)+'px';menu.style.right=Math.max(12,Math.round(innerWidth-r.right))+'px';menu.style.left='auto';
- menu.classList.add('show');btn.classList.add('open');S.menuBtn=btn;paintStatus();
+ menu.classList.add('show');btn.classList.add('open');paintStatus();
  $('taEdit').classList.remove('show');
- if(S.user&&!S.user.emailVerified&&S.m){try{S.user.reload().then(renderAcc)}catch(e){}}
+ if(S.user&&!S.user.emailVerified){try{S.user.reload().then(renderAcc)}catch(e){}}
 }
 function closeAcc(){menu.classList.remove('show');['accBtn','accBtnTop'].forEach(function(id){var b=$(id);if(b)b.classList.remove('open')})}
 function bindAcc(){
@@ -9037,17 +9030,16 @@ function bindAcc(){
  $('taRename').addEventListener('click',function(){var ed=$('taEdit');ed.classList.toggle('show');if(ed.classList.contains('show')){var i=$('taNameIn');i.value=S.user?nameOf(S.user):'';setTimeout(function(){i.focus();i.select()},60)}});
  $('taNameOk').addEventListener('click',async function(){
   var n=$('taNameIn').value.trim();
-  if(!/^[\p{L}\p{N}_.\-]{2,20}$/u.test(n)){say('Имя: 2–20 символов — буквы, цифры, _ . -');return}
+  if(!NAMERE.test(n)){say('Имя: 2–20 символов — буквы, цифры, _ . -');return}
   try{await S.m.auth.updateProfile(S.user,{displayName:n});renderAcc();$('taEdit').classList.remove('show');say('Имя обновлено');push(true)}catch(e){say(errText(e))}
  });
  $('taNameIn').addEventListener('keydown',function(e){if(e.key==='Enter')$('taNameOk').click()});
  $('taVerB').addEventListener('click',async function(){try{await S.m.auth.sendEmailVerification(S.user);say('Письмо отправлено на '+S.user.email)}catch(e){say(errText(e))}});
- $('taSync').addEventListener('click',async function(){var b=$('taSync');b.textContent='Синхронизирую…';try{await reconcile(S.user,true);if(S.status==='offline')say('Нет связи с облаком');else say('Готово: всё синхронизировано')}catch(e){say('Не удалось синхронизировать')}b.textContent='Синхронизировать сейчас'});
+ $('taSync').addEventListener('click',async function(){var b=$('taSync');b.textContent='Синхронизируем…';try{await reconcile(S.user,true);if(S.status==='offline')say('Нет связи с облаком');else say('Готово: всё синхронизировано')}catch(e){say('Не удалось синхронизировать')}b.textContent='Синхронизировать сейчас'});
  $('taOut').addEventListener('click',doOut);
  setInterval(function(){if(menu.classList.contains('show')&&S.status==='ok')paintStatus()},15000);
 }
 
-/* ---------- синхронизация ---------- */
 function meta(){try{return JSON.parse(ls(META))||{}}catch(e){return {}}}
 function setMeta(m){lset(META,JSON.stringify(m))}
 function ref(){return S.m.fs.doc(S.db,'users',S.user.uid,'sync','state')}
@@ -9088,7 +9080,7 @@ async function reconcile(u,manual){
  var snap;
  try{snap=await S.m.fs.getDoc(ref())}catch(e){setStatus('offline');S.synced=true;return}
  var m=meta(),raw=ls(STORE_KEY);
- if(!snap.exists()){S.synced=true;if(raw){if(!m.uid||m.uid!==u.uid){setMeta({uid:u.uid,t:Date.now(),s:0})}await push(true)}else setStatus('ok');return}
+ if(!snap.exists()){S.synced=true;if(raw){if(m.uid!==u.uid){setMeta({uid:u.uid,t:Date.now(),s:0})}await push(true)}else setStatus('ok');return}
  var c=snap.data()||{},ct=c.t||0;
  if(typeof c.d!=='string'){S.synced=true;await push(true);return}
  if(m.uid!==u.uid){
@@ -9109,7 +9101,7 @@ async function doOut(){
  try{
   var m=meta();
   if((m.t||0)>(m.s||0)){await push(true);m=meta();
-   if((m.t||0)>(m.s||0)&&!confirm('Часть изменений ещё не отправлена в облако и пропадёт при выходе. Выйти всё равно?')){b.disabled=false;b.textContent='Выйти из аккаунта';return}}
+   if((m.t||0)>(m.s||0)&&!confirm('Часть изменений ещё не отправлена в облако и пропадёт при выходе. Всё равно выйти?')){b.disabled=false;b.textContent='Выйти из аккаунта';return}}
   window.__twFreeze=true;clearTimeout(S.pushT);
   try{await S.m.auth.signOut(S.auth)}catch(e){}
   ldel(STORE_KEY);ldel(META);ldel(HINT);ldel(CACHE);
@@ -9117,7 +9109,6 @@ async function doOut(){
  }catch(e){b.disabled=false;b.textContent='Выйти из аккаунта';say('Не удалось выйти')}
 }
 
-/* ---------- состояние входа ---------- */
 async function onUser(u){
  S.user=u;
  if(u){
