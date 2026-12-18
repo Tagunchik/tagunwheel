@@ -2186,7 +2186,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.15</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.16</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3467,7 +3467,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.15';
+const BUILD='0.47.16';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -9176,7 +9176,8 @@ function renderAcc(){
   var ver=!!u.emailVerified;$('taVer').className='ta-ver '+(ver?'ok':'no');$('taVerT').textContent=L(ver?'✓ Почта подтверждена':'Почта не подтверждена');
  }
 }
-function setStatus(s){S.status=s;if(s==='ok')S.statusAt=Date.now();paintStatus()}
+function tgGuard(on){try{var W=window.Telegram&&window.Telegram.WebApp;if(!W)return;if(on&&W.enableClosingConfirmation)W.enableClosingConfirmation();else if(!on&&W.disableClosingConfirmation)W.disableClosingConfirmation()}catch(e){}}
+function setStatus(s){S.status=s;if(s==='ok')S.statusAt=Date.now();paintStatus();if(s==='pending'||s==='saving'||s==='offline')tgGuard(true);else if(s==='ok')tgGuard(false)}
 function ago(t){var d=Math.max(0,Math.round((Date.now()-t)/1000));if(d<10)return L('только что');if(d<60)return F('{0} с назад',d);if(d<3600)return F('{0} мин назад',Math.round(d/60));return F('{0} ч назад',Math.round(d/3600))}
 function paintStatus(){
  var T={idle:L('Синхронизация…'),saving:L('Сохраняем в облако…'),pending:L('Сохраним чуть позже…'),offline:L('Нет связи — сохраним, когда появится'),big:L('Данные слишком большие для облака'),ok:F('Всё сохранено · {0}',ago(S.statusAt))};
@@ -9322,16 +9323,21 @@ async function requestFresh(){
  }catch(e){}
  SIG.waiter=null;
 }
+function scheduleSmart(){
+ if(S.smartT)return;
+ var since=Date.now()-(S.lastPushAt||0),wait=Math.max(3000,60000-since);
+ S.smartT=setTimeout(function(){S.smartT=0;push()},wait);
+}
 function schedule(ms){clearTimeout(S.pushT);S.pushT=setTimeout(function(){push()},ms)}
 window.__twDirty=function(){
  if(!S.user||!S.synced)return;
- var m=meta();m.uid=S.user.uid;m.t=Date.now();if(!m.s)m.s=0;setMeta(m);setStatus('pending');schedule(60000);
+ var m=meta();m.uid=S.user.uid;m.t=Date.now();if(!m.s)m.s=0;setMeta(m);setStatus('pending');scheduleSmart();
 };
 async function push(force){
  if(!S.user||!S.m)return;if(S.pushing&&!force)return;
  var raw=ls(STORE_KEY);if(!raw)return;
  if(raw.length>900000){setStatus('big');return}
- var m=meta(),t=m.t||Date.now();S.pushing=true;setStatus('saving');
+ var m=meta(),t=m.t||Date.now();S.pushing=true;S.lastPushAt=Date.now();clearTimeout(S.smartT);S.smartT=0;setStatus('saving');
  try{
   await S.m.fs.setDoc(ref(),{d:raw,t:t,b:(typeof BUILD!=='undefined'?BUILD:''),n:S.user.displayName||''});
   var m2=meta();m2.uid=S.user.uid;if(!m2.t)m2.t=t;m2.s=t;setMeta(m2);S.pushing=false;
