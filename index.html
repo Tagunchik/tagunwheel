@@ -2066,18 +2066,13 @@ label.toggle.mus-off,.field.mus-off{padding:9px 12px;border-radius:13px}
  clip-path:polygon(0 0,100% 0,97% 35%,93% 0,89% 85%,84% 0,80% 50%,74% 0,69% 100%,62% 0,57% 55%,50% 0,44% 90%,38% 0,32% 55%,26% 0,20% 80%,14% 0,8% 45%,3% 0)}
 @keyframes iceGlint{0%,52%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
 
-.wheel-tr{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:5px;flex:none;justify-self:end;align-self:flex-start}
-.wheel-tr.row{flex-direction:row-reverse;align-items:center;gap:8px}
-.wheel-tr.icon .wheel-shuf-btn span{display:none}
-.wheel-tr.icon .wheel-shuf-btn{padding:5px 9px}
-.wheel-shuf-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;margin:0;border-radius:99px;font-size:10.5px;letter-spacing:.7px;font-weight:950;line-height:1.2;text-transform:uppercase;white-space:nowrap;background:rgb(var(--c-283b29));color:var(--lime2);border:1px solid rgb(var(--c-5b8c49));box-shadow:inset 0 1px 0 rgb(255 255 255 / .1),0 0 10px -4px rgb(var(--c-a9ec5d) / .5);transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .2s,border-color .2s}
-.wheel-shuf-btn svg{width:13px;height:13px;flex:none;filter:drop-shadow(0 0 3px rgb(var(--c-a9ec5d) / .6));transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
-.wheel-shuf-btn:hover{border-color:rgb(var(--c-d9ff91));box-shadow:0 0 14px rgb(var(--c-a9ec5d) / .5)}
-.wheel-shuf-btn:active{transform:scale(.94)}
-.wheel-shuf-btn.go svg{transform:rotate(360deg) scale(1.2)}
+.wheel-head{position:relative}
+.wheel-shuf-btn{pointer-events:auto;flex:none;position:absolute;left:0;top:calc(100% + 9px);width:42px;height:42px;padding:0;margin:0;border-radius:13px;border:1px solid rgb(var(--c-5b8c49));background:linear-gradient(160deg,rgb(var(--c-243426)),rgb(var(--c-17231b)));color:rgb(var(--c-d9ff91));display:grid;place-items:center;box-shadow:0 2px 0 rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .1),0 0 12px -4px rgb(var(--c-a9ec5d) / .45);transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .2s,border-color .2s}
+.wheel-shuf-btn svg{width:22px;height:22px;filter:drop-shadow(0 0 4px rgb(var(--c-a9ec5d) / .6));transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+.wheel-shuf-btn:hover{border-color:rgb(var(--c-d9ff91));box-shadow:0 2px 0 rgb(0 0 0 / .4),0 0 16px rgb(var(--c-a9ec5d) / .5)}
+.wheel-shuf-btn:active{transform:scale(.9)}
+.wheel-shuf-btn.go svg{transform:rotate(360deg) scale(1.15)}
 .wheel-shuf-btn.live{animation:statusPulse 1.05s ease-in-out infinite}
-@media(pointer:coarse) and (orientation:portrait){.wheel-shuf-btn{font-size:11px;padding:4px 12px 4px 9px}}
-@media(min-width:901px){.wheel-tr{flex-direction:row-reverse;align-items:center;align-self:flex-start;gap:8px}}
 body.no-wheel #shuffleMain{display:none}
 body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.shuffling #wheelCanvas{pointer-events:none}
 #wheelCanvas.shufHide{opacity:0!important}
@@ -2275,8 +2270,8 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
  <div class="splitter" id="splitter" title="Потяни, чтобы изменить ширину"></div>
  <section class="panel main-panel">
   <div class="wheel-top">
-   <div class="wheel-head"><div class="wheel-head-row"><button type="button" class="wheel-head-btn" id="wheelPickBtn" title="Сменить колесо" aria-haspopup="listbox" aria-expanded="false"><span class="wn"><i class="wn-sp"></i><i class="wn-ch"></i><span class="wheel-name" id="wheelHeading">Главное колесо</span></span><i class="wh-ring" aria-hidden="true"><u><b style="--k:0;--o:1.000"></b><b style="--k:1;--o:0.896"></b><b style="--k:2;--o:0.797"></b><b style="--k:3;--o:0.703"></b><b style="--k:4;--o:0.613"></b><b style="--k:5;--o:0.529"></b><b style="--k:6;--o:0.450"></b><b style="--k:7;--o:0.376"></b><b style="--k:8;--o:0.308"></b><b style="--k:9;--o:0.245"></b><b style="--k:10;--o:0.189"></b><b style="--k:11;--o:0.138"></b><b style="--k:12;--o:0.095"></b><b style="--k:13;--o:0.058"></b><b style="--k:14;--o:0.029"></b><b style="--k:15;--o:0.009"></b></u></i></button><button type="button" class="wheel-add-btn" id="wheelAddBtn" title="Создать колесо" aria-label="Создать колесо">＋</button></div><div class="wheel-desc" id="wheelSubheading">Добавьте варианты и запускайте вращение</div></div>
-   <div class="wheel-tr"><span class="status" id="wheelStatus">СИСТЕМА ГОТОВА</span><button type="button" class="wheel-shuf-btn" id="shuffleMain" title="Перемешать секторы" aria-label="Перемешать секторы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.2c1.7 0 3.2.9 4.1 2.3l3.4 5.4c.9 1.4 2.4 2.3 4.1 2.3H21"/><path d="M3 17h3.2c1.7 0 3.2-.9 4.1-2.3"/><path d="M13.7 9.3c.9-1.4 2.4-2.3 4.1-2.3H21"/><path d="M18.5 4.5L21 7l-2.5 2.5"/><path d="M18.5 14.5L21 17l-2.5 2.5"/></svg><span>Перемешать</span></button></div>
+   <div class="wheel-head"><div class="wheel-head-row"><button type="button" class="wheel-head-btn" id="wheelPickBtn" title="Сменить колесо" aria-haspopup="listbox" aria-expanded="false"><span class="wn"><i class="wn-sp"></i><i class="wn-ch"></i><span class="wheel-name" id="wheelHeading">Главное колесо</span></span><i class="wh-ring" aria-hidden="true"><u><b style="--k:0;--o:1.000"></b><b style="--k:1;--o:0.896"></b><b style="--k:2;--o:0.797"></b><b style="--k:3;--o:0.703"></b><b style="--k:4;--o:0.613"></b><b style="--k:5;--o:0.529"></b><b style="--k:6;--o:0.450"></b><b style="--k:7;--o:0.376"></b><b style="--k:8;--o:0.308"></b><b style="--k:9;--o:0.245"></b><b style="--k:10;--o:0.189"></b><b style="--k:11;--o:0.138"></b><b style="--k:12;--o:0.095"></b><b style="--k:13;--o:0.058"></b><b style="--k:14;--o:0.029"></b><b style="--k:15;--o:0.009"></b></u></i></button><button type="button" class="wheel-add-btn" id="wheelAddBtn" title="Создать колесо" aria-label="Создать колесо">＋</button></div><div class="wheel-desc" id="wheelSubheading">Добавьте варианты и запускайте вращение</div><button type="button" class="wheel-shuf-btn" id="shuffleMain" title="Перемешать секторы" aria-label="Перемешать секторы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.2c1.7 0 3.2.9 4.1 2.3l3.4 5.4c.9 1.4 2.4 2.3 4.1 2.3H21"/><path d="M3 17h3.2c1.7 0 3.2-.9 4.1-2.3"/><path d="M13.7 9.3c.9-1.4 2.4-2.3 4.1-2.3H21"/><path d="M18.5 4.5L21 7l-2.5 2.5"/><path d="M18.5 14.5L21 17l-2.5 2.5"/></svg></button></div>
+   <span class="status" id="wheelStatus">СИСТЕМА ГОТОВА</span>
   </div>
   <div class="wheel-stage" id="wheelStage">
    <canvas id="wheelCanvas" width="1200" height="1200" aria-label="Колесо фортуны"></canvas>
@@ -2336,7 +2331,7 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.30</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.32</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3822,7 +3817,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.30';
+const BUILD='0.47.32';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -10399,26 +10394,6 @@ window.requestWheelMenu=function(id){
  document.addEventListener('click',function(e){if(!hit(e))return;e.stopImmediatePropagation();e.preventDefault();var n=Date.now();if(n-last>500){last=n;try{hap('select')}catch(x){}try{toast(MSG)}catch(x){}}},true);
  ['pointerdown','touchstart','mousedown','input','change','keydown'].forEach(function(n){document.addEventListener(n,function(e){if(n==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(hit(e)){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}},true)});
  init();
-})();
-</script>
-<script>
-(function(){
- var tr=document.querySelector('.wheel-tr'),top=document.querySelector('.wheel-top'),hb=document.getElementById('wheelPickBtn'),btn=document.getElementById('shuffleMain'),st=document.getElementById('wheelStatus'),hd=document.getElementById('wheelHeading');
- if(!tr||!top||!hb||!btn||!st)return;
- function sync(){
-  tr.classList.remove('row','icon');tr.style.height='';
-  if(!top.offsetWidth||window.matchMedia('(min-width:901px)').matches)return;
-  var h=hb.offsetHeight;if(!h)return;
-  if(h>=54){tr.style.height=h+'px';return}
-  var cs=getComputedStyle(top),avail=top.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-hb.offsetWidth-14;
-  tr.classList.add('row');
-  if(st.offsetWidth+8+btn.offsetWidth>avail)tr.classList.add('icon');
- }
- var timers=[];
- function req(){timers.forEach(clearTimeout);timers=[0,350,1000].map(function(ms){return setTimeout(sync,ms)})}
- addEventListener('resize',req);addEventListener('orientationchange',req);
- try{new MutationObserver(req).observe(hd,{childList:true,characterData:true,subtree:true})}catch(e){}
- req();setTimeout(req,1800);
 })();
 </script>
 </body>
