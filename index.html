@@ -2352,7 +2352,7 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.43</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.44</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3839,7 +3839,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.43';
+const BUILD='0.47.44';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -4158,6 +4158,7 @@ async function _switchWheelToImpl(id,opts){
  if(ring&&opts.skipOut)ring.classList.remove('live','release');
  if(opts.skipOut){const nw=$('noWheel');if(nw){nw.classList.add('leaving');await new Promise(r=>setTimeout(r,270));nw.classList.remove('leaving')}}
  let comeIn=true;
+ try{twNameFxHold('.wheel-head-btn .wheel-name')}catch(e){}
  if(opts.skipOut){try{mxPointerHideNow()}catch(e){}}
  if(opts.mutate){comeIn=opts.mutate()!==false}
  else{
@@ -4194,6 +4195,7 @@ async function _switchWheelToImpl(id,opts){
  root.style.removeProperty('--sbw');
  try{if(window.__ptrAway)mxPointerReset()}catch(e){}
  SWAP_BUSY=false;
+ try{twNameFxPlay('.wheel-head-btn .wheel-name')}catch(e){}
  toast(opts.toast||tf('Колесо: {0}',activeCat().name));
 }
 
@@ -10491,6 +10493,20 @@ window.requestWheelMenu=function(id){
   try{hapSeqCancel()}catch(e){}
  }
  window.twNameFxKill=kill;
+ var holdT=0;
+ window.twNameFxHold=function(sel){
+  kill();clearTimeout(holdT);
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  hideOn([sel]);holdT=setTimeout(hideOff,15000);
+ };
+ window.twNameFxPlay=function(sel){
+  clearTimeout(holdT);
+  if(!styleEl||!styleEl.textContent){return}
+  var o={items:[{sel:sel,ch:[],st:null}]};
+  Promise.resolve().then(function(){return new Promise(function(r){setTimeout(r,120)})}).then(function(){
+   try{if(!q1(sel)){hideOff();return}run(o)}catch(e){console.warn('namefx',e);kill()}
+  });
+ };
  window.twNameFxBegin=function(newName,specs){
   kill();
   try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return null}catch(e){}
@@ -10518,7 +10534,7 @@ window.requestWheelMenu=function(id){
    var el=q1(it.sel);if(!el)return;
    var nch=chars(el);if(!nch.length)return;
    var nst=sty(el),och=it.ch,n=och.length,m=nch.length;
-   var dx=nch[0].l-och[0].l,dy=nch[0].t-och[0].t;
+   var dx=n?nch[0].l-och[0].l:0,dy=n?nch[0].t-och[0].t:0;
    var box=document.createElement('div');box.id='twNameFx';if(it.z)box.style.zIndex=String(it.z);document.body.appendChild(box);boxes.push(box);
    var mk=function(c,st,x,y,w,h){
     var s=document.createElement('span');s.className='nfx-c';var q=s.style;
@@ -10528,9 +10544,9 @@ window.requestWheelMenu=function(id){
    var skip=function(c){return /\s/.test(c.c)||c.c==='\u00ad'||c.w<.6};
    var A=och.map(function(c,i){return{sp:skip(c),el:mk(c.c,it.st,c.l+dx,c.t+dy,c.w,c.h),s:(n-1-i)/Math.max(1,n-1),sw:0,dead:false}});
    var B=nch.map(function(c,i){var e2=mk('',nst,c.l,c.t,c.w,c.h);e2.style.opacity='0';return{c:c.c,sp:skip(c),el:e2,s:i/Math.max(1,m-1),sw:0,state:0}});
-   var E=Math.min(1250,420+n*55),D=Math.min(1600,520+m*70);
-   var tot=E+60+D+60;if(tot>maxTot)maxTot=tot;
-   T.push({A:A,B:B,E:E,D:D,tD0:E+60,nst:nst,ost:it.st,box:box});
+   var E=n?Math.min(1250,420+n*55):0,D=Math.min(1600,520+m*70),G0=n?60:0;
+   var tot=E+G0+D+60;if(tot>maxTot)maxTot=tot;
+   T.push({A:A,B:B,E:E,D:D,tD0:E+G0,nst:nst,ost:it.st,box:box});
   });
   if(!T.length){kill();return}
   try{var ev=[],q=0;while(q<maxTot-120){ev.push([Math.round(q),6,.25+.35*Math.random()]);q+=70}ev.push([Math.round(maxTot-60),18,.8]);hapSeq(ev,{prio:3})}catch(e){}
