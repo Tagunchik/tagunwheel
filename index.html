@@ -1891,7 +1891,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 #twAcc .ta-out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;min-height:0;margin:12px 0 0;padding:0;border:0;border-radius:14px;background:none;color:#ffb3b3;font:800 13.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;transition:background .2s}
 #twAcc .ta-out:hover{background:rgba(255,100,100,.1)}
 #twAcc .ta-out svg{width:16px;height:16px}
-#twAcc.show .ta-avbox{animation:taPop .65s .04s both cubic-bezier(.3,1.5,.4,1),taFrame 3.2s .9s ease-in-out infinite}
+#twAcc.show .ta-avbox{animation:taPop .65s .04s both cubic-bezier(.3,1.5,.4,1)}
 #twAcc.show .ta-name,#twAcc.show .ta-mail,#twAcc.show .ta-ver,#twAcc.show .ta-st,#twAcc.show .ta-tiles,#twAcc.show .ta-out{animation:taUp .5s both cubic-bezier(.2,.9,.3,1)}
 #twAcc.show .ta-name{animation-delay:.12s}
 #twAcc.show .ta-mail{animation-delay:.17s}
@@ -2035,12 +2035,16 @@ html.tw-tg #fullscreenBtn,html.tw-tg #fullBtnSide{display:none!important}
 #wpEx b{display:inline-block;animation:exStar 3.4s ease-in-out infinite}
 @keyframes exBreath{0%,100%{opacity:.1}50%{opacity:.75}}
 @keyframes exStar{0%,100%{opacity:.65;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
-#twAcc .ta-avbox{animation:taFrame 3.2s ease-in-out infinite}
+#twAcc .ta-avbox{border-color:rgb(var(--c-a9ec5d) / .7)}
+#twAcc .ta-avbox::before{content:"";position:absolute;inset:-1px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px rgb(var(--c-a9ec5d) / .55),0 0 24px 3px rgb(var(--c-a9ec5d) / .7),0 0 58px 10px rgb(var(--c-a9ec5d) / .42);animation:taGlow 2.6s ease-in-out infinite}
+@keyframes taGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.035)}}
+#twFxLock{position:fixed;inset:0;z-index:2147483646;display:none;background:transparent;touch-action:none}
+#twAcc .ta-avbox.fxnt .ta-avw::after{transition:none}
 @keyframes taFrame{0%,100%{box-shadow:inset 0 1px 0 #ffffff1f,0 10px 26px #000a,0 0 16px -6px rgb(var(--c-a9ec5d) / .35);border-color:rgb(var(--c-5b8c49) / .9)}50%{box-shadow:inset 0 1px 0 #ffffff1f,0 10px 26px #000a,0 0 34px -2px rgb(var(--c-a9ec5d) / .95);border-color:rgb(var(--c-a9ec5d) / .85)}}
 #twAcc .ta-avbox #taFx{position:absolute;pointer-events:none;z-index:5}
 #twAcc .ta-avw::after{transition:opacity .5s}
 #twAcc .ta-avbox.fxing .ta-avw::after{opacity:0;transition:none}
-@media(prefers-reduced-motion:reduce){#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
 </head>
@@ -2294,7 +2298,7 @@ html.tw-tg #fullscreenBtn,html.tw-tg #fullBtnSide{display:none!important}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.22</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.23</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3575,7 +3579,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.22';
+const BUILD='0.47.23';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -9329,11 +9333,13 @@ function closeAcc(byBtn){
 }
 function bindAcc(){
  ['accBtn','accBtnTop'].forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(e){e.stopPropagation();if(menu.classList.contains('show'))closeAcc(true);else{if(menu.classList.contains('closing')&&!S.clBtn&&Date.now()-S.clAt<600)return;openAcc(b)}})});
- document.addEventListener('click',function(e){if(!menu.classList.contains('show'))return;var t=e.target;if(menu.contains(t)||(t.closest&&t.closest('#accBtn,#accBtnTop,#twConfirm,#twCrop,#twChoice,#twWheelMenu')))return;try{if(matchMedia('(pointer:coarse)').matches){e.stopPropagation();e.preventDefault()}}catch(x){}closeAcc()},true);
- document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var wm=$('twWheelMenu');if(wm.classList.contains('show')){wm.classList.remove('show');return}var cf=$('twConfirm');if(cf.classList.contains('show')){cf.classList.remove('show');return}if($('twCrop').classList.contains('show'))return;closeAcc()});
+ document.addEventListener('pointerdown',function(e){S.inAt=0;try{var p=e.composedPath?e.composedPath():[];if(p.indexOf(menu)>=0||p.some(function(n){return n&&n.id&&/^(twConfirm|twCrop|twChoice|twWheelMenu)$/.test(n.id)}))S.inAt=Date.now()}catch(x){}},true);
+ document.addEventListener('keydown',function(e){if(S.fxLock){e.stopImmediatePropagation();e.preventDefault()}},true);
+ document.addEventListener('click',function(e){if(S.fxLock){e.stopPropagation();e.preventDefault();return}if(!menu.classList.contains('show'))return;var t=e.target,p=[];try{p=e.composedPath?e.composedPath():[]}catch(x){}if(p.indexOf(menu)>=0||menu.contains(t)||(t.closest&&t.closest('#accBtn,#accBtnTop,#twConfirm,#twCrop,#twChoice,#twWheelMenu')))return;if(S.inAt&&Date.now()-S.inAt<1500)return;try{if(matchMedia('(pointer:coarse)').matches){e.stopPropagation();e.preventDefault()}}catch(x){}closeAcc()},true);
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var wm=$('twWheelMenu');if(wm.classList.contains('show')){wm.classList.remove('show');return}var cf=$('twConfirm');if(cf.classList.contains('show')){cf.classList.remove('show');return}if($('twCrop').classList.contains('show')||S.fxLock)return;closeAcc()});
  var w0=innerWidth;
  function fitMenu(){if(!menu.classList.contains('show'))return;var vv=window.visualViewport,h=vv?vv.height:innerHeight,top=parseInt(menu.style.top)||0;menu.style.maxHeight=Math.max(200,h-top-8)+'px'}
- addEventListener('resize',function(){var w=innerWidth;if(Math.abs(w-w0)>40){w0=w;closeAcc()}else fitMenu()});
+ addEventListener('resize',function(){var w=innerWidth;if(Math.abs(w-w0)>40){w0=w;if(!(S.inAt&&Date.now()-S.inAt<1500)&&!S.fxLock)closeAcc()}else fitMenu()});
  if(window.visualViewport)visualViewport.addEventListener('resize',fitMenu);
  menu.addEventListener('focusin',function(e){var t=e.target;if(t&&t.tagName==='INPUT')setTimeout(function(){fitMenu();try{t.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}},350)});
  $('taRename').addEventListener('click',function(){openPanel('name',this)});
@@ -9589,18 +9595,25 @@ function fxHaptic(mode,total){
   hapSeq(ev,{prio:3});
  }catch(e){}
 }
+function fxLock(on){
+ S.fxLock=!!on;clearTimeout(S.lkT);
+ var L=$('twFxLock');if(!L){L=document.createElement('div');L.id='twFxLock';document.body.appendChild(L)}
+ L.style.display=on?'block':'none';
+ if(on)S.lkT=setTimeout(function(){fxLock(false)},14000);
+}
 function fxAvatar(mode,url,swap,done){
  var box=document.querySelector('#twAcc .ta-avbox'),av=$('taAv');
  var fin=function(){av.style.transition='opacity .3s';av.style.opacity='';setTimeout(function(){av.style.transition=''},360);if(done)done()};
- if(!box||!av||RM||!url||!menu.classList.contains('show')){if(swap)swap();return}
+ if(!box||!av||RM||!url||!menu.classList.contains('show')){fxLock(false);if(swap)swap();return}
  var old=$('taFx');if(old)old.remove();
+ fxLock(true);
  var im=new Image();
- im.onerror=function(){if(swap)swap()};
+ im.onerror=function(){fxLock(false);if(swap)swap()};
  im.onload=function(){
-  var ar=av.getBoundingClientRect(),S=ar.width;if(S<30){if(swap)swap();return}
-  var dpr=Math.min(3,window.devicePixelRatio||1),M=120,W=S+2*M,bx=box.getBoundingClientRect();
+  var ar=av.getBoundingClientRect(),S=Math.round(ar.width);if(S<30){fxLock(false);if(swap)swap();return}
+  var dpr=Math.min(3,window.devicePixelRatio||1),M=120,W=S+2*M;
   var cv=document.createElement('canvas');cv.id='taFx';
-  cv.style.left=(ar.left-bx.left-M)+'px';cv.style.top=(ar.top-bx.top-M)+'px';cv.style.width=W+'px';cv.style.height=W+'px';
+  cv.style.left=((box.clientWidth-W)/2)+'px';cv.style.top=((box.clientHeight-W)/2)+'px';cv.style.width=W+'px';cv.style.height=W+'px';
   var SP=Math.round(S*dpr),MP=Math.round(M*dpr),WP=SP+2*MP;cv.width=WP;cv.height=WP;box.appendChild(cv);
   var c=cv.getContext('2d');
   var o=document.createElement('canvas');o.width=o.height=SP;var oc=o.getContext('2d');
@@ -9664,10 +9677,15 @@ function fxAvatar(mode,url,swap,done){
    }
    c.restore();c.globalAlpha=1;
    if(t<total+80)requestAnimationFrame(frame);
-   else{cv.style.transition='opacity .5s';cv.style.opacity='0';box.classList.remove('fxing');setTimeout(function(){cv.remove()},560);if(mode==='in')fin();else if(done)done()}
+   else if(mode==='in'){
+    var fin2=function(){if(!cv.isConnected)return;box.classList.add('fxnt');av.style.transition='none';av.style.opacity='';cv.remove();box.classList.remove('fxing');requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.remove('fxnt')})});fxLock(false);if(done)done()};
+    try{hapSeq([[0,26,1],[120,12,.5]],{prio:3})}catch(x){}
+    try{var an=cv.animate([{transform:'scale(1)'},{transform:'scale(1.09)',offset:.26},{transform:'scale(.968)',offset:.54},{transform:'scale(1.02)',offset:.76},{transform:'scale(1)'}],{duration:950,easing:'cubic-bezier(.3,.6,.4,1)'});an.onfinish=fin2;an.oncancel=fin2}catch(x){fin2()}
+   }
+   else{cv.style.transition='opacity .5s';cv.style.opacity='0';box.classList.remove('fxing');setTimeout(function(){cv.remove()},560);fxLock(false);if(done)done()}
   }
   frame(performance.now());
-  setTimeout(function(){if(cv.isConnected){cv.remove();box.classList.remove('fxing');if(mode==='in')fin()}},9000);
+  setTimeout(function(){if(cv.isConnected){cv.remove();box.classList.remove('fxing');av.style.opacity='';fxLock(false)}},11000);
  };
  im.src=url;
 }
@@ -9727,7 +9745,7 @@ function bindAvatar(){
   try{
    var d=cropExport();
    await withTimeout(S.m.fs.setDoc(profRef(),{a:d,t:Date.now()}),15000);
-   closeCrop();var swapIn=function(){AVMEM=d;lset(AV,d);renderAcc();paintWlAvatar();say('Фото обновлено')};setTimeout(function(){fxAvatar('in',d,swapIn)},260);
+   fxLock(true);closeCrop();var swapIn=function(){AVMEM=d;lset(AV,d);renderAcc();paintWlAvatar();say('Фото обновлено')};setTimeout(function(){fxAvatar('in',d,swapIn)},260);
   }catch(e){say('Не удалось сохранить фото. Проверьте интернет и попробуйте ещё раз.')}
   CR.busy=false;ok.disabled=false;ok.textContent=L('Сохранить');
  });
