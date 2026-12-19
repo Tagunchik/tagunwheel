@@ -3,6 +3,31 @@
 <head>
 <meta charset="utf-8">
 <script>
+(function(){try{
+ var h=document.documentElement,u=(location.hash||'')+'&'+(location.search||'');
+ if(/tgWebApp(Data|Version|Platform)/.test(u)||(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData))h.classList.add('tw-tg');
+ var coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
+ var op=function(e){return e.classList.contains('open')&&!e.classList.contains('closing')};
+ var sh=function(e){return e.classList.contains('show')};
+ var vis=function(e){return !e.hidden&&!e.classList.contains('closing')};
+ var SPEC=[['#ask',1,op],['#modal',1,op],['#exModal',1,op],['.dim',1,vis],['#twConfirm,#twChoice,#twCrop,#twWheelMenu',1,sh],['#wheelPop,#themePop,#langPop,#volPop,#sectorPop',0,vis],['#twAcc',0,sh]];
+ function openSet(){var out=[];SPEC.forEach(function(sp){if(!sp[1]&&!coarse)return;var els=document.querySelectorAll(sp[0]);for(var i=0;i<els.length;i++){if(sp[2](els[i]))out.push([els[i],sp[2]])}});return out}
+ var snap=null,blockUntil=0;
+ addEventListener('pointerdown',function(e){snap={t:performance.now(),down:e.target,open:openSet()}},true);
+ addEventListener('click',function(e){
+  var now=performance.now();
+  if(!e.isTrusted){if(now<blockUntil){e.stopImmediatePropagation();e.preventDefault()}return}
+  if(!snap||now-snap.t>1500)return;
+  var t=e.target,dn=snap.down;if(!t||!t.closest||!dn)return;
+  var X=null;for(var i=0;i<snap.open.length;i++){if(snap.open[i][0].contains(dn)){X=snap.open[i]}}
+  if(!X)return;
+  if(X[0].isConnected&&X[1](X[0]))return;
+  if(X[0].contains(t))return;
+  e.stopImmediatePropagation();e.preventDefault();snap=null;blockUntil=now+450;
+ },true);
+}catch(e){}})();
+</script>
+<script>
 /* авто-масштаб интерфейса на больших экранах (Chromium на ПК): приложение подгоняется под размер окна без ручного зума браузера */
 (function(){
  try{
@@ -1866,7 +1891,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 #twAcc .ta-out{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;min-height:0;margin:12px 0 0;padding:0;border:0;border-radius:14px;background:none;color:#ffb3b3;font:800 13.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;transition:background .2s}
 #twAcc .ta-out:hover{background:rgba(255,100,100,.1)}
 #twAcc .ta-out svg{width:16px;height:16px}
-#twAcc.show .ta-avbox{animation:taPop .65s .04s both cubic-bezier(.3,1.5,.4,1)}
+#twAcc.show .ta-avbox{animation:taPop .65s .04s both cubic-bezier(.3,1.5,.4,1),taFrame 3.2s .9s ease-in-out infinite}
 #twAcc.show .ta-name,#twAcc.show .ta-mail,#twAcc.show .ta-ver,#twAcc.show .ta-st,#twAcc.show .ta-tiles,#twAcc.show .ta-out{animation:taUp .5s both cubic-bezier(.2,.9,.3,1)}
 #twAcc.show .ta-name{animation-delay:.12s}
 #twAcc.show .ta-mail{animation-delay:.17s}
@@ -1939,6 +1964,73 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 
 #twAcc .ta-cam{position:absolute;right:-4px;bottom:-4px;z-index:4;width:32px;height:32px;min-width:0;min-height:0;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;color:rgb(var(--c-a9ec5d))}
 #twAcc .ta-cam svg{width:16px;height:16px;position:relative;z-index:1;filter:drop-shadow(0 0 4px rgb(var(--c-a9ec5d) / .7))}
+
+#twWheelMenu{position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;padding:20px;background:rgb(var(--c-030604) / .7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden!important;transition:opacity .3s,visibility 0s .3s}
+#twWheelMenu.show{opacity:1;visibility:visible!important;transition:opacity .3s,visibility 0s}
+#twWheelMenu .tc{width:min(400px,100%);padding:24px;border-radius:26px;background:linear-gradient(180deg,rgb(var(--c-1a281e)),rgb(var(--c-0e1811)));border:1px solid rgb(var(--c-a9ec5d) / .3);box-shadow:0 30px 70px -10px #000;color:rgb(var(--c-f1f8ed));transform:translateY(20px) scale(.95);transition:transform .5s cubic-bezier(.3,1.3,.4,1)}
+#twWheelMenu.show .tc{transform:none}
+#twWheelMenu h3{margin:0 0 8px;font-size:20px;font-weight:900}
+#twWheelMenu p{margin:0 0 16px;color:rgb(var(--c-a8b8a8));font-size:14px;line-height:1.5}
+#twWheelMenu button{display:block;width:100%;height:auto;min-height:52px;padding:12px 16px;margin:0 0 10px;border-radius:16px;border:1px solid rgb(var(--c-a9ec5d) / .3);background:rgb(var(--c-a9ec5d) / .08);color:rgb(var(--c-e4f5d0));font:800 15px/1.25 Inter,"Segoe UI",system-ui,Arial,sans-serif;text-align:left;cursor:pointer}
+#twWheelMenu button small{display:block;font-weight:600;font-size:12px;color:rgb(var(--c-8fa18f));margin-top:3px}
+#twWheelMenu button.pri{background:linear-gradient(145deg,rgb(var(--c-d9ff91)),rgb(var(--c-a9ec5d)) 55%,rgb(var(--c-74b83b)));color:rgb(var(--c-14200d));border:0}
+#twWheelMenu button.pri small{color:rgb(var(--c-3b5420))}
+#twWheelMenu button.dng{background:rgba(255,100,100,.1);border-color:rgba(255,122,122,.4);color:#ffb3b3;text-align:center}
+#twWheelMenu button.dng:active{background:rgba(255,100,100,.2)}
+#twWheelMenu button.pri{text-align:left}
+#twWheelMenu button small{display:block}
+#wheelBoxSec,#wheelBoxSec+.divider{display:none!important}
+#musicBtnSide{display:none!important}
+html.tw-tg #fullscreenBtn,html.tw-tg #fullBtnSide{display:none!important}
+#twWheelMenu .twm-row{display:flex;gap:10px}
+#twWheelMenu .twm-row button{flex:1;margin:0}
+#twWheelMenu #twmMain button{display:flex;align-items:center;gap:10px}
+#twWheelMenu #twmMain button svg{width:20px;height:20px;flex:none}
+#twWheelMenu #twmIn{display:block;width:100%;height:50px;margin:0 0 12px;padding:0 14px;border-radius:16px;border:1px solid rgb(var(--c-a9ec5d) / .4);background:rgb(var(--c-070d09) / .8);color:rgb(var(--c-f1f8ed));font:700 17px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;outline:none;box-sizing:border-box;-webkit-user-select:text!important;user-select:text!important}
+#twWheelMenu #twmIn:focus{border-color:rgb(var(--c-a9ec5d));box-shadow:0 0 0 3px rgb(var(--c-a9ec5d) / .18)}
+#twConfirm .tc-ic{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;color:rgb(var(--c-a9ec5d));background:radial-gradient(circle at 50% 120%,rgb(var(--c-a9ec5d) / .35),rgb(var(--c-a9ec5d) / .05) 70%);box-shadow:inset 0 0 0 1px rgb(var(--c-a9ec5d) / .35),0 0 26px -4px rgb(var(--c-a9ec5d) / .6);animation:soonSpark 2.6s ease-in-out infinite}
+#twConfirm .tc-ic[hidden]{display:none}
+#twConfirm .tc-ic svg{width:28px;height:28px}
+@keyframes soonSpark{0%,100%{box-shadow:inset 0 0 0 1px rgb(var(--c-a9ec5d) / .3),0 0 16px -4px rgb(var(--c-a9ec5d) / .4);transform:scale(1)}50%{box-shadow:inset 0 0 0 1px rgb(var(--c-a9ec5d) / .6),0 0 34px -2px rgb(var(--c-a9ec5d) / .85);transform:scale(1.06)}}
+#twConfirm.one .tc{text-align:center}
+#twConfirm.one button{text-align:center}
+#soonBtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px!important;border:1px dashed rgb(var(--c-a9ec5d) / .55)!important;background:linear-gradient(180deg,rgb(var(--c-a9ec5d) / .09),rgb(var(--c-a9ec5d) / .02))!important;box-shadow:none!important;color:rgb(var(--c-d9ff91));font-weight:800;letter-spacing:.02em;animation:soonDash 3.4s ease-in-out infinite}
+#soonBtn::after{content:none!important}
+#soonBtn .soon-dot{width:7px;height:7px;border-radius:50%;background:rgb(var(--c-a9ec5d));box-shadow:0 0 10px rgb(var(--c-a9ec5d));flex:none;animation:soonBlink 2.2s ease-in-out infinite}
+@keyframes soonDash{0%,100%{border-color:rgb(var(--c-a9ec5d) / .35)}50%{border-color:rgb(var(--c-a9ec5d) / .85)}}
+@keyframes soonBlink{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+#phTop{display:none}
+@media(max-width:900px){
+ #phTop{display:flex;align-items:center;gap:8px;margin:0 0 14px;flex-wrap:nowrap}
+ #phTop .music-pill{flex:1 1 auto;min-width:0;height:40px}
+ #phTop .music-pill #musicBtn{flex:1;white-space:nowrap}
+ #phTop #soonBtn{flex:0 0 auto;height:40px;padding:0 14px;font-size:13px}
+ #phTop #langBtnTop{display:inline-grid!important;place-items:center;flex:none;width:40px!important;height:40px!important;min-width:40px;padding:0!important;border-radius:50%!important}
+ #phTop #langBtnTop svg{width:20px;height:20px}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ html .sector-pop.compact{left:auto;right:10px;width:min(280px,calc(100vw - 100px))!important;padding:8px 10px 9px;gap:5px 8px;grid-template-columns:1fr 1fr;border-radius:16px;transform-origin:top right}
+ html .sector-pop.compact .nav button{height:30px;width:40px}
+ html .sector-pop.compact .f-name input{height:36px}
+ html .sector-pop.compact .f-weight,html .sector-pop.compact .f-color{grid-column:auto}
+ html .sector-pop.compact .field label{font-size:9.5px;margin:0 0 2px;line-height:1.1}
+ html .sector-pop.compact .f-color input[type=color]{height:36px;min-height:0}
+ html .sector-pop.compact .f-weight .cn{display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px;gap:4px;height:36px;align-items:stretch}
+ html .sector-pop.compact .f-weight .cn>input{height:36px!important;min-height:36px!important;font-size:17px!important;padding:0 2px!important}
+ html .sector-pop.compact .f-weight .cn-b{width:34px!important;height:36px!important;min-height:0!important;border-radius:10px!important}
+ html .sector-pop.compact .f-weight .cn-b:before{font-size:20px!important}
+ html .sector-pop.compact .ask-actions{margin-top:3px}
+ html .sector-pop.compact .ask-actions button{height:30px;min-height:0}
+}
+#wpEx{position:relative}
+#wpEx::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 16px rgb(var(--c-a9ec5d) / .9),inset 0 0 12px rgb(var(--c-a9ec5d) / .35);opacity:.12;animation:exBreath 3.4s ease-in-out infinite}
+#wpEx b{display:inline-block;animation:exStar 3.4s ease-in-out infinite}
+@keyframes exBreath{0%,100%{opacity:.1}50%{opacity:.75}}
+@keyframes exStar{0%,100%{opacity:.65;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+#twAcc .ta-avbox{animation:taFrame 3.2s ease-in-out infinite}
+@keyframes taFrame{0%,100%{box-shadow:inset 0 1px 0 #ffffff1f,0 10px 26px #000a,0 0 16px -6px rgb(var(--c-a9ec5d) / .35);border-color:rgb(var(--c-5b8c49) / .9)}50%{box-shadow:inset 0 1px 0 #ffffff1f,0 10px 26px #000a,0 0 34px -2px rgb(var(--c-a9ec5d) / .95);border-color:rgb(var(--c-a9ec5d) / .85)}}
+#twAcc .ta-avbox #taFx{position:absolute;pointer-events:none;z-index:5}
+@media(prefers-reduced-motion:reduce){#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox{animation:none!important}}
 </style>
 
 </head>
@@ -2008,9 +2100,13 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
  <div class="tcr-view" id="tcrView"><canvas id="tcrCv" width="520" height="520"></canvas></div>
  <input type="range" id="tcrZoom" min="1" max="4" step="0.01" value="1" aria-label="Масштаб">
  <div class="tcr-btns"><button type="button" id="tcrNo">Отмена</button><button type="button" class="pri" id="tcrOk">Сохранить</button></div></div></div>
-<div id="twConfirm"><div class="tc" role="alertdialog" aria-modal="true" aria-labelledby="tfT"><h3 id="tfT">Выйти из аккаунта?</h3><p id="tfP">Колёса сохранены в облаке и будут ждать вас при следующем входе. С этого устройства данные будут удалены.</p>
+<div id="twConfirm"><div class="tc" role="alertdialog" aria-modal="true" aria-labelledby="tfT"><div class="tc-ic" id="tfIc" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></div><h3 id="tfT">Выйти из аккаунта?</h3><p id="tfP">Колёса сохранены в облаке и будут ждать вас при следующем входе. С этого устройства данные будут удалены.</p>
  <button type="button" class="pri" id="tfNo"><span id="tfNoT">Остаться</span><small id="tfNoS">Продолжить пользоваться приложением</small></button>
  <button type="button" class="dng" id="tfYes"><span id="tfYesT">Выйти</span></button></div></div>
+<div id="twWheelMenu"><div class="tc" role="dialog" aria-modal="true" aria-labelledby="twmT"><h3 id="twmT"></h3><p id="twmP">Что сделать с этим колесом?</p>
+ <div id="twmMain"><button type="button" class="pri" id="twmRen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Переименовать</span></button><button type="button" class="dng" id="twmDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg><span>Удалить</span></button></div>
+ <div id="twmEdit" hidden><input id="twmIn" type="text" maxlength="25" autocomplete="off" spellcheck="false" placeholder="Название"><div class="twm-row"><button type="button" id="twmCancel">Отмена</button><button type="button" class="pri" id="twmSave">Сохранить</button></div></div>
+</div></div>
 <div id="twChoice"><div class="tc" role="dialog" aria-modal="true"><h3>Какие колёса оставить?</h3><p>На этом устройстве уже есть свои колёса, а в аккаунте сохранены другие. Выберите, какие данные оставить.</p>
  <button type="button" class="pri" id="tcCloud">Взять из аккаунта<small>Колёса с этого устройства будут заменены</small></button>
  <button type="button" id="tcLocal">Оставить с этого устройства<small>Они заменят данные в аккаунте</small></button></div></div>
@@ -2035,6 +2131,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
  <div class="header-actions">
   <button class="small" id="panelBtn" title="Свернуть панель настроек">◀ Панель</button>
   <button class="small" id="themeBtn" title="Тема оформления">◐ Тема</button>
+  <button class="small" id="soonBtn" type="button"><i class="soon-dot"></i><span>Скоро</span></button>
   <div class="music-pill"><button class="small on" id="musicBtn" title="Тихая фоновая музыка">♪ Музыка</button><span class="vol-wrap"><button class="small" id="volBtn" title="Громкость музыки" aria-label="Громкость музыки"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5h2.6L8 1.8v10.4L4.1 9H1.5z" fill="currentColor"/><path d="M10.6 4.4a3.7 3.7 0 0 1 0 5.2M12.6 2.5a6.4 6.4 0 0 1 0 9"/></svg></button><div class="vol-pop" id="volPop" hidden><div class="vol-head"><span>Громкость музыки</span><b id="volVal">34%</b></div><input type="range" id="volRange" min="0" max="100" step="any" value="34" data-smooth aria-label="Громкость музыки"></div></span></div>
   <button class="small" id="fullscreenBtn">⛶ На весь экран</button>
   <button class="small" id="langBtnTop" type="button" title="Выбрать язык" aria-label="Выбрать язык" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg></button>
@@ -2046,6 +2143,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 <main>
 <div class="layout collapsed" id="layout">
  <aside class="panel sidebar">
+  <div id="phTop"></div>
   <div class="side-actions">
    <button class="small" id="themeBtnSide">◐ Тема</button>
    <button class="small" id="musicBtnSide">♪ Музыка</button>
@@ -2186,7 +2284,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.16</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.20</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -2194,7 +2292,7 @@ html.tw-arrive #twAuth .au-card{visibility:hidden}
 <div class="dim" id="eaDim" hidden><div class="ask-card new-card ea-card" role="dialog" aria-modal="true" aria-labelledby="eaTitle">
  <span class="ea-tag"><i class="ea-dot"></i><span>Ранний доступ</span></span>
  <h2 class="ea-title" id="eaTitle">Сервис в раннем доступе</h2>
- <p class="ea-lead">TagunWheel пока в раннем доступе: мы продолжаем его улучшать, поэтому не всё работает идеально.</p>
+ <p class="ea-lead">TagunWheel пока в раннем доступе: мы стараемся всё исправлять и добиваться, чтобы всё работало как надо, но пока не всё может работать идеально.</p>
  <div class="ea-list">
   <div class="ea-item"><div class="ea-ic">✨</div><div><div class="ea-it">Очень много анимаций</div><div class="ea-id">Здесь много требовательных анимаций и эффектов. На слабых телефонах и компьютерах они могут чуть подтормаживать.</div></div></div>
   <div class="ea-item"><div class="ea-ic">🧩</div><div><div class="ea-it">Функций — до мелочей</div><div class="ea-id">Мелочей и возможностей очень много, и мы проверяем их по одной. Какая-то деталь может вести себя не так, как задумано.</div></div></div>
@@ -2289,7 +2387,7 @@ Object.assign(TRT,{
 Object.assign(TRT,{"Не выбрано": ["Not selected", "Non sélectionné", "Sin seleccionar", "Nicht ausgewählt", "Non selezionato", "未选择", "未選択", "선택 안 함", "غير محدد"], "Вибрация недоступна: на этом устройстве нет вибромотора или браузер не даёт к нему доступ.": ["Vibration is unavailable: this device has no vibration motor, or the browser does not allow access to it.", "Vibration indisponible : cet appareil n’a pas de moteur de vibration, ou le navigateur n’y donne pas accès.", "Vibración no disponible: este dispositivo no tiene motor de vibración o el navegador no permite acceder a él.", "Vibration nicht verfügbar: Dieses Gerät hat keinen Vibrationsmotor oder der Browser erlaubt keinen Zugriff darauf.", "Vibrazione non disponibile: questo dispositivo non ha un motore di vibrazione o il browser non ne consente l’accesso.", "振动不可用：此设备没有振动马达，或浏览器不允许访问。", "バイブレーションは利用できません：この端末には振動モーターがないか、ブラウザからアクセスできません。", "진동을 사용할 수 없습니다: 이 기기에 진동 모터가 없거나 브라우저가 접근을 허용하지 않습니다.", "الاهتزاز غير متاح: لا يحتوي هذا الجهاز على محرك اهتزاز أو أن المتصفح لا يسمح بالوصول إليه."]});
 Object.assign(TRT,{"Выйти из TagunWheel?": ["Exit TagunWheel?", "Quitter TagunWheel ?", "¿Salir de TagunWheel?", "TagunWheel beenden?", "Uscire da TagunWheel?", "退出 TagunWheel？", "TagunWheel を終了しますか？", "TagunWheel을(를) 종료할까요?", "الخروج من TagunWheel؟"]});
 Object.assign(TRT,{"Уже есть":["Already added","Déjà ajouté","Ya añadido","Schon da","Già aggiunto","已添加","追加済み","추가됨","مضافة"],"Перейти":["Open","Ouvrir","Abrir","Öffnen","Apri","前往","開く","이동","فتح"]});
-Object.assign(TRT,{"Ранний доступ": ["Early access", "Accès anticipé", "Acceso anticipado", "Früher Zugang", "Accesso anticipato", "抢先体验", "早期アクセス", "얼리 액세스", "وصول مبكر"], "Сервис дорабатывается, возможны баги": ["Still being polished — bugs possible", "En cours d'amélioration — bugs possibles", "En mejora — puede haber errores", "Wird noch verbessert – Fehler möglich", "In miglioramento — possibili bug", "仍在完善中，可能有 bug", "改善中のため、不具合が出る場合があります", "개선 중이라 버그가 있을 수 있어요", "ما زالت الخدمة قيد التحسين وقد تظهر أخطاء"], "Подробнее": ["Details", "Détails", "Detalles", "Details", "Dettagli", "详情", "詳細", "자세히", "التفاصيل"], "Сервис в раннем доступе": ["The service is in early access", "Le service est en accès anticipé", "El servicio está en acceso anticipado", "Der Dienst ist im frühen Zugang", "Il servizio è in accesso anticipato", "服务处于抢先体验阶段", "サービスは早期アクセス中です", "서비스는 얼리 액세스 중이에요", "الخدمة في مرحلة الوصول المبكر"], "TagunWheel пока в раннем доступе: мы продолжаем его улучшать, поэтому не всё работает идеально.": ["TagunWheel is in early access for now: we keep improving it, so not everything works perfectly yet.", "TagunWheel est pour l'instant en accès anticipé : nous continuons à l'améliorer, donc tout n'est pas encore parfait.", "TagunWheel está por ahora en acceso anticipado: seguimos mejorándolo, así que no todo funciona a la perfección.", "TagunWheel befindet sich noch im frühen Zugang: Wir verbessern es weiter, deshalb läuft nicht alles perfekt.", "TagunWheel è per ora in accesso anticipato: continuiamo a migliorarlo, quindi non tutto funziona alla perfezione.", "TagunWheel 目前处于抢先体验阶段：我们仍在不断改进，所以并非所有功能都完美运行。", "TagunWheel は現在早期アクセス中です。改善を続けているため、すべてが完璧に動くわけではありません。", "TagunWheel은 현재 얼리 액세스 단계예요. 계속 개선하고 있어서 모든 게 완벽하게 동작하지는 않아요.", "TagunWheel حالياً في مرحلة الوصول المبكر: نواصل تحسينه، لذلك لا يعمل كل شيء بشكل مثالي بعد."], "Очень много анимаций": ["Lots of animations", "Beaucoup d'animations", "Muchísimas animaciones", "Sehr viele Animationen", "Moltissime animazioni", "大量动画", "アニメーションがたくさん", "애니메이션이 아주 많아요", "الكثير من الرسوم المتحركة"], "Здесь много требовательных анимаций и эффектов. На слабых телефонах и компьютерах они могут чуть подтормаживать.": ["There are many demanding animations and effects. On weaker phones and computers they may stutter a little.", "Il y a beaucoup d'animations et d'effets gourmands. Sur les téléphones et ordinateurs peu puissants, ils peuvent légèrement saccader.", "Hay muchas animaciones y efectos exigentes. En móviles y ordenadores poco potentes pueden ir algo entrecortados.", "Es gibt viele anspruchsvolle Animationen und Effekte. Auf schwächeren Handys und Computern können sie leicht ruckeln.", "Ci sono molte animazioni ed effetti impegnativi. Su telefoni e computer meno potenti possono scattare un po'.", "这里有很多对性能要求较高的动画和特效。在配置较低的手机和电脑上可能会有些卡顿。", "負荷の高いアニメーションやエフェクトが多く、性能の低いスマホやパソコンでは少しカクつくことがあります。", "무거운 애니메이션과 효과가 많아요. 사양이 낮은 휴대폰이나 컴퓨터에서는 조금 끊길 수 있어요.", "هناك الكثير من الرسوم المتحركة والمؤثرات التي تحتاج إلى أداء عالٍ، وقد تتباطأ قليلاً على الهواتف والحواسيب الضعيفة."], "Функций — до мелочей": ["Details everywhere", "Des détails partout", "Detalles por todas partes", "Details bis ins Kleinste", "Dettagli ovunque", "功能细致入微", "細部までこだわった機能", "디테일까지 챙긴 기능", "وظائف حتى أدق التفاصيل"], "Мелочей и возможностей очень много, и мы проверяем их по одной. Какая-то деталь может вести себя не так, как задумано.": ["There are a lot of features and small details, and we check them one by one. Some detail may not behave as intended.", "Il y a énormément de fonctions et de petits détails, que nous vérifions un à un. Certains détails peuvent ne pas se comporter comme prévu.", "Hay muchísimas funciones y pequeños detalles, y los revisamos uno por uno. Algún detalle puede no comportarse como se espera.", "Es gibt sehr viele Funktionen und kleine Details, die wir nach und nach prüfen. Manches verhält sich vielleicht nicht wie gedacht.", "Ci sono moltissime funzioni e piccoli dettagli, che controlliamo uno a uno. Qualche dettaglio potrebbe non comportarsi come previsto.", "功能和细节非常多，我们正在逐一检查。个别细节可能与预期不完全一致。", "機能や細かな部分がとても多く、一つずつ確認しています。一部の動作が想定どおりでないことがあります。", "기능과 세부 요소가 아주 많아서 하나씩 점검하고 있어요. 일부는 의도와 다르게 동작할 수 있어요.", "هناك الكثير من الوظائف والتفاصيل الصغيرة ونراجعها واحدة تلو الأخرى، وقد يتصرف بعضها بشكل مختلف عن المقصود."], "Если что-то пошло не так": ["If something goes wrong", "Si quelque chose ne va pas", "Si algo sale mal", "Wenn etwas schiefgeht", "Se qualcosa va storto", "遇到问题时", "うまくいかないとき", "문제가 생기면", "إذا حدث خطأ ما"], "Если что-то глючит или выглядит странно, просто перезагрузи страницу. Свои колёса хранятся в твоём аккаунте.": ["If something glitches or looks odd, just reload the page. Your wheels are kept in your account.", "Si quelque chose bug ou paraît étrange, recharge simplement la page. Tes roues sont conservées dans ton compte.", "Si algo falla o se ve raro, recarga la página. Tus ruletas se guardan en tu cuenta.", "Wenn etwas hakt oder seltsam aussieht, lade die Seite einfach neu. Deine Räder sind in deinem Konto gespeichert.", "Se qualcosa si blocca o sembra strano, ricarica la pagina. Le tue ruote sono salvate nel tuo account.", "如果出现卡顿或显示异常，刷新页面即可。你的轮盘保存在账号中。", "動作がおかしい、表示が変だと感じたら、ページを再読み込みしてください。ホイールはアカウントに保存されています。", "오류가 나거나 이상하게 보이면 페이지를 새로고침하세요. 휠은 계정에 저장되어 있습니다.", "إذا حدث خلل أو بدا شيء غريبًا، أعد تحميل الصفحة. عجلاتك محفوظة في حسابك."], "Мы постоянно улучшаем": ["We keep improving", "Nous améliorons sans cesse", "Mejoramos constantemente", "Wir verbessern ständig", "Miglioriamo di continuo", "我们在持续改进", "改善を続けています", "계속 개선하고 있어요", "نواصل التحسين باستمرار"], "Скорость, плавность и стабильность становятся лучше с каждым обновлением.": ["Speed, smoothness and stability get better with every update.", "La vitesse, la fluidité et la stabilité s'améliorent à chaque mise à jour.", "La velocidad, la fluidez y la estabilidad mejoran con cada actualización.", "Tempo, Flüssigkeit und Stabilität werden mit jedem Update besser.", "Velocità, fluidità e stabilità migliorano a ogni aggiornamento.", "速度、流畅度和稳定性会随着每次更新不断提升。", "速度・なめらかさ・安定性は、アップデートのたびに良くなっていきます。", "속도, 부드러움, 안정성이 업데이트마다 좋아져요.", "تتحسن السرعة والسلاسة والاستقرار مع كل تحديث."], "Понятно": ["Got it", "Compris", "Entendido", "Verstanden", "Capito", "知道了", "わかりました", "알겠어요", "حسناً"]});
+Object.assign(TRT,{"Ранний доступ": ["Early access", "Accès anticipé", "Acceso anticipado", "Früher Zugang", "Accesso anticipato", "抢先体验", "早期アクセス", "얼리 액세스", "وصول مبكر"], "Сервис дорабатывается, возможны баги": ["Still being polished — bugs possible", "En cours d'amélioration — bugs possibles", "En mejora — puede haber errores", "Wird noch verbessert – Fehler möglich", "In miglioramento — possibili bug", "仍在完善中，可能有 bug", "改善中のため、不具合が出る場合があります", "개선 중이라 버그가 있을 수 있어요", "ما زالت الخدمة قيد التحسين وقد تظهر أخطاء"], "Подробнее": ["Details", "Détails", "Detalles", "Details", "Dettagli", "详情", "詳細", "자세히", "التفاصيل"], "Сервис в раннем доступе": ["The service is in early access", "Le service est en accès anticipé", "El servicio está en acceso anticipado", "Der Dienst ist im frühen Zugang", "Il servizio è in accesso anticipato", "服务处于抢先体验阶段", "サービスは早期アクセス中です", "서비스는 얼리 액세스 중이에요", "الخدمة في مرحلة الوصول المبكر"], "TagunWheel пока в раннем доступе: мы стараемся всё исправлять и добиваться, чтобы всё работало как надо, но пока не всё может работать идеально.": ["TagunWheel is in early access for now: we're working to fix everything and make it all work as it should, but not everything may work perfectly yet.", "TagunWheel est pour l'instant en accès anticipé : nous nous efforçons de tout corriger pour que tout fonctionne comme il faut, mais tout ne fonctionne pas encore parfaitement.", "TagunWheel está por ahora en acceso anticipado: nos esforzamos por corregirlo todo para que funcione como debe, pero aún no todo puede funcionar a la perfección.", "TagunWheel ist vorerst im frühen Zugang: Wir arbeiten daran, alles zu beheben, damit alles so funktioniert, wie es soll, aber noch läuft nicht alles perfekt.", "TagunWheel è per ora in accesso anticipato: ci impegniamo a sistemare tutto perché funzioni come si deve, ma per ora non tutto può funzionare alla perfezione.", "TagunWheel 目前处于抢先体验阶段：我们正努力修复问题，让一切正常运转，但目前并非所有功能都完美无缺。", "TagunWheel は現在早期アクセス中です。すべてが正しく動くよう修正に努めていますが、今はまだ完璧に動かない部分があるかもしれません。", "TagunWheel은 현재 얼리 액세스 중이에요. 모든 것이 제대로 작동하도록 계속 고치고 있지만, 아직은 완벽하지 않을 수 있어요.", "TagunWheel حاليًا في مرحلة الوصول المبكر: نعمل على إصلاح كل شيء ليعمل كما ينبغي، لكن قد لا يعمل كل شيء بشكل مثالي الآن."], "Очень много анимаций": ["Lots of animations", "Beaucoup d'animations", "Muchísimas animaciones", "Sehr viele Animationen", "Moltissime animazioni", "大量动画", "アニメーションがたくさん", "애니메이션이 아주 많아요", "الكثير من الرسوم المتحركة"], "Здесь много требовательных анимаций и эффектов. На слабых телефонах и компьютерах они могут чуть подтормаживать.": ["There are many demanding animations and effects. On weaker phones and computers they may stutter a little.", "Il y a beaucoup d'animations et d'effets gourmands. Sur les téléphones et ordinateurs peu puissants, ils peuvent légèrement saccader.", "Hay muchas animaciones y efectos exigentes. En móviles y ordenadores poco potentes pueden ir algo entrecortados.", "Es gibt viele anspruchsvolle Animationen und Effekte. Auf schwächeren Handys und Computern können sie leicht ruckeln.", "Ci sono molte animazioni ed effetti impegnativi. Su telefoni e computer meno potenti possono scattare un po'.", "这里有很多对性能要求较高的动画和特效。在配置较低的手机和电脑上可能会有些卡顿。", "負荷の高いアニメーションやエフェクトが多く、性能の低いスマホやパソコンでは少しカクつくことがあります。", "무거운 애니메이션과 효과가 많아요. 사양이 낮은 휴대폰이나 컴퓨터에서는 조금 끊길 수 있어요.", "هناك الكثير من الرسوم المتحركة والمؤثرات التي تحتاج إلى أداء عالٍ، وقد تتباطأ قليلاً على الهواتف والحواسيب الضعيفة."], "Функций — до мелочей": ["Details everywhere", "Des détails partout", "Detalles por todas partes", "Details bis ins Kleinste", "Dettagli ovunque", "功能细致入微", "細部までこだわった機能", "디테일까지 챙긴 기능", "وظائف حتى أدق التفاصيل"], "Мелочей и возможностей очень много, и мы проверяем их по одной. Какая-то деталь может вести себя не так, как задумано.": ["There are a lot of features and small details, and we check them one by one. Some detail may not behave as intended.", "Il y a énormément de fonctions et de petits détails, que nous vérifions un à un. Certains détails peuvent ne pas se comporter comme prévu.", "Hay muchísimas funciones y pequeños detalles, y los revisamos uno por uno. Algún detalle puede no comportarse como se espera.", "Es gibt sehr viele Funktionen und kleine Details, die wir nach und nach prüfen. Manches verhält sich vielleicht nicht wie gedacht.", "Ci sono moltissime funzioni e piccoli dettagli, che controlliamo uno a uno. Qualche dettaglio potrebbe non comportarsi come previsto.", "功能和细节非常多，我们正在逐一检查。个别细节可能与预期不完全一致。", "機能や細かな部分がとても多く、一つずつ確認しています。一部の動作が想定どおりでないことがあります。", "기능과 세부 요소가 아주 많아서 하나씩 점검하고 있어요. 일부는 의도와 다르게 동작할 수 있어요.", "هناك الكثير من الوظائف والتفاصيل الصغيرة ونراجعها واحدة تلو الأخرى، وقد يتصرف بعضها بشكل مختلف عن المقصود."], "Если что-то пошло не так": ["If something goes wrong", "Si quelque chose ne va pas", "Si algo sale mal", "Wenn etwas schiefgeht", "Se qualcosa va storto", "遇到问题时", "うまくいかないとき", "문제가 생기면", "إذا حدث خطأ ما"], "Если что-то глючит или выглядит странно, просто перезагрузи страницу. Свои колёса хранятся в твоём аккаунте.": ["If something glitches or looks odd, just reload the page. Your wheels are kept in your account.", "Si quelque chose bug ou paraît étrange, recharge simplement la page. Tes roues sont conservées dans ton compte.", "Si algo falla o se ve raro, recarga la página. Tus ruletas se guardan en tu cuenta.", "Wenn etwas hakt oder seltsam aussieht, lade die Seite einfach neu. Deine Räder sind in deinem Konto gespeichert.", "Se qualcosa si blocca o sembra strano, ricarica la pagina. Le tue ruote sono salvate nel tuo account.", "如果出现卡顿或显示异常，刷新页面即可。你的轮盘保存在账号中。", "動作がおかしい、表示が変だと感じたら、ページを再読み込みしてください。ホイールはアカウントに保存されています。", "오류가 나거나 이상하게 보이면 페이지를 새로고침하세요. 휠은 계정에 저장되어 있습니다.", "إذا حدث خلل أو بدا شيء غريبًا، أعد تحميل الصفحة. عجلاتك محفوظة في حسابك."], "Мы постоянно улучшаем": ["We keep improving", "Nous améliorons sans cesse", "Mejoramos constantemente", "Wir verbessern ständig", "Miglioriamo di continuo", "我们在持续改进", "改善を続けています", "계속 개선하고 있어요", "نواصل التحسين باستمرار"], "Скорость, плавность и стабильность становятся лучше с каждым обновлением.": ["Speed, smoothness and stability get better with every update.", "La vitesse, la fluidité et la stabilité s'améliorent à chaque mise à jour.", "La velocidad, la fluidez y la estabilidad mejoran con cada actualización.", "Tempo, Flüssigkeit und Stabilität werden mit jedem Update besser.", "Velocità, fluidità e stabilità migliorano a ogni aggiornamento.", "速度、流畅度和稳定性会随着每次更新不断提升。", "速度・なめらかさ・安定性は、アップデートのたびに良くなっていきます。", "속도, 부드러움, 안정성이 업데이트마다 좋아져요.", "تتحسن السرعة والسلاسة والاستقرار مع كل تحديث."], "Понятно": ["Got it", "Compris", "Entendido", "Verstanden", "Capito", "知道了", "わかりました", "알겠어요", "حسناً"]});
 function i18nText(n,lang){
  if(n.__scr)return;
  const p=n.parentElement;if(!p||p.closest(I18N_SKIP))return;
@@ -3467,7 +3565,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.16';
+const BUILD='0.47.20';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -3571,7 +3669,7 @@ const NOWHEEL_ID='__none__',MAX_SECTORS=100,MAX_WHEELS=150,MAX_HIST_PER=300,MAX_
 function realCats(){return state.categories.filter(c=>c.id!==NOWHEEL_ID)}
 function noWheel(){const c=activeCat();return !!c&&c.id===NOWHEEL_ID}
 function makeNoWheel(){return{id:NOWHEEL_ID,name:'Нет колёс',items:[],spin:pickSpin(defaultSettings())}}
-function delHintText(){return matchMedia('(pointer:coarse)').matches?'Удерживайте колесо, чтобы удалить его':'Правая кнопка мыши по колесу — удалить его'}
+function delHintText(){return matchMedia('(pointer:coarse)').matches?'Удерживайте колесо, чтобы удалить или переименовать':'Правая кнопка мыши по колесу — удалить или переименовать'}
 function ghostBusy(){if(window.__ghost||resetAnim||LANG_BUSY){toast('Дождитесь окончания анимации');return true}return false}
 function buildWheelPop(){
  const list=$('wheelPopList');if(!list)return;
@@ -3930,7 +4028,7 @@ function bindLongDelete(box,itemSel,getId){
     if(performance.now()-(window.__lpAt||0)<900)return;
     window.__lpAt=performance.now();
     _hapBusy=0;hapRaw([24,32,24,32,40]);
-    requestDeleteWheel(id);
+    (window.requestWheelMenu||requestDeleteWheel)(id);
    },650);
   },320);
  });
@@ -3942,7 +4040,7 @@ function bindLongDelete(box,itemSel,getId){
   const it=e.target.closest(itemSel);if(!it)return;
   e.preventDefault();e.stopPropagation();cancel();
   if(performance.now()-(window.__lpAt||0)<900)return;
-  window.__lpAt=performance.now();requestDeleteWheel(getId(it));
+  window.__lpAt=performance.now();(window.requestWheelMenu||requestDeleteWheel)(getId(it));
  });
  box.addEventListener('click',e=>{if(performance.now()-(window.__lpAt||0)<900||performance.now()-(window.__wpNoClick||0)<500){e.preventDefault();e.stopPropagation()}},true);
 }
@@ -5301,7 +5399,7 @@ addEventListener('click',e=>{if(window.__panelEat&&performance.now()<window.__pa
 addEventListener('pointerdown',e=>{
  if(innerWidth>1180||sideCollapsed)return;
  const side=document.querySelector('.sidebar');
- if(side&&!side.contains(e.target)&&e.target.id!=='dockBtn'&&e.target.id!=='panelBtn'&&!e.target.closest('#themePop,#themeBtn,.cs-pop,.ask,.modal,.dim,#sectorPop,#wheelPop,#langPop,#volPop,.toast')&&!document.querySelector('.ask.open,.modal.open,.dim:not([hidden])')){
+ if(side&&!side.contains(e.target)&&e.target.id!=='dockBtn'&&e.target.id!=='panelBtn'&&!e.target.closest('#themePop,#themeBtn,.cs-pop,.ask,.modal,.dim,#sectorPop,#wheelPop,#langPop,#volPop,.toast,#twConfirm,#twWheelMenu,#twCrop,#twChoice,#twAcc,#accBtn,#accBtnTop')&&!document.querySelector('.ask.open,.modal.open,.dim:not([hidden]),#twConfirm.show,#twWheelMenu.show,#twCrop.show,#twChoice.show,#twAcc.show')){
   const closeIt=()=>{window.__panelEat=performance.now()+500;setCollapsed(true);try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))a.blur()}catch(x){}hapStrong('close');try{playUiClick(1)}catch(x){}try{$('dockBtn').classList.remove('out')}catch(x){}};
   if(e.pointerType==='touch'||e.pointerType==='pen'){
    const x0=e.clientX,y0=e.clientY,t0=performance.now();
@@ -8904,6 +9002,8 @@ var html=document.documentElement;
 (function(){try{var X={"Удалить фото?": ["Delete photo?", "Supprimer la photo ?", "¿Eliminar la foto?", "Foto löschen?", "Eliminare la foto?", "删除照片？", "写真を削除しますか？", "사진을 삭제할까요?", "حذف الصورة؟"], "Фото профиля будет удалено, вместо него снова появится буква имени.": ["Your profile photo will be removed and the first letter of your name will show again.", "La photo de profil sera supprimée et l'initiale de votre nom réapparaîtra.", "Se eliminará la foto de perfil y volverá a verse la inicial de tu nombre.", "Das Profilfoto wird entfernt, stattdessen erscheint wieder der Anfangsbuchstabe.", "La foto profilo verrà rimossa e tornerà l'iniziale del nome.", "头像将被删除，重新显示名字首字母。", "プロフィール写真を削除し、名前の頭文字を表示します。", "프로필 사진을 지우고 이름 첫 글자가 다시 표시돼요.", "ستُحذف صورة الملف وسيظهر الحرف الأول من اسمك مجددًا."], "Оставить": ["Keep", "Garder", "Conservar", "Behalten", "Mantieni", "保留", "残す", "유지", "إبقاء"], "Фото останется как есть": ["The photo stays as it is", "La photo reste inchangée", "La foto se queda como está", "Das Foto bleibt wie es ist", "La foto resta invariata", "照片保持不变", "写真はそのままです", "사진은 그대로 유지돼요", "ستبقى الصورة كما هي"], "Удалить": ["Delete", "Supprimer", "Eliminar", "Löschen", "Elimina", "删除", "削除", "삭제", "حذف"], "Сменить фото": ["Change photo", "Changer la photo", "Cambiar foto", "Foto ändern", "Cambia foto", "更换照片", "写真を変更", "사진 변경", "تغيير الصورة"], "Настроить": ["Adjust", "Ajuster", "Ajustar", "Anpassen", "Regola", "调整", "調整", "조정", "ضبط"], "Удалить фото": ["Delete photo", "Supprimer la photo", "Eliminar foto", "Foto löschen", "Elimina foto", "删除照片", "写真を削除", "사진 삭제", "حذف الصورة"], "Сохраним, когда вы свернёте приложение": ["We'll save when you leave the app", "Enregistrement quand vous quitterez l'appli", "Guardaremos al salir de la app", "Wir speichern, wenn du die App verlässt", "Salveremo quando uscirai dall'app", "离开应用时会自动保存", "アプリを離れるときに保存します", "앱을 나갈 때 저장돼요", "سنحفظ عند مغادرتك التطبيق"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 (function(){try{var X={"Загрузить фото": ["Upload photo", "Importer une photo", "Subir foto", "Foto hochladen", "Carica foto", "上传照片", "写真をアップロード", "사진 업로드", "رفع صورة"], "Выходим…": ["Signing out…", "Déconnexion…", "Cerrando sesión…", "Abmelden…", "Uscita…", "正在退出…", "ログアウト中…", "로그아웃 중…", "جارٍ الخروج…"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 (function(){try{var X={'Сохраним чуть позже…':['Saving shortly…','Enregistrement sous peu…','Guardando en breve…','Wird gleich gespeichert…','Salvataggio a breve…','稍后保存…','まもなく保存します…','곧 저장돼요…','سيُحفظ قريبًا…']};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
+(function(){try{var X={"Скоро": ["Soon", "Bientôt", "Pronto", "Bald", "Presto", "即将推出", "近日公開", "곧 공개", "قريبًا"], "Скоро будет кое-что новое": ["Something new is coming soon", "Du nouveau arrive bientôt", "Pronto habrá algo nuevo", "Bald gibt es etwas Neues", "Presto arriva qualcosa di nuovo", "新功能即将到来", "もうすぐ新しいものが登場します", "곧 새로운 기능이 와요", "قريبًا شيء جديد"], "В будущем здесь появится новая функция. Мы уже работаем над ней, чтобы всё было красиво, удобно и плавно. Следите за обновлениями!": ["A new feature will appear here in the future. We're already working on it to make everything beautiful, convenient and smooth. Stay tuned!", "Une nouvelle fonction apparaîtra ici. Nous y travaillons déjà pour que tout soit beau, pratique et fluide. Restez à l'écoute !", "Aquí aparecerá una nueva función. Ya trabajamos en ella para que todo sea bonito, cómodo y fluido. ¡Atento a las novedades!", "Hier erscheint bald eine neue Funktion. Wir arbeiten daran, dass alles schön, bequem und flüssig wird. Bleib dran!", "Qui arriverà una nuova funzione. Ci stiamo già lavorando per renderla bella, comoda e fluida. Resta aggiornato!", "这里将来会出现新功能。我们已经在努力，让一切既美观又方便、流畅。敬请期待！", "ここに新しい機能が追加される予定です。美しく、便利で、なめらかになるよう開発中です。お楽しみに！", "앞으로 여기에 새로운 기능이 생겨요. 예쁘고 편하고 부드럽게 만들려고 이미 작업 중이에요. 기대해 주세요!", "ستظهر هنا ميزة جديدة مستقبلًا. نعمل عليها بالفعل لتكون جميلة ومريحة وسلسة. ترقّبوا التحديثات!"], "Что сделать с этим колесом?": ["What would you like to do with this wheel?", "Que faire de cette roue ?", "¿Qué quieres hacer con esta ruleta?", "Was möchtest du mit diesem Rad tun?", "Cosa vuoi fare con questa ruota?", "你想对这个转盘做什么？", "このホイールをどうしますか？", "이 휠로 무엇을 할까요?", "ماذا تريد أن تفعل بهذه العجلة؟"], "Переименовать": ["Rename", "Renommer", "Renombrar", "Umbenennen", "Rinomina", "重命名", "名前を変更", "이름 바꾸기", "إعادة تسمية"], "Название": ["Name", "Nom", "Nombre", "Name", "Nome", "名称", "名前", "이름", "الاسم"], "Колесо переименовано": ["Wheel renamed", "Roue renommée", "Rueda renombrada", "Rad umbenannt", "Ruota rinominata", "转盘已重命名", "ホイール名を変更しました", "휠 이름을 바꿨어요", "تمت إعادة تسمية العجلة"], "Удерживайте колесо, чтобы удалить или переименовать": ["Hold a wheel to delete or rename it", "Maintenez une roue pour la supprimer ou la renommer", "Mantén pulsada una ruleta para eliminarla o renombrarla", "Halte ein Rad gedrückt, um es zu löschen oder umzubenennen", "Tieni premuta una ruota per eliminarla o rinominarla", "长按转盘可删除或重命名", "ホイールを長押しして削除または名前変更", "휠을 길게 눌러 삭제하거나 이름을 바꾸세요", "اضغط مطولًا على العجلة لحذفها أو إعادة تسميتها"], "Правая кнопка мыши по колесу — удалить или переименовать": ["Right-click a wheel to delete or rename it", "Clic droit sur une roue pour la supprimer ou la renommer", "Clic derecho en una ruleta para eliminarla o renombrarla", "Rechtsklick auf ein Rad zum Löschen oder Umbenennen", "Clic destro su una ruota per eliminarla o rinominarla", "右键点击转盘可删除或重命名", "ホイールを右クリックして削除または名前変更", "휠을 오른쪽 클릭해 삭제하거나 이름을 바꾸세요", "انقر بزر الفأرة الأيمن على العجلة لحذفها أو إعادة تسميتها"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
+(function(){try{var X={"Вход в TAGUNWHEEL": ["Sign in to TAGUNWHEEL", "Connexion à TAGUNWHEEL", "Acceder a TAGUNWHEEL", "Anmeldung bei TAGUNWHEEL", "Accedi a TAGUNWHEEL", "登录 TAGUNWHEEL", "TAGUNWHEEL にログイン", "TAGUNWHEEL 로그인", "تسجيل الدخول إلى TAGUNWHEEL"], "Масштаб": ["Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "缩放", "ズーム", "확대/축소", "التكبير"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 function L(k){try{return typeof tr==='function'?tr(k):k}catch(e){return k}}
 function F(k,a){try{return typeof tf==='function'?tf(k,a):k.replace('{0}',a)}catch(e){return k.replace('{0}',a)}}
 function ini(n){var c=Array.from(n||'?')[0]||'?';return c.toUpperCase()}
@@ -9218,8 +9318,8 @@ function closeAcc(byBtn){
 }
 function bindAcc(){
  ['accBtn','accBtnTop'].forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(e){e.stopPropagation();if(menu.classList.contains('show'))closeAcc(true);else{if(menu.classList.contains('closing')&&!S.clBtn&&Date.now()-S.clAt<600)return;openAcc(b)}})});
- document.addEventListener('click',function(e){if(!menu.classList.contains('show'))return;var t=e.target;if(menu.contains(t)||(t.closest&&t.closest('#accBtn,#accBtnTop,#twConfirm,#twCrop,#twChoice')))return;closeAcc()},true);
- document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var cf=$('twConfirm');if(cf.classList.contains('show')){cf.classList.remove('show');return}if($('twCrop').classList.contains('show'))return;closeAcc()});
+ document.addEventListener('click',function(e){if(!menu.classList.contains('show'))return;var t=e.target;if(menu.contains(t)||(t.closest&&t.closest('#accBtn,#accBtnTop,#twConfirm,#twCrop,#twChoice,#twWheelMenu')))return;try{if(matchMedia('(pointer:coarse)').matches){e.stopPropagation();e.preventDefault()}}catch(x){}closeAcc()},true);
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var wm=$('twWheelMenu');if(wm.classList.contains('show')){wm.classList.remove('show');return}var cf=$('twConfirm');if(cf.classList.contains('show')){cf.classList.remove('show');return}if($('twCrop').classList.contains('show'))return;closeAcc()});
  var w0=innerWidth;
  function fitMenu(){if(!menu.classList.contains('show'))return;var vv=window.visualViewport,h=vv?vv.height:innerHeight,top=parseInt(menu.style.top)||0;menu.style.maxHeight=Math.max(200,h-top-8)+'px'}
  addEventListener('resize',function(){var w=innerWidth;if(Math.abs(w-w0)>40){w0=w;closeAcc()}else fitMenu()});
@@ -9434,18 +9534,83 @@ function cropExport(){
  var q=.92,d;do{d=out.toDataURL('image/jpeg',q);q-=.06}while(d.length>170000&&q>.5);
  return d;
 }
+function fxAvatar(mode,url,swap,done){
+ var box=document.querySelector('#twAcc .ta-avbox'),av=$('taAv');
+ var fin=function(){av.style.transition='opacity .35s';av.style.opacity='';setTimeout(function(){av.style.transition=''},400);if(done)done()};
+ if(!box||!av||RM||!url||!menu.classList.contains('show')){if(swap)swap();return}
+ var old=$('taFx');if(old)old.remove();
+ var im=new Image();
+ im.onerror=function(){if(swap)swap()};
+ im.onload=function(){
+  var ar=av.getBoundingClientRect(),S=Math.round(ar.width);if(S<30){if(swap)swap();return}
+  var M=90,dpr=Math.min(2,window.devicePixelRatio||1),W=S+2*M,bx=box.getBoundingClientRect(),cv=document.createElement('canvas');
+  cv.id='taFx';cv.style.left=(ar.left-bx.left-M-1)+'px';cv.style.top=(ar.top-bx.top-M-1)+'px';cv.style.width=W+'px';cv.style.height=W+'px';
+  cv.width=W*dpr;cv.height=W*dpr;box.appendChild(cv);
+  var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+  var o=document.createElement('canvas');o.width=o.height=S;var oc=o.getContext('2d');
+  oc.beginPath();oc.arc(S/2,S/2,S/2,0,Math.PI*2);oc.clip();oc.drawImage(im,0,0,S,S);
+  var data=oc.getImageData(0,0,S,S).data,cell=S>100?5:4,n=Math.floor(S/cell),P=[];
+  for(var gy=0;gy<n;gy++)for(var gx=0;gx<n;gx++){
+   var px=Math.min(S-1,Math.floor((gx+.5)*cell)),py=Math.min(S-1,Math.floor((gy+.5)*cell)),k=(py*S+px)*4;
+   if(data[k+3]<128)continue;
+   var ang=Math.random()*Math.PI*2,dist=40+Math.random()*90;
+   P.push({tx:M+gx*cell,ty:M+gy*cell,col:'rgb('+data[k]+','+data[k+1]+','+data[k+2]+')',g:Math.random()<.16,ch:GL.charAt(Math.floor(Math.random()*GL.length)),
+    dx:Math.cos(ang)*dist,dy:Math.sin(ang)*dist-30-Math.random()*40,
+    d:(mode==='out'?(gx/n)*520:Math.random()*520)+Math.random()*120,life:(mode==='out'?900:800)+Math.random()*320,
+    sx:(Math.random()-.5)*280,sy:(Math.random()-.5)*280});
+  }
+  av.style.transition='none';av.style.opacity='0';
+  if(swap)swap();
+  var acc=tcol('#a9ec5d',1),t0=0,total=0;
+  P.forEach(function(p){total=Math.max(total,p.d+p.life)});
+  c.font='700 '+(cell+3)+'px "SF Mono",Menlo,Consolas,monospace';c.textBaseline='top';
+  function draw(p,x,y,al,sz,gl){
+   c.globalAlpha=Math.max(0,Math.min(1,al));
+   if(gl){c.fillStyle=acc;c.fillText(p.ch,x,y)}else{c.fillStyle=p.col;c.fillRect(x,y,sz+.6,sz+.6)}
+  }
+  function frame(now){
+   if(!cv.isConnected)return;
+   if(!t0)t0=now;var t=now-t0;
+   c.clearRect(0,0,W,W);
+   for(var i=0;i<P.length;i++){
+    var p=P[i],q=(t-p.d)/p.life;
+    if(mode==='out'){
+     if(q<=0){draw(p,p.tx,p.ty,1,cell,false);continue}
+     if(q>=1)continue;
+     draw(p,p.tx+p.dx*q*q,p.ty+p.dy*q*q-q*30,1-q*q,cell*(1-.45*q),p.g&&q>.2);
+    }else{
+     if(q<=0)continue;
+     if(q>=1){draw(p,p.tx,p.ty,1,cell,false);continue}
+     var e=1-Math.pow(1-q,3);
+     draw(p,p.tx+p.sx*(1-e),p.ty+p.sy*(1-e),Math.min(1,q*3),cell*(.6+.4*e),p.g&&q<.7);
+    }
+   }
+   c.globalAlpha=1;
+   if(t<total+60)requestAnimationFrame(frame);
+   else{cv.style.transition='opacity .3s';cv.style.opacity='0';setTimeout(function(){cv.remove()},320);fin()}
+  }
+  requestAnimationFrame(frame);
+  setTimeout(function(){if(cv.isConnected){cv.remove();fin()}},4500);
+ };
+ im.src=url;
+}
 function pickFile(){$('taFile').click()}
 async function removeAvatar(){
  if(!S.user)return;
- try{await withTimeout(S.m.fs.setDoc(profRef(),{a:'',t:Date.now()}),15000);AVMEM=null;ldel(AV);renderAcc();paintWlAvatar();say('Фото убрано')}
- catch(e){say('Не удалось убрать фото. Проверьте интернет.')}
+ var old=AVMEM||ls(AV);
+ try{await withTimeout(S.m.fs.setDoc(profRef(),{a:'',t:Date.now()}),15000)}
+ catch(e){say('Не удалось убрать фото. Проверьте интернет.');return}
+ var swap=function(){AVMEM=null;ldel(AV);renderAcc();paintWlAvatar();say('Фото убрано')};
+ if(okAv(old))fxAvatar('out',avUrl(old),swap);else swap();
 }
 function confirmBox(o){
  var el=$('twConfirm');
- $('tfT').textContent=L(o.t);$('tfP').textContent=L(o.p);$('tfNoT').textContent=L(o.no);$('tfNoS').textContent=L(o.nos);$('tfYesT').textContent=L(o.yes);
+ $('tfT').textContent=L(o.t);$('tfP').textContent=L(o.p);$('tfNoT').textContent=L(o.no||'Остаться');$('tfNoS').textContent=L(o.nos||'');$('tfYesT').textContent=L(o.yes);
+ $('tfNo').style.display=o.one?'none':'';$('tfIc').hidden=!o.ic;
+ $('tfYes').classList.toggle('dng',!o.one);$('tfYes').classList.toggle('pri',!!o.one);el.classList.toggle('one',!!o.one);
  el.classList.add('show');
  var close=function(){el.classList.remove('show')};
- $('tfYes').onclick=function(){close();o.ok()};
+ $('tfYes').onclick=function(){close();if(o.ok)o.ok()};
  $('tfNo').onclick=close;
  el.onclick=function(e){if(e.target===el)close()};
 }
@@ -9478,7 +9643,7 @@ function bindAvatar(){
   try{
    var d=cropExport();
    await withTimeout(S.m.fs.setDoc(profRef(),{a:d,t:Date.now()}),15000);
-   AVMEM=d;lset(AV,d);renderAcc();paintWlAvatar();closeCrop();say('Фото обновлено');
+   closeCrop();var swapIn=function(){AVMEM=d;lset(AV,d);renderAcc();paintWlAvatar();say('Фото обновлено')};setTimeout(function(){fxAvatar('in',d,swapIn)},260);
   }catch(e){say('Не удалось сохранить фото. Проверьте интернет и попробуйте ещё раз.')}
   CR.busy=false;ok.disabled=false;ok.textContent=L('Сохранить');
  });
@@ -9654,8 +9819,58 @@ if(html.classList.contains('tw-arrive')){
  setTimeout(function(){html.classList.remove('tw-arrive');enterApp(stopMatrix)},1000);
 }
 if(!navigator.onLine&&ls(HINT)!=='1')netBanner(true,'Нет интернета. Для входа нужна сеть.');
+try{if(typeof LANG!=='undefined'&&LANG!=='ru'&&typeof i18nAll==='function')i18nAll()}catch(e){}
 boot();
 window.__twAuth={S:S,show:showGate};
+window.requestWheelMenu=function(id){
+ try{if(SWAP_BUSY||THEME_BUSY||spinning||id===NOWHEEL_ID)return;if(ghostBusy())return}catch(e){}
+ var cat=state.categories.find(function(c){return c.id===id});if(!cat)return;
+ var el=$('twWheelMenu');$('twmT').textContent=cat.name;$('twmMain').hidden=false;$('twmP').hidden=false;$('twmEdit').hidden=true;
+ el.classList.add('show');
+ var close=function(){el.classList.remove('show')};
+ $('twmRen').onclick=function(){$('twmMain').hidden=true;$('twmP').hidden=true;$('twmEdit').hidden=false;$('twmIn').value=cat.name;setTimeout(function(){try{$('twmIn').focus();$('twmIn').select()}catch(e){}},120)};
+ $('twmDel').onclick=function(){close();setTimeout(function(){requestDeleteWheel(id)},160)};
+ $('twmCancel').onclick=close;
+ var commit=function(){
+  var n=$('twmIn').value.trim().slice(0,25);if(!n){toast('Введите название');return}
+  cat.name=n;close();save();render();try{buildWheelPop()}catch(e){}toast('Колесо переименовано');
+ };
+ $('twmSave').onclick=commit;
+ $('twmIn').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();commit()}};
+ el.onclick=function(e){if(e.target===el)close()};
+};
+(function(){
+ var soon=$('soonBtn');
+ if(soon)soon.addEventListener('click',function(){confirmBox({one:true,ic:true,t:'Скоро будет кое-что новое',p:'В будущем здесь появится новая функция. Мы уже работаем над ней, чтобы всё было красиво, удобно и плавно. Следите за обновлениями!',yes:'Понятно'})});
+ function placeTop(){
+  var top=$('phTop'),ha=document.querySelector('.header-actions'),mp=document.querySelector('.music-pill'),lb=$('langBtnTop'),sb=$('soonBtn'),fs=$('fullscreenBtn'),acc=$('accBtn');
+  if(!top||!ha||!mp||!lb||!sb)return;
+  var ph=false;try{ph=matchMedia('(max-width:900px)').matches}catch(e){}
+  if(ph){if(mp.parentNode!==top||sb.parentNode!==top||lb.parentNode!==top){top.appendChild(mp);top.appendChild(sb);top.appendChild(lb)}}
+  else if(mp.parentNode!==ha||sb.parentNode!==ha||lb.parentNode!==ha){ha.insertBefore(sb,fs);ha.insertBefore(mp,fs);ha.insertBefore(lb,acc)}
+ }
+ placeTop();
+ try{var mq=matchMedia('(max-width:900px)');if(mq.addEventListener)mq.addEventListener('change',placeTop);else if(mq.addListener)mq.addListener(placeTop)}catch(e){}
+ addEventListener('resize',placeTop);
+ var AUD={hid:0,stale:false};
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')AUD.hid=Date.now();else if(AUD.hid&&Date.now()-AUD.hid>1500)AUD.stale=true});
+ function reviveAudio(){
+  try{
+   if(typeof audioCtx==='undefined'||!audioCtx)return;
+   if(typeof spinning!=='undefined'&&spinning)return;
+   var old=audioCtx;
+   try{if(_mSrc){_mSrc.stop();_mSrc.disconnect()}}catch(e){}
+   try{if(_mGain)_mGain.disconnect()}catch(e){}
+   _mSrc=null;_mGain=null;audioCtx=null;master=null;noiseBuf=null;
+   try{old.close()}catch(e){}
+   if(state.settings.sound)ensureAudio();
+   if(state.settings.music)startMusic();
+  }catch(e){}
+ }
+ ['touchend','pointerup','click','keydown'].forEach(function(n){addEventListener(n,function(){if(AUD.stale){AUD.stale=false;reviveAudio()}},{capture:true,passive:true})});
+ try{if(typeof LANG!=='undefined'&&LANG!=='ru'&&typeof i18nTree==='function')i18nTree(document.body)}catch(e){}
+})();
+
 })();
 </script>
 
