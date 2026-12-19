@@ -2077,12 +2077,30 @@ body.no-wheel #shuffleMain{display:none}
 body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.shuffling #wheelCanvas{pointer-events:none}
 #wheelCanvas.shufHide{opacity:0!important}
 #shufFx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}
-@media(prefers-reduced-motion:reduce){#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
+@media (pointer:coarse) and (orientation:portrait){
+ .wheel-top{column-gap:6px!important;gap:6px!important}
+ #wheelStatus{font-size:9.5px!important;padding:5px 8px!important;letter-spacing:.35px!important}
+ .wheel-head{width:100%}
+ .wheel-head-row{width:100%}
+ .wheel-head-btn{flex:1 1 auto;min-width:0}
+ .wheel-desc{white-space:nowrap!important;-webkit-hyphens:manual!important;hyphens:manual!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+#twRot{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:16px;text-align:center;touch-action:none;color:rgb(var(--c-f1f8ed));background:radial-gradient(circle at 50% 40%,rgb(var(--c-1a2a1e)),rgb(var(--c-0b130e)) 72%)}
+#twRot.on{display:flex;animation:trIn .35s ease}
+#twRot .tr-box{display:grid;gap:10px;justify-items:center}
+#twRot .tr-phone{width:46px;height:82px;border:3px solid rgb(var(--c-a9ec5d));border-radius:12px;position:relative;box-shadow:0 0 18px rgb(var(--c-a9ec5d) / .5);animation:trRot 2.8s ease-in-out infinite}
+#twRot .tr-phone i{position:absolute;left:50%;bottom:6px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:rgb(var(--c-a9ec5d))}
+#twRot h3{margin:6px 0 0;font-size:18px;font-weight:900}
+#twRot p{margin:0;font-size:13px;color:rgb(var(--c-9bad9d))}
+@keyframes trRot{0%,16%{transform:rotate(-90deg)}52%,100%{transform:rotate(0)}}
+@keyframes trIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
 </head>
 <body>
 
+<div id="twRot" role="alertdialog" aria-modal="true" aria-live="polite"><div class="tr-box"><div class="tr-phone"><i></i></div><h3>Поверните телефон вертикально</h3><p>TagunWheel работает только в вертикальном режиме</p></div></div>
 <div id="twAuth" role="dialog" aria-modal="true" aria-label="Вход в TAGUNWHEEL">
  <div class="au-bg" aria-hidden="true"><i class="au-orb o1"></i><i class="au-orb o2"></i><i class="au-orb o3"></i><div class="au-ring"></div></div>
  <button type="button" class="au-lang" id="auLang" aria-label="Язык" aria-haspopup="true"><span class="fl" id="auLangFlag"></span><span id="auLangCode">RU</span></button>
@@ -2331,7 +2349,7 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.32</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.35</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3817,7 +3835,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.32';
+const BUILD='0.47.35';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -9403,7 +9421,7 @@ var html=document.documentElement;
 (function(){try{var X={"Загрузить фото": ["Upload photo", "Importer une photo", "Subir foto", "Foto hochladen", "Carica foto", "上传照片", "写真をアップロード", "사진 업로드", "رفع صورة"], "Выходим…": ["Signing out…", "Déconnexion…", "Cerrando sesión…", "Abmelden…", "Uscita…", "正在退出…", "ログアウト中…", "로그아웃 중…", "جارٍ الخروج…"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 (function(){try{var X={'Сохраним чуть позже…':['Saving shortly…','Enregistrement sous peu…','Guardando en breve…','Wird gleich gespeichert…','Salvataggio a breve…','稍后保存…','まもなく保存します…','곧 저장돼요…','سيُحفظ قريبًا…']};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 (function(){try{var X={"Скоро": ["Soon", "Bientôt", "Pronto", "Bald", "Presto", "即将推出", "近日公開", "곧 공개", "قريبًا"], "Скоро будет кое-что новое": ["Something new is coming soon", "Du nouveau arrive bientôt", "Pronto habrá algo nuevo", "Bald gibt es etwas Neues", "Presto arriva qualcosa di nuovo", "新功能即将到来", "もうすぐ新しいものが登場します", "곧 새로운 기능이 와요", "قريبًا شيء جديد"], "В будущем здесь появится новая функция. Мы уже работаем над ней, чтобы всё было красиво, удобно и плавно. Следите за обновлениями!": ["A new feature will appear here in the future. We're already working on it to make everything beautiful, convenient and smooth. Stay tuned!", "Une nouvelle fonction apparaîtra ici. Nous y travaillons déjà pour que tout soit beau, pratique et fluide. Restez à l'écoute !", "Aquí aparecerá una nueva función. Ya trabajamos en ella para que todo sea bonito, cómodo y fluido. ¡Atento a las novedades!", "Hier erscheint bald eine neue Funktion. Wir arbeiten daran, dass alles schön, bequem und flüssig wird. Bleib dran!", "Qui arriverà una nuova funzione. Ci stiamo già lavorando per renderla bella, comoda e fluida. Resta aggiornato!", "这里将来会出现新功能。我们已经在努力，让一切既美观又方便、流畅。敬请期待！", "ここに新しい機能が追加される予定です。美しく、便利で、なめらかになるよう開発中です。お楽しみに！", "앞으로 여기에 새로운 기능이 생겨요. 예쁘고 편하고 부드럽게 만들려고 이미 작업 중이에요. 기대해 주세요!", "ستظهر هنا ميزة جديدة مستقبلًا. نعمل عليها بالفعل لتكون جميلة ومريحة وسلسة. ترقّبوا التحديثات!"], "Что сделать с этим колесом?": ["What would you like to do with this wheel?", "Que faire de cette roue ?", "¿Qué quieres hacer con esta ruleta?", "Was möchtest du mit diesem Rad tun?", "Cosa vuoi fare con questa ruota?", "你想对这个转盘做什么？", "このホイールをどうしますか？", "이 휠로 무엇을 할까요?", "ماذا تريد أن تفعل بهذه العجلة؟"], "Переименовать": ["Rename", "Renommer", "Renombrar", "Umbenennen", "Rinomina", "重命名", "名前を変更", "이름 바꾸기", "إعادة تسمية"], "Название": ["Name", "Nom", "Nombre", "Name", "Nome", "名称", "名前", "이름", "الاسم"], "Колесо переименовано": ["Wheel renamed", "Roue renommée", "Rueda renombrada", "Rad umbenannt", "Ruota rinominata", "转盘已重命名", "ホイール名を変更しました", "휠 이름을 바꿨어요", "تمت إعادة تسمية العجلة"], "Удерживайте колесо, чтобы удалить или переименовать": ["Hold a wheel to delete or rename it", "Maintenez une roue pour la supprimer ou la renommer", "Mantén pulsada una ruleta para eliminarla o renombrarla", "Halte ein Rad gedrückt, um es zu löschen oder umzubenennen", "Tieni premuta una ruota per eliminarla o rinominarla", "长按转盘可删除或重命名", "ホイールを長押しして削除または名前変更", "휠을 길게 눌러 삭제하거나 이름을 바꾸세요", "اضغط مطولًا على العجلة لحذفها أو إعادة تسميتها"], "Правая кнопка мыши по колесу — удалить или переименовать": ["Right-click a wheel to delete or rename it", "Clic droit sur une roue pour la supprimer ou la renommer", "Clic derecho en una ruleta para eliminarla o renombrarla", "Rechtsklick auf ein Rad zum Löschen oder Umbenennen", "Clic destro su una ruota per eliminarla o rinominarla", "右键点击转盘可删除或重命名", "ホイールを右クリックして削除または名前変更", "휠을 오른쪽 클릭해 삭제하거나 이름을 바꾸세요", "انقر بزر الفأرة الأيمن على العجلة لحذفها أو إعادة تسميتها"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
-(function(){try{var X={"Перемешать": ["Shuffle", "Mélanger", "Mezclar", "Mischen", "Mescola", "打乱", "シャッフル", "섞기", "خلط"],"❄ Музыка": ["❄ Music", "❄ Musique", "❄ Música", "❄ Musik", "❄ Musica", "❄ 音乐", "❄ 音楽", "❄ 음악", "❄ الموسيقى"], "Перемешать секторы": ["Shuffle sectors", "Mélanger les secteurs", "Mezclar sectores", "Sektoren mischen", "Mescola i settori", "打乱扇区", "セクターをシャッフル", "섹터 섞기", "خلط القطاعات"], "Нужно хотя бы два сектора": ["At least two sectors are needed", "Il faut au moins deux secteurs", "Hacen falta al menos dos sectores", "Es werden mindestens zwei Sektoren benötigt", "Servono almeno due settori", "至少需要两个扇区", "セクターが2つ以上必要です", "섹터가 두 개 이상 필요해요", "يلزم قطاعان على الأقل"],"Музыка временно отключена со стороны сервиса": ["Music is temporarily turned off on the service side", "La musique est temporairement désactivée côté service", "La música está desactivada temporalmente por parte del servicio", "Die Musik ist vorübergehend seitens des Dienstes abgeschaltet", "La musica è temporaneamente disattivata lato servizio", "背景音乐暂时被服务端关闭", "BGMはサービス側で一時的にオフになっています", "배경 음악은 서비스 측에서 일시적으로 꺼져 있어요", "الموسيقى متوقفة مؤقتًا من جهة الخدمة"],"Вход в TAGUNWHEEL": ["Sign in to TAGUNWHEEL", "Connexion à TAGUNWHEEL", "Acceder a TAGUNWHEEL", "Anmeldung bei TAGUNWHEEL", "Accedi a TAGUNWHEEL", "登录 TAGUNWHEEL", "TAGUNWHEEL にログイン", "TAGUNWHEEL 로그인", "تسجيل الدخول إلى TAGUNWHEEL"], "Масштаб": ["Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "缩放", "ズーム", "확대/축소", "التكبير"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
+(function(){try{var X={"Поверните телефон вертикально": ["Rotate your phone upright", "Tournez votre téléphone à la verticale", "Gira el teléfono en vertical", "Drehen Sie Ihr Handy ins Hochformat", "Ruota il telefono in verticale", "请将手机竖过来", "スマートフォンを縦向きにしてください", "휴대폰을 세로로 돌려 주세요", "أدِر هاتفك إلى الوضع الرأسي"], "TagunWheel работает только в вертикальном режиме": ["TagunWheel works in portrait mode only", "TagunWheel fonctionne uniquement en mode portrait", "TagunWheel solo funciona en modo vertical", "TagunWheel funktioniert nur im Hochformat", "TagunWheel funziona solo in modalità verticale", "TagunWheel 仅支持竖屏模式", "TagunWheel は縦向きでのみ動作します", "TagunWheel은 세로 모드에서만 작동해요", "يعمل TagunWheel في الوضع الرأسي فقط"],"Перемешать": ["Shuffle", "Mélanger", "Mezclar", "Mischen", "Mescola", "打乱", "シャッフル", "섞기", "خلط"],"❄ Музыка": ["❄ Music", "❄ Musique", "❄ Música", "❄ Musik", "❄ Musica", "❄ 音乐", "❄ 音楽", "❄ 음악", "❄ الموسيقى"], "Перемешать секторы": ["Shuffle sectors", "Mélanger les secteurs", "Mezclar sectores", "Sektoren mischen", "Mescola i settori", "打乱扇区", "セクターをシャッフル", "섹터 섞기", "خلط القطاعات"], "Нужно хотя бы два сектора": ["At least two sectors are needed", "Il faut au moins deux secteurs", "Hacen falta al menos dos sectores", "Es werden mindestens zwei Sektoren benötigt", "Servono almeno due settori", "至少需要两个扇区", "セクターが2つ以上必要です", "섹터가 두 개 이상 필요해요", "يلزم قطاعان على الأقل"],"Музыка временно отключена со стороны сервиса": ["Music is temporarily turned off on the service side", "La musique est temporairement désactivée côté service", "La música está desactivada temporalmente por parte del servicio", "Die Musik ist vorübergehend seitens des Dienstes abgeschaltet", "La musica è temporaneamente disattivata lato servizio", "背景音乐暂时被服务端关闭", "BGMはサービス側で一時的にオフになっています", "배경 음악은 서비스 측에서 일시적으로 꺼져 있어요", "الموسيقى متوقفة مؤقتًا من جهة الخدمة"],"Вход в TAGUNWHEEL": ["Sign in to TAGUNWHEEL", "Connexion à TAGUNWHEEL", "Acceder a TAGUNWHEEL", "Anmeldung bei TAGUNWHEEL", "Accedi a TAGUNWHEEL", "登录 TAGUNWHEEL", "TAGUNWHEEL にログイン", "TAGUNWHEEL 로그인", "تسجيل الدخول إلى TAGUNWHEEL"], "Масштаб": ["Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "缩放", "ズーム", "확대/축소", "التكبير"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 function L(k){try{return typeof tr==='function'?tr(k):k}catch(e){return k}}
 function F(k,a){try{return typeof tf==='function'?tf(k,a):k.replace('{0}',a)}catch(e){return k.replace('{0}',a)}}
 function ini(n){var c=Array.from(n||'?')[0]||'?';return c.toUpperCase()}
@@ -10394,6 +10412,47 @@ window.requestWheelMenu=function(id){
  document.addEventListener('click',function(e){if(!hit(e))return;e.stopImmediatePropagation();e.preventDefault();var n=Date.now();if(n-last>500){last=n;try{hap('select')}catch(x){}try{toast(MSG)}catch(x){}}},true);
  ['pointerdown','touchstart','mousedown','input','change','keydown'].forEach(function(n){document.addEventListener(n,function(e){if(n==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(hit(e)){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}},true)});
  init();
+})();
+</script>
+<script>
+(function(){
+ var d=document.getElementById('wheelSubheading');if(!d)return;
+ var busy=false;
+ function fit(){
+  if(busy)return;busy=true;
+  try{
+   d.style.removeProperty('font-size');
+   var base=parseFloat(getComputedStyle(d).fontSize)||13.5,s=base;
+   if(d.scrollWidth>d.clientWidth+1&&getComputedStyle(d).whiteSpace==='nowrap'){
+    while(d.scrollWidth>d.clientWidth+1&&s>10){s-=.5;d.style.setProperty('font-size',s+'px','important')}
+   }
+  }catch(e){}
+  busy=false;
+ }
+ try{new MutationObserver(function(){setTimeout(fit,0)}).observe(d,{childList:true,characterData:true,subtree:true})}catch(e){}
+ addEventListener('resize',function(){setTimeout(fit,60)});addEventListener('orientationchange',function(){setTimeout(fit,300)});
+ setTimeout(fit,300);setTimeout(fit,1500);
+})();
+</script>
+<script>
+(function(){
+ var ov=document.getElementById('twRot');if(!ov)return;
+ function landscapePhone(){try{return matchMedia('(pointer:coarse) and (orientation:landscape) and (max-height:520px)').matches}catch(e){return false}}
+ function coarse(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+ function tg(){return window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null}
+ function lockTG(){try{var w=tg();if(!w||!coarse()||w.isOrientationLocked)return;if(w.isVersionAtLeast&&!w.isVersionAtLeast('8.0'))return;if(innerHeight>=innerWidth&&w.lockOrientation)w.lockOrientation()}catch(e){}}
+ var webTried=0;
+ function lockWeb(){try{if(!coarse()||innerHeight<innerWidth)return;var so=window.screen&&screen.orientation;if(so&&so.lock){var p=so.lock('portrait');if(p&&p.catch)p.catch(function(){})}}catch(e){}}
+ function sync(){
+  var on=landscapePhone();
+  ov.classList.toggle('on',on);document.documentElement.classList.toggle('tw-rot',on);
+  if(!on){lockTG();if(!webTried){webTried=1;lockWeb()}}
+ }
+ addEventListener('resize',sync);addEventListener('orientationchange',function(){setTimeout(sync,150)});
+ try{if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',sync)}catch(e){}
+ ['pointerup','touchend','click'].forEach(function(n){addEventListener(n,function(){lockWeb();lockTG()},{capture:true,passive:true,once:false})});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+ sync();setTimeout(sync,500);setTimeout(sync,1800);
 })();
 </script>
 </body>
