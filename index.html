@@ -2044,9 +2044,31 @@ html.tw-tg #fullscreenBtn,html.tw-tg #fullBtnSide{display:none!important}
 #twAcc .ta-avbox #taFx{position:absolute;pointer-events:none;z-index:5}
 #twAcc .ta-avw::after{transition:opacity .5s}
 #twAcc .ta-avbox.fxing .ta-avw::after{opacity:0;transition:none}
-.mus-off{opacity:.42!important;filter:grayscale(1)!important;cursor:not-allowed}
+.mus-off{opacity:1!important;filter:none!important;cursor:not-allowed}
 .mus-off *{cursor:not-allowed!important}
-.mus-off input{pointer-events:none}
+.mus-off input{pointer-events:none;filter:hue-rotate(140deg) saturate(.8) brightness(1.3)}
+.music-pill.mus-off,#musicBtnSide.mus-off,label.toggle.mus-off,.field.mus-off{position:relative;color:#e8f9ff!important;border:1px solid rgba(196,238,255,.85)!important;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%) -150% 0/260% 100% no-repeat,linear-gradient(155deg,rgba(230,249,255,.34),rgba(116,184,232,.2) 52%,rgba(214,244,255,.3))!important;
+ box-shadow:inset 0 0 12px rgba(255,255,255,.4),inset 0 -5px 10px rgba(110,178,230,.4),0 0 16px rgba(160,222,255,.4)!important;animation:iceGlint 5.5s ease-in-out infinite}
+label.toggle.mus-off,.field.mus-off{padding:9px 12px;border-radius:13px}
+.mus-off label,.mus-off button,.music-pill.mus-off #musicBtn{color:#e8f9ff!important;text-shadow:0 0 8px rgba(170,225,255,.85)}
+.music-pill.mus-off #volBtn svg{filter:drop-shadow(0 0 4px rgba(170,225,255,.9))}
+.mus-off::before{content:"";position:absolute;left:7%;right:7%;top:-5px;height:9px;border-radius:9px 9px 6px 6px;pointer-events:none;z-index:3;filter:drop-shadow(0 1px 2px rgba(120,190,240,.6));
+ background:radial-gradient(circle at 10% 62%,#fff 0 4px,transparent 5px),radial-gradient(circle at 30% 42%,#fff 0 5px,transparent 6px),radial-gradient(circle at 52% 58%,#fff 0 4px,transparent 5px),radial-gradient(circle at 72% 40%,#fff 0 5px,transparent 6px),radial-gradient(circle at 92% 60%,#fff 0 4px,transparent 5px),linear-gradient(#fff,#e1f5ff)}
+.mus-off::after{content:"";position:absolute;left:9%;right:9%;bottom:-8px;height:11px;pointer-events:none;z-index:3;background:linear-gradient(#eaf9ff,#b4e0fb);opacity:.92;filter:drop-shadow(0 1px 1px rgba(110,180,235,.7));
+ clip-path:polygon(0 0,100% 0,97% 35%,93% 0,89% 85%,84% 0,80% 50%,74% 0,69% 100%,62% 0,57% 55%,50% 0,44% 90%,38% 0,32% 55%,26% 0,20% 80%,14% 0,8% 45%,3% 0)}
+@keyframes iceGlint{0%,52%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
+
+.wheel-tr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;justify-self:end;align-self:flex-start}
+.wheel-shuf-btn{pointer-events:auto;flex:none;position:relative;width:34px;height:34px;padding:0;margin:0;border-radius:11px;border:1px solid rgb(var(--c-5b8c49));background:linear-gradient(160deg,rgb(var(--c-243426)),rgb(var(--c-17231b)));color:rgb(var(--c-d9ff91));display:grid;place-items:center;box-shadow:0 2px 0 rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .1),0 0 12px -4px rgb(var(--c-a9ec5d) / .45);transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .2s,border-color .2s}
+.wheel-shuf-btn svg{width:19px;height:19px;filter:drop-shadow(0 0 4px rgb(var(--c-a9ec5d) / .6));transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+.wheel-shuf-btn:hover{border-color:rgb(var(--c-d9ff91));box-shadow:0 2px 0 rgb(0 0 0 / .4),0 0 16px rgb(var(--c-a9ec5d) / .5)}
+.wheel-shuf-btn:active{transform:scale(.9)}
+.wheel-shuf-btn.go svg{transform:rotate(360deg) scale(1.15)}
+body.no-wheel #shuffleMain{display:none}
+body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.shuffling #wheelCanvas{pointer-events:none}
+#wheelCanvas.shufHide{opacity:0!important}
+#shufFx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
@@ -2241,7 +2263,7 @@ html.tw-tg #fullscreenBtn,html.tw-tg #fullBtnSide{display:none!important}
  <section class="panel main-panel">
   <div class="wheel-top">
    <div class="wheel-head"><div class="wheel-head-row"><button type="button" class="wheel-head-btn" id="wheelPickBtn" title="Сменить колесо" aria-haspopup="listbox" aria-expanded="false"><span class="wn"><i class="wn-sp"></i><i class="wn-ch"></i><span class="wheel-name" id="wheelHeading">Главное колесо</span></span><i class="wh-ring" aria-hidden="true"><u><b style="--k:0;--o:1.000"></b><b style="--k:1;--o:0.896"></b><b style="--k:2;--o:0.797"></b><b style="--k:3;--o:0.703"></b><b style="--k:4;--o:0.613"></b><b style="--k:5;--o:0.529"></b><b style="--k:6;--o:0.450"></b><b style="--k:7;--o:0.376"></b><b style="--k:8;--o:0.308"></b><b style="--k:9;--o:0.245"></b><b style="--k:10;--o:0.189"></b><b style="--k:11;--o:0.138"></b><b style="--k:12;--o:0.095"></b><b style="--k:13;--o:0.058"></b><b style="--k:14;--o:0.029"></b><b style="--k:15;--o:0.009"></b></u></i></button><button type="button" class="wheel-add-btn" id="wheelAddBtn" title="Создать колесо" aria-label="Создать колесо">＋</button></div><div class="wheel-desc" id="wheelSubheading">Добавьте варианты и запускайте вращение</div></div>
-   <span class="status" id="wheelStatus">СИСТЕМА ГОТОВА</span>
+   <div class="wheel-tr"><span class="status" id="wheelStatus">СИСТЕМА ГОТОВА</span><button type="button" class="wheel-shuf-btn" id="shuffleMain" title="Перемешать секторы" aria-label="Перемешать секторы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.2c1.7 0 3.2.9 4.1 2.3l3.4 5.4c.9 1.4 2.4 2.3 4.1 2.3H21"/><path d="M3 17h3.2c1.7 0 3.2-.9 4.1-2.3"/><path d="M13.7 9.3c.9-1.4 2.4-2.3 4.1-2.3H21"/><path d="M18.5 4.5L21 7l-2.5 2.5"/><path d="M18.5 14.5L21 17l-2.5 2.5"/></svg></button></div>
   </div>
   <div class="wheel-stage" id="wheelStage">
    <canvas id="wheelCanvas" width="1200" height="1200" aria-label="Колесо фортуны"></canvas>
@@ -2301,7 +2323,7 @@ html.tw-tg #fullscreenBtn,html.tw-tg #fullBtnSide{display:none!important}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.27</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.29</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3787,7 +3809,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.27';
+const BUILD='0.47.29';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -3892,7 +3914,7 @@ function realCats(){return state.categories.filter(c=>c.id!==NOWHEEL_ID)}
 function noWheel(){const c=activeCat();return !!c&&c.id===NOWHEEL_ID}
 function makeNoWheel(){return{id:NOWHEEL_ID,name:'Нет колёс',items:[],spin:pickSpin(defaultSettings())}}
 function delHintText(){return matchMedia('(pointer:coarse)').matches?'Удерживайте колесо, чтобы удалить или переименовать':'Правая кнопка мыши по колесу — удалить или переименовать'}
-function ghostBusy(){if(window.__ghost||resetAnim||LANG_BUSY){toast('Дождитесь окончания анимации');return true}return false}
+function ghostBusy(){if(window.__ghost||resetAnim||LANG_BUSY||window.__shuf){toast('Дождитесь окончания анимации');return true}return false}
 function buildWheelPop(){
  const list=$('wheelPopList');if(!list)return;
  const cats=realCats();
@@ -3924,7 +3946,7 @@ function closeWheelPop(instant){
  _wpT=setTimeout(()=>{pop.classList.remove('closing');pop.hidden=true},360);
 }
 function openWheelPop(){
- if(SWAP_BUSY||THEME_BUSY||spinning)return;
+ if(SWAP_BUSY||THEME_BUSY||spinning||window.__shuf)return;
  buildWheelPop();
  const pop=$('wheelPop'),btn=$('wheelPickBtn');
  clearTimeout(_wpT);pop.classList.remove('closing');
@@ -5208,6 +5230,7 @@ function makeSpinCurve(T){
  return{pos:p=>at(P,p)/A,speed:(p,total)=>at(W,p)*total/A,peak:total=>peak*total/A};
 }
 function spin(){
+ if(window.__shuf)return;
  if(window.__dirFlush)window.__dirFlush();
  try{const _c=activeCat();if(_c&&_c.id!==NOWHEEL_ID)_c.used=Date.now()}catch(_){}
  if(window.__dtBusy||document.documentElement.classList.contains('dt-boot')||LANG_BUSY)return;
@@ -5393,7 +5416,140 @@ $('itemsList').onclick=e=>{
  if(edit){if(ghostBusy())return;const it=activeCat().items.find(x=>x.id===edit.dataset.edit);if(it)openModal('edit',it)}
 };
 $('clearEntriesBtn').onclick=()=>{if(spinning||ghostBusy())return;if(activeCat().items.length){ask('Удалить все секторы этого колеса?').then(ok=>{if(!ok)return;closePanelThen(()=>removeSectors(activeCat().items.map(x=>x.id)))})}};
-$('shuffleBtn').onclick=()=>{if(spinning||ghostBusy())return;const a=activeCat().items;for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}save();render();toast('Секторы перемешаны')};
+window.__shuf=false;
+function shufAudio(){
+ const ctx=ensureAudio();if(!ctx||!master||!noiseBuf)return null;
+ const out=ctx.createGain();out.gain.value=.85;out.connect(master);
+ const A={ctx:ctx,out:out,loop:null,bus:null};
+ A.SC=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093,2349.3];
+ A.blip=(t,f,v,d,dst)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dst||out);o.start(t);o.stop(t+d+.03)};
+ A.sweep=(t,d,f0,f1,q,v,ty,dst)=>{const s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;const bp=ctx.createBiquadFilter();bp.type=ty||'bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f0,t);bp.frequency.exponentialRampToValueAtTime(f1,t+d);const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(bp);bp.connect(g);g.connect(dst||out);s.start(t);s.stop(t+d+.05)};
+ A.thump=(t,f0,f1,v,d,dst)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dst||out);o.start(t);o.stop(t+d+.03)};
+ A.startLoop=()=>{if(A.loop)return;const s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.3;bp.frequency.value=700;const g=ctx.createGain();g.gain.value=0;s.connect(bp);bp.connect(g);g.connect(out);s.start();A.loop={s:s,bp:bp,g:g};g.gain.setTargetAtTime(.05,ctx.currentTime,.12)};
+ A.energy=E=>{if(!A.loop)return;const t=ctx.currentTime;A.loop.bp.frequency.setTargetAtTime(500+E*650,t,.09);A.loop.g.gain.setTargetAtTime(.04+E*.022,t,.09)};
+ A.stopLoop=()=>{const L=A.loop;if(!L)return;A.loop=null;const t=ctx.currentTime;L.g.gain.setTargetAtTime(0,t,.12);setTimeout(()=>{try{L.s.stop()}catch(e){}},700)};
+ A.tap=n=>{const t=ctx.currentTime;for(let i=0;i<9;i++)A.sweep(t+i*.02,.03,2000+i*180,2800+i*200,6,.05);A.blip(t,A.SC[Math.min(A.SC.length-1,(n*2)%9+Math.floor(n/9))],.03,.18);A.thump(t,120,55,.12,.16)};
+ A.cancelSettle=()=>{const b=A.bus;if(!b)return;A.bus=null;const t=ctx.currentTime;try{b.gain.cancelScheduledValues(t);b.gain.setTargetAtTime(0,t,.05)}catch(e){}};
+ A.settle=(ms,arr)=>{const T=ms/1000,t0=ctx.currentTime+.03,bus=ctx.createGain();bus.gain.value=1;bus.connect(out);A.bus=bus;
+  A.sweep(t0,T,300,5200,1.8,.075,'bandpass',bus);
+  const s=arr.slice().sort((x,y)=>x-y),n=Math.min(60,s.length),st=s.length/Math.max(1,n);
+  for(let i=0;i<n;i++){const m=s[Math.floor(i*st)],pr=m/ms;A.blip(t0+m/1000,A.SC[Math.max(0,Math.min(A.SC.length-1,Math.floor(pr*(A.SC.length-2)+Math.random()*2)))],.008+.011*Math.random(),.1,bus)}
+  const te=t0+T-.02;A.thump(te,150,46,.26,.34,bus);A.blip(te+.02,1046.5,.07,.9,bus);A.blip(te+.07,1567.98,.06,1,bus);A.blip(te+.12,2093,.045,1.1,bus);A.sweep(te,.5,6000,1500,1.2,.04,'highpass',bus)};
+ return A;
+}
+function shuffleAnim(fromBtn){
+ const btn=$('shuffleMain');
+ if(btn&&fromBtn){btn.classList.remove('go');void btn.offsetWidth;btn.classList.add('go');setTimeout(()=>btn.classList.remove('go'),520)}
+ if(window.__shuf&&window.__shufCtl){window.__shufCtl.tap();return}
+ if(window.__shuf)return;
+ if(noWheel()){toast('Сначала создайте колесо');return}
+ if(spinning||SWAP_BUSY||THEME_BUSY||window.__ghost||resetAnim||LANG_BUSY||window.__dtBusy){toast('Дождитесь окончания анимации');return}
+ const cat=activeCat(),items=cat.items;
+ if(items.length<2){toast('Нужно хотя бы два сектора');return}
+ try{if(picked>=0||multi.size){closeSelectionInstant();drawWheel()}}catch(e){}
+ try{closeWheelPop(true)}catch(e){}
+ const cv=$('wheelCanvas'),stage=$('wheelStage');
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const permute=()=>{const before=items.map(x=>x.id).join();let tries=0;do{for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}}while(items.map(x=>x.id).join()===before&&++tries<10)};
+ const sA=slices(items.slice());
+ permute();
+ if(reduce||!cv||!stage||!cv.width){save();render();toast('Секторы перемешаны');return}
+ const S=cv.width,snap=()=>{const o=document.createElement('canvas');o.width=o.height=S;o.getContext('2d').drawImage(cv,0,0);return o};
+ const A=snap();let Bimg=A;
+ save();render();
+ window.__shuf=true;document.body.classList.add('shuffling');
+ const OFF=Math.round(S*.25),W=S+2*OFF,C=S/2,u=S/1200,cs=Math.max(8,Math.round(S/(LITE?32:40))),n=Math.ceil(S/cs);
+ const fx=document.createElement('canvas');fx.id='shufFx';fx.width=fx.height=W;fx.style.cssText='left:-25%;top:-25%;width:150%;height:150%';stage.insertBefore(fx,cv.nextSibling);
+ const c=fx.getContext('2d');
+ let dA=null;try{dA=A.getContext('2d').getImageData(0,0,S,S).data}catch(e){}
+ const idxOf=(sl,w)=>{for(let i=0;i<sl.length;i++)if(w>=sl[i].start&&w<sl[i].end)return i;return sl.length-1};
+ const cells=[],nA=sA.length;
+ for(let gy=0;gy<n;gy++)for(let gx=0;gx<n;gx++){
+  const x0=gx*cs,y0=gy*cs,w=Math.min(cs,S-x0),h=Math.min(cs,S-y0),cx=x0+w/2,cy=y0+h/2,dx=cx-C,dy=cy-C,rr=Math.hypot(dx,dy);
+  if(rr>C*1.02)continue;
+  const k=(Math.min(S-1,Math.floor(cy))*S+Math.min(S-1,Math.floor(cx)))*4;
+  if(dA?dA[k+3]<=40:rr>=C*.9)continue;
+  const wa=(((Math.atan2(dy,dx)-rotation+Math.PI/2)%TAU)+TAU)%TAU,sg=Math.random()<.5?-1:1;
+  cells.push({x0:x0,y0:y0,w:w,h:h,hx:dx,hy:dy,wa:wa,th:Math.atan2(dy,dx),om:(.5+Math.random()*1.6)*sg,ro:rr*(.4+Math.random()*.8)+Math.random()*C*.12,ph:Math.random()*6.28,fq:.6+Math.random()*1.2,bi:Math.random(),s:1,tg:0,wait:idxOf(sA,wa)/Math.max(1,nA)*420+Math.random()*160,dur:650+Math.random()*300});
+ }
+ const acc=T('#a9ec5d'),ss=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ const AU=shufAudio();
+ const SHC={state:'chaos',E:1.4,burst:1,lastTap:performance.now(),startT:performance.now(),taps:1,pending:false};
+ cv.classList.add('shufHide');
+ if(AU){AU.startLoop();AU.energy(SHC.E);AU.tap(0)}
+ try{hapSeq([[0,30,1],[70,12,.6]],{prio:3})}catch(e){}
+ let last=0,tt=0,done=false,settleStart=0,settleMs=0;
+ const beginSettle=now=>{
+  SHC.state='settle';settleStart=now;
+  try{drawWheel()}catch(e){}Bimg=snap();
+  const sB=slices(items),nB=sB.length;let mx=0;const arr=[];
+  cells.forEach(cl=>{cl.tg=1;cl.wait=idxOf(sB,cl.wa)/Math.max(1,nB)*380+Math.random()*140;cl.dur=700+Math.random()*300;mx=Math.max(mx,cl.wait+cl.dur);arr.push(cl.wait+cl.dur)});
+  settleMs=mx;
+  if(AU){AU.stopLoop();AU.settle(mx,arr)}
+  try{const ev=[];let q=0;while(q<mx-250){const p=q/mx;ev.push([Math.round(q),Math.round(5+10*p),.1+.6*p*p]);q+=Math.round(150-100*p)}ev.push([Math.round(mx-170),30,1]);ev.push([Math.round(mx-70),18,.7]);hapSeq(ev,{prio:3})}catch(e){}
+ };
+ const resumeChaos=now=>{
+  SHC.state='chaos';
+  cells.forEach(cl=>{cl.tg=0;cl.wait=Math.random()*120;cl.dur=420+Math.random()*350});
+  if(AU){AU.cancelSettle();AU.startLoop()}
+  try{hapSeqCancel()}catch(e){}
+ };
+ const finish=()=>{
+  if(done)return;done=true;
+  cv.classList.remove('shufHide');try{drawWheel()}catch(e){}
+  fx.style.transition='opacity .22s';fx.style.opacity='0';setTimeout(()=>{try{fx.remove()}catch(e){}},260);
+  if(AU){try{AU.stopLoop()}catch(e){}}
+  window.__shuf=false;window.__shufCtl=null;document.body.classList.remove('shuffling');
+  if(SHC.pending){SHC.pending=false;setTimeout(()=>shuffleAnim(true),80)}
+ };
+ window.__shufCtl={tap:()=>{
+  if(SHC.state==='spring'){SHC.pending=true;return}
+  const now=performance.now();SHC.taps++;permute();save();render();
+  SHC.E=Math.min(4,SHC.E+1.3);SHC.burst=1;SHC.lastTap=now;
+  if(SHC.state==='settle')resumeChaos(now);
+  if(AU){AU.tap(SHC.taps);AU.energy(SHC.E)}
+  try{hapSeq([[0,14,.7+Math.min(.3,SHC.E*.06)],[45,8,.45]],{prio:3})}catch(e){}
+ }};
+ const frame=now=>{
+  if(done)return;
+  try{
+   if(!last)last=now;const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;
+   SHC.E=Math.max(1,SHC.E*Math.exp(-dt/1.1));SHC.burst*=Math.exp(-dt/.35);
+   if(AU&&SHC.state==='chaos')AU.energy(SHC.E);
+   if(SHC.state==='chaos'&&now-SHC.lastTap>650&&now-SHC.startT>1000)beginSettle(now);
+   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,W,W);
+   let allHome=true;const sp=1+SHC.E*2.2,bu=SHC.burst;
+   for(let i=0;i<cells.length;i++){
+    const cl=cells[i];
+    if(cl.wait>0)cl.wait-=dt*1000;
+    else{const d=dt*1000/cl.dur;if(cl.s<cl.tg)cl.s=Math.min(cl.tg,cl.s+d);else if(cl.s>cl.tg)cl.s=Math.max(cl.tg,cl.s-d)}
+    if(cl.s<1)allHome=false;
+    cl.th+=cl.om*sp*dt;
+    const e=ss(cl.s),r=cl.ro*(1+.28*Math.sin(cl.ph+tt*cl.fq))*(1+bu*cl.bi*.6);
+    const x=C+Math.cos(cl.th)*r*(1-e)+cl.hx*e,y=C+Math.sin(cl.th)*r*(1-e)+cl.hy*e;
+    const sc=(.62+.38*e)*(1+.12*bu*(1-e)),dw=cl.w*sc,dh=cl.h*sc,dx=x-dw/2+OFF,dy=y-dh/2+OFF;
+    const m=ss((cl.s-.55)/.45);
+    if(m<.02){c.globalAlpha=1;c.drawImage(A,cl.x0,cl.y0,cl.w,cl.h,dx,dy,dw,dh)}
+    else if(m>.98){c.globalAlpha=1;c.drawImage(Bimg,cl.x0,cl.y0,cl.w,cl.h,dx,dy,dw,dh)}
+    else{c.globalAlpha=1;c.drawImage(A,cl.x0,cl.y0,cl.w,cl.h,dx,dy,dw,dh);c.globalAlpha=m;c.drawImage(Bimg,cl.x0,cl.y0,cl.w,cl.h,dx,dy,dw,dh)}
+    const ta=(1-e)*(.16+.1*Math.min(1,SHC.E-.4));
+    if(ta>.03){c.globalAlpha=ta;c.fillStyle=acc;c.fillRect(dx,dy,dw,dh)}
+   }
+   c.globalAlpha=1;
+   if(SHC.state==='settle'&&allHome&&now-settleStart>settleMs-50){
+    SHC.state='spring';
+    try{hapSeq([[0,26,1],[110,12,.5]],{prio:3})}catch(e){}
+    try{const an=fx.animate([{transform:'scale(1)'},{transform:'scale(1.04)',offset:.28},{transform:'scale(.99)',offset:.58},{transform:'scale(1.008)',offset:.8},{transform:'scale(1)'}],{duration:640,easing:'cubic-bezier(.3,.6,.4,1)'});an.onfinish=finish;an.oncancel=finish}catch(e){finish()}
+    return;
+   }
+   requestAnimationFrame(frame);
+  }catch(e){finish()}
+ };
+ requestAnimationFrame(frame);
+ setTimeout(()=>{if(!done&&SHC.state==='spring')return},0);
+}
+$('shuffleMain').onclick=()=>shuffleAnim(true);
+$('shuffleBtn').onclick=()=>{const go=()=>shuffleAnim(false);if(window.matchMedia('(max-width:900px)').matches&&typeof closePanelThen==='function')closePanelThen(go);else go()};
 $('resetAllBtn').onclick=()=>{if(spinning||ghostBusy())return;ask('Сбросить все колёса и настройки?').then(ok=>{if(!ok)return;localStorage.removeItem(STORE);state={categories:[makeNoWheel()],active:NOWHEEL_ID,history:[],settings:defaultSettings()};rotation=0;glow=null;celebrateUntil=0;save();render();toast('Всё сброшено — колёс нет')})};
 if($('wpEx'))$('wpEx').onclick=()=>{if(SWAP_BUSY||THEME_BUSY||spinning||ghostBusy())return;closeWheelPop();setTimeout(openExamples,220)};
 $('spinBtn').onclick=()=>{persistSettings();spin()};
@@ -5438,7 +5594,7 @@ function musicContext(){
 function paintMusicBtn(){
  const b=$('musicBtn');if(!b)return;
  b.classList.toggle('on',!!state.settings.music);
- b.textContent=state.settings.music?(musicLive?'♪ Музыка':'♪ Музыка'):'♪ Выкл';
+ b.textContent=MUSIC_DISABLED?'❄ Музыка':(state.settings.music?(musicLive?'♪ Музыка':'♪ Музыка'):'♪ Выкл');
 }
 function musicVol(){return Math.max(0,Math.min(1,(state.settings.musicVol==null?34:state.settings.musicVol)/100))}
 let _mBuf=null,_mSrc=null,_mGain=null,_mLoading=false,_mElem=false;
@@ -5447,7 +5603,7 @@ let _hushOn=false,_hushT=0;
 function musicSetLevel(v){try{if(_hushOn)return;if(_mGain&&audioCtx)_mGain.gain.setTargetAtTime(v*MUSIC_K,audioCtx.currentTime,.07)}catch(e){}}
 function musicHush(ms){try{if(!_mGain||!audioCtx)return;const t=audioCtx.currentTime,g=_mGain.gain;_hushOn=true;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(0,t,.32);clearTimeout(_hushT);_hushT=setTimeout(musicUnhush,Math.max(500,ms))}catch(e){}}
 function musicUnhush(){try{clearTimeout(_hushT);if(!_hushOn)return;_hushOn=false;if(!_mGain||!audioCtx)return;const t=audioCtx.currentTime,g=_mGain.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(musicVol()*MUSIC_K*(typeof spinning!=='undefined'&&spinning?.47:1),t,.8)}catch(e){}}
-const MUSIC_DISABLED=true;
+var MUSIC_DISABLED=true;
 function startMusic(){
  if(MUSIC_DISABLED||!state.settings.music)return;
  musicLive=true;
@@ -6941,6 +7097,7 @@ function hideSectorPop(instant){
  sp.classList.add('closing');window.__spT=setTimeout(()=>{sp.classList.remove('closing');sp.hidden=true},360);
 }
 function openSector(i){
+ if(window.__shuf)return;
  playSelectPop();
  const cat=activeCat();if(!cat||!cat.items[i])return;
  if(picked===i&&!$('sectorPop').hidden)return;
@@ -7119,7 +7276,7 @@ function mxDeferFeedback(e,kind){
 }
 document.addEventListener('pointerdown',e=>{
  const el=e.target.closest&&e.target.closest('button,.toggle,summary');
- if(!el||el.disabled||el.closest('.hub')||el.id==='hub')return;
+ if(!el||el.disabled||el.closest('.hub')||el.id==='hub'||el.closest('.mus-off'))return;
  if(el.classList.contains('toggle')&&mxToggleMiss(e,el))return;
  if(el.id==='dockBtn'&&matchMedia('(pointer:coarse) and (orientation:portrait)').matches&&!el.classList.contains('out'))return;
  {const _k=el.classList.contains('danger')?2:(el.classList.contains('primary')?1:0);
@@ -7138,7 +7295,7 @@ document.addEventListener('dragstart',e=>{if(e.target&&e.target.tagName==='IMG')
 document.addEventListener('selectstart',e=>{if(e.target&&e.target.closest&&e.target.closest('.brand-emblem,.hub,.wheel-stage'))e.preventDefault()},true);
 document.addEventListener('contextmenu',e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()},true);
 document.addEventListener('keydown',e=>{
- if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.tagName==='BUTTON'&&!e.target.disabled&&!e.repeat)playUiClick(e.target.classList.contains('danger')?2:0);
+ if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.tagName==='BUTTON'&&!e.target.disabled&&!e.repeat&&!(e.target.closest&&e.target.closest('.mus-off')))playUiClick(e.target.classList.contains('danger')?2:0);
 },true);
 
 /* --- перемещаемая кнопка-меню: просто потяни (сенсор) --- */
@@ -9236,7 +9393,7 @@ var html=document.documentElement;
 (function(){try{var X={"Загрузить фото": ["Upload photo", "Importer une photo", "Subir foto", "Foto hochladen", "Carica foto", "上传照片", "写真をアップロード", "사진 업로드", "رفع صورة"], "Выходим…": ["Signing out…", "Déconnexion…", "Cerrando sesión…", "Abmelden…", "Uscita…", "正在退出…", "ログアウト中…", "로그아웃 중…", "جارٍ الخروج…"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 (function(){try{var X={'Сохраним чуть позже…':['Saving shortly…','Enregistrement sous peu…','Guardando en breve…','Wird gleich gespeichert…','Salvataggio a breve…','稍后保存…','まもなく保存します…','곧 저장돼요…','سيُحفظ قريبًا…']};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 (function(){try{var X={"Скоро": ["Soon", "Bientôt", "Pronto", "Bald", "Presto", "即将推出", "近日公開", "곧 공개", "قريبًا"], "Скоро будет кое-что новое": ["Something new is coming soon", "Du nouveau arrive bientôt", "Pronto habrá algo nuevo", "Bald gibt es etwas Neues", "Presto arriva qualcosa di nuovo", "新功能即将到来", "もうすぐ新しいものが登場します", "곧 새로운 기능이 와요", "قريبًا شيء جديد"], "В будущем здесь появится новая функция. Мы уже работаем над ней, чтобы всё было красиво, удобно и плавно. Следите за обновлениями!": ["A new feature will appear here in the future. We're already working on it to make everything beautiful, convenient and smooth. Stay tuned!", "Une nouvelle fonction apparaîtra ici. Nous y travaillons déjà pour que tout soit beau, pratique et fluide. Restez à l'écoute !", "Aquí aparecerá una nueva función. Ya trabajamos en ella para que todo sea bonito, cómodo y fluido. ¡Atento a las novedades!", "Hier erscheint bald eine neue Funktion. Wir arbeiten daran, dass alles schön, bequem und flüssig wird. Bleib dran!", "Qui arriverà una nuova funzione. Ci stiamo già lavorando per renderla bella, comoda e fluida. Resta aggiornato!", "这里将来会出现新功能。我们已经在努力，让一切既美观又方便、流畅。敬请期待！", "ここに新しい機能が追加される予定です。美しく、便利で、なめらかになるよう開発中です。お楽しみに！", "앞으로 여기에 새로운 기능이 생겨요. 예쁘고 편하고 부드럽게 만들려고 이미 작업 중이에요. 기대해 주세요!", "ستظهر هنا ميزة جديدة مستقبلًا. نعمل عليها بالفعل لتكون جميلة ومريحة وسلسة. ترقّبوا التحديثات!"], "Что сделать с этим колесом?": ["What would you like to do with this wheel?", "Que faire de cette roue ?", "¿Qué quieres hacer con esta ruleta?", "Was möchtest du mit diesem Rad tun?", "Cosa vuoi fare con questa ruota?", "你想对这个转盘做什么？", "このホイールをどうしますか？", "이 휠로 무엇을 할까요?", "ماذا تريد أن تفعل بهذه العجلة؟"], "Переименовать": ["Rename", "Renommer", "Renombrar", "Umbenennen", "Rinomina", "重命名", "名前を変更", "이름 바꾸기", "إعادة تسمية"], "Название": ["Name", "Nom", "Nombre", "Name", "Nome", "名称", "名前", "이름", "الاسم"], "Колесо переименовано": ["Wheel renamed", "Roue renommée", "Rueda renombrada", "Rad umbenannt", "Ruota rinominata", "转盘已重命名", "ホイール名を変更しました", "휠 이름을 바꿨어요", "تمت إعادة تسمية العجلة"], "Удерживайте колесо, чтобы удалить или переименовать": ["Hold a wheel to delete or rename it", "Maintenez une roue pour la supprimer ou la renommer", "Mantén pulsada una ruleta para eliminarla o renombrarla", "Halte ein Rad gedrückt, um es zu löschen oder umzubenennen", "Tieni premuta una ruota per eliminarla o rinominarla", "长按转盘可删除或重命名", "ホイールを長押しして削除または名前変更", "휠을 길게 눌러 삭제하거나 이름을 바꾸세요", "اضغط مطولًا على العجلة لحذفها أو إعادة تسميتها"], "Правая кнопка мыши по колесу — удалить или переименовать": ["Right-click a wheel to delete or rename it", "Clic droit sur une roue pour la supprimer ou la renommer", "Clic derecho en una ruleta para eliminarla o renombrarla", "Rechtsklick auf ein Rad zum Löschen oder Umbenennen", "Clic destro su una ruota per eliminarla o rinominarla", "右键点击转盘可删除或重命名", "ホイールを右クリックして削除または名前変更", "휠을 오른쪽 클릭해 삭제하거나 이름을 바꾸세요", "انقر بزر الفأرة الأيمن على العجلة لحذفها أو إعادة تسميتها"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
-(function(){try{var X={"Музыка временно отключена со стороны сервиса": ["Music is temporarily turned off on the service side", "La musique est temporairement désactivée côté service", "La música está desactivada temporalmente por parte del servicio", "Die Musik ist vorübergehend seitens des Dienstes abgeschaltet", "La musica è temporaneamente disattivata lato servizio", "背景音乐暂时被服务端关闭", "BGMはサービス側で一時的にオフになっています", "배경 음악은 서비스 측에서 일시적으로 꺼져 있어요", "الموسيقى متوقفة مؤقتًا من جهة الخدمة"],"Вход в TAGUNWHEEL": ["Sign in to TAGUNWHEEL", "Connexion à TAGUNWHEEL", "Acceder a TAGUNWHEEL", "Anmeldung bei TAGUNWHEEL", "Accedi a TAGUNWHEEL", "登录 TAGUNWHEEL", "TAGUNWHEEL にログイン", "TAGUNWHEEL 로그인", "تسجيل الدخول إلى TAGUNWHEEL"], "Масштаб": ["Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "缩放", "ズーム", "확대/축소", "التكبير"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
+(function(){try{var X={"❄ Музыка": ["❄ Music", "❄ Musique", "❄ Música", "❄ Musik", "❄ Musica", "❄ 音乐", "❄ 音楽", "❄ 음악", "❄ الموسيقى"], "Перемешать секторы": ["Shuffle sectors", "Mélanger les secteurs", "Mezclar sectores", "Sektoren mischen", "Mescola i settori", "打乱扇区", "セクターをシャッフル", "섹터 섞기", "خلط القطاعات"], "Нужно хотя бы два сектора": ["At least two sectors are needed", "Il faut au moins deux secteurs", "Hacen falta al menos dos sectores", "Es werden mindestens zwei Sektoren benötigt", "Servono almeno due settori", "至少需要两个扇区", "セクターが2つ以上必要です", "섹터가 두 개 이상 필요해요", "يلزم قطاعان على الأقل"],"Музыка временно отключена со стороны сервиса": ["Music is temporarily turned off on the service side", "La musique est temporairement désactivée côté service", "La música está desactivada temporalmente por parte del servicio", "Die Musik ist vorübergehend seitens des Dienstes abgeschaltet", "La musica è temporaneamente disattivata lato servizio", "背景音乐暂时被服务端关闭", "BGMはサービス側で一時的にオフになっています", "배경 음악은 서비스 측에서 일시적으로 꺼져 있어요", "الموسيقى متوقفة مؤقتًا من جهة الخدمة"],"Вход в TAGUNWHEEL": ["Sign in to TAGUNWHEEL", "Connexion à TAGUNWHEEL", "Acceder a TAGUNWHEEL", "Anmeldung bei TAGUNWHEEL", "Accedi a TAGUNWHEEL", "登录 TAGUNWHEEL", "TAGUNWHEEL にログイン", "TAGUNWHEEL 로그인", "تسجيل الدخول إلى TAGUNWHEEL"], "Масштаб": ["Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "缩放", "ズーム", "확대/축소", "التكبير"]};for(var k in X){if(!Object.prototype.hasOwnProperty.call(TRT,k))TRT[k]=X[k]}}catch(e){}})();
 function L(k){try{return typeof tr==='function'?tr(k):k}catch(e){return k}}
 function F(k,a){try{return typeof tf==='function'?tf(k,a):k.replace('{0}',a)}catch(e){return k.replace('{0}',a)}}
 function ini(n){var c=Array.from(n||'?')[0]||'?';return c.toUpperCase()}
@@ -10224,7 +10381,7 @@ window.requestWheelMenu=function(id){
   ws.forEach(function(e){e.classList.add('mus-off')});
  }
  function hit(e){var t=e.target;return !!(t&&t.nodeType===1&&ws.some(function(w){return w.contains(t)}))}
- document.addEventListener('click',function(e){if(!hit(e))return;e.stopImmediatePropagation();e.preventDefault();var n=Date.now();if(n-last>500){last=n;try{toast(MSG)}catch(x){}}},true);
+ document.addEventListener('click',function(e){if(!hit(e))return;e.stopImmediatePropagation();e.preventDefault();var n=Date.now();if(n-last>500){last=n;try{hap('select')}catch(x){}try{toast(MSG)}catch(x){}}},true);
  ['pointerdown','touchstart','mousedown','input','change','keydown'].forEach(function(n){document.addEventListener(n,function(e){if(n==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(hit(e)){e.stopImmediatePropagation();if(e.cancelable)e.preventDefault()}},true)});
  init();
 })();
