@@ -2095,6 +2095,9 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 #twRot p{margin:0;font-size:13px;color:rgb(var(--c-9bad9d))}
 @keyframes trRot{0%,16%{transform:rotate(-90deg)}52%,100%{transform:rotate(0)}}
 @keyframes trIn{from{opacity:0}to{opacity:1}}
+html.tw-namefx .wheel-head-btn .wheel-name,html.tw-namefx-u #taName{visibility:hidden!important}
+#twNameFx{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+#twNameFx .nfx-c{position:fixed;display:block;text-align:center;white-space:pre;overflow:visible;margin:0;padding:0}
 @media(prefers-reduced-motion:reduce){#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
@@ -2350,7 +2353,7 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.39</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.41</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -2822,6 +2825,7 @@ const PG=(()=>{
   else calm=0;
  };
  P.apply();return P})();
+function INTRO_CAP(){try{if(!LITE)return 1.5;return(TOUCH_UI&&PERF_TIER<2)?2.5:1}catch(e){return LITE?1:1.5}}
 function fxDpr(W,H,cap){const L=window.__fxLvl||0,B=[4.8e6,2.6e6,1.5e6,.95e6][L];let d=Math.min(window.devicePixelRatio||1,cap);if(W*H*d*d>B)d=Math.sqrt(B/(W*H));return Math.max(.5,d)}
 /* палочка и граница «старого вида» едут на компоновщике браузера (Web Animations): их плавность не зависит от занятости скриптов */
 function mxWand(o){
@@ -2906,7 +2910,7 @@ function mxPrewarm(){
 function labelText(item){const w=window.__wch&&window.__wch[item.id];return w?w(item.name):item.name}
 /* атлас символов для анимации открытия строится заранее (пока идёт заставка и удержание), а не в момент старта палочки */
 function mxPrewarmAtlas(){try{
- const W=innerWidth,H=innerHeight,dpr=fxDpr(W,H,LITE?1:1.5),cols=Math.min(80,Math.ceil(W/(W<600?15:20))),cw=W/cols,fs=Math.round(cw*.95),cell=Math.ceil(fs*1.5);
+ const W=innerWidth,H=innerHeight,dpr=fxDpr(W,H,INTRO_CAP()),cols=Math.min(80,Math.ceil(W/(W<600?15:20))),cw=W/cols,fs=Math.round(cw*.95),cell=Math.ceil(fs*1.5);
  mxAtlas(MX_GLYPHS,fs,cell,dpr,mxRGB());
  try{mxOvVars(CUR_THEME)}catch(e){}
  if(!window.__fxPool&&!LANG_BUSY&&!THEME_BUSY){const rs0=(W*H*dpr*dpr>3.2e6)?.8:1,c=document.createElement('canvas');c.width=Math.round(W*dpr*rs0);c.height=Math.round(H*dpr*rs0);const x=c.getContext('2d');x.fillRect(0,0,1,1);x.clearRect(0,0,1,1);window.__fxPool=c}
@@ -2931,7 +2935,7 @@ function changeLang(code,opts){
  try{if(INTRO){ov=buildBgOverlay();ov.classList.add('lang-old');document.body.appendChild(ov);ovIn=ov.firstChild}else{ov=buildOldOverlay(CUR_THEME);ov.classList.add('lang-old');ov.querySelectorAll('#langPop,.lang-pop').forEach(n=>n.remove());document.body.appendChild(ov);ovScrollApply(ov);ovIn=ov.firstChild}}catch(e){ov=null;console.warn('lang overlay',e)}
  const cv=window.__fxPool||document.createElement('canvas');window.__fxPool=null;cv.className='lang-fx';document.body.appendChild(cv);
  try{const _stop=e=>{if(e.cancelable)e.preventDefault()};cv.addEventListener('wheel',_stop,{passive:false});cv.addEventListener('touchmove',_stop,{passive:false});cv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()})}catch(e){}
- const W=innerWidth,H=innerHeight,dpr=fxDpr(W,H,LITE?1:1.5),rs0=(W*H*dpr*dpr>3.2e6)?.8:1;
+ const W=innerWidth,H=innerHeight,dpr=fxDpr(W,H,INTRO_CAP()),rs0=(W*H*dpr*dpr>3.2e6)?.8:1;
  {const nw=Math.round(W*dpr*rs0),nh=Math.round(H*dpr*rs0);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}}
  const ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.scale(dpr*rs0,dpr*rs0);
  let rs=rs0,rsT=0,dtAvg=16.7,rsMax=rs;
@@ -2973,11 +2977,11 @@ function changeLang(code,opts){
   while((n=w.nextNode())){
    const p=n.parentElement;if(!p||p.closest('script,style,option,select,title,textarea,.lang-fx,.theme-old,.scr-w,#langPop,#perfHud'))continue;
    const raw=n.nodeValue;if(!raw.trim()||!/[\p{L}\p{N}]/u.test(raw))continue;
-   let bot=0,vis=false;
+   let bot=0,top=0,vis=false;
    try{const rg=document.createRange();rg.selectNodeContents(n);const rc=rg.getBoundingClientRect();
-    if(rc.width>0&&rc.height>0){const c=clipOf(p);vis=rc.bottom>c.t&&rc.top<c.b&&rc.right>c.l&&rc.left<c.r;bot=Math.min(rc.bottom,c.b)}}catch(e){}
+    if(rc.width>0&&rc.height>0){const c=clipOf(p);vis=rc.bottom>c.t&&rc.top<c.b&&rc.right>c.l&&rc.left<c.r;bot=Math.min(rc.bottom,c.b);top=Math.max(rc.top,c.t)}}catch(e){}
    if(!vis)continue;
-   items.push({n,raw,len:raw.length,bot,st:0,done:false,W:null,lines:null,r:-1,chaos:1500+Math.random()*600,dur:Math.min(1000,420+raw.length*6)});
+   items.push({n,raw,len:raw.length,bot,top,st:0,done:false,W:null,lines:null,r:-1,chaos:1500+Math.random()*600,dur:Math.min(1000,420+raw.length*6)});
   }
  }
  const logos=[];
@@ -2985,7 +2989,7 @@ function changeLang(code,opts){
   if(el.closest('.theme-old'))return;
   const rc=el.getBoundingClientRect();if(rc.width<=0||rc.height<=0)return;
   const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')return;
-  logos.push({el,bot:rc.bottom,st:0,done:false,base:logoBase(el,cs),hub:el.closest('.hub'),dead:!!(el.closest('.hub')&&el.closest('.hub').classList.contains('dead')),w:rc.width,un:logoUnclip(el)});
+  logos.push({el,bot:rc.bottom,top:rc.top,st:0,done:false,base:logoBase(el,cs),hub:el.closest('.hub'),dead:!!(el.closest('.hub')&&el.closest('.hub').classList.contains('dead')),w:rc.width,un:logoUnclip(el)});
  });
  const resetLogo=lg=>{const s=lg.el.style;s.removeProperty('transform');s.removeProperty('filter');if(lg.hub&&lg.dead)lg.hub.style.removeProperty('filter');s.removeProperty('clip-path');s.removeProperty('opacity');if(lg.un){try{lg.un()}catch(e){}lg.un=null}};
  const glitchLogo=(lg,el,gx)=>{
@@ -3132,7 +3136,7 @@ function changeLang(code,opts){
   const doTick=t>=tickAt;if(doTick)tickAt=t+tickGap;
   for(const it of items){
    if(it.done)continue;
-   if(!it.st&&wy>=it.bot){it.st=t+1;startItem(it);if(it.done)continue}
+   if(!it.st&&wy>=it.top-12){it.st=t+1;startItem(it);if(it.done)continue}
    if(!it.st)continue;
    const el=t-it.st;let r=0;
    if(el>=it.chaos){const q=(el-it.chaos)/it.dur;
@@ -3143,7 +3147,7 @@ function changeLang(code,opts){
   /* логотипы TAGUN сходят с ума и собираются обратно */
   for(const lg of logos){
    if(lg.done)continue;
-   if(!lg.st&&wy>=lg.bot){lg.st=t+1;lg.cd=Math.max(1500,tEr1-t-760);hap('glitchBig')}
+   if(!lg.st&&wy>=lg.top-12){lg.st=t+1;lg.cd=Math.max(1500,tEr1-t-760);hap('glitchBig');try{glitchLogo(lg,-1)}catch(e){}}
    if(!lg.st)continue;
    const el=t-lg.st;
    if(el>=lg.cd+750){resetLogo(lg);lg.done=true;continue}
@@ -3154,7 +3158,7 @@ function changeLang(code,opts){
   let wdirty=false;
   for(const o of wit){
    if(o.done)continue;
-   if(!o.st&&wy>=o.y+14){o.st=t+1;o.on=true;wdirty=true}
+   if(!o.st&&wy>=o.y-36){o.st=t+1;o.on=true;wdirty=true}
    if(!o.st)continue;
    const el=t-o.st;
    if(el>=o.chaos){const q=(el-o.chaos)/o.dur;if(q>=1){o.done=true;o.on=false;wdirty=true}else{o.r=q;wdirty=true}}else{o.r=0;if(doTick)wdirty=true}
@@ -3836,7 +3840,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.39';
+const BUILD='0.47.41';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -5425,9 +5429,10 @@ $('modalSave').onclick=()=>{
   }}));
   return;
  }
- if(modalMode==='rename')activeCat().name=name;
+ let _nfx=null;
+ if(modalMode==='rename'){try{_nfx=twNameFxBegin(name)}catch(e){_nfx=null}activeCat().name=name}
  else{const it=activeCat().items.find(x=>x.id===editItemId);if(it){if(!_skip)it.name=name;it.weight=Math.max(1,Math.min(100,+$('modalWeight').value||1));it.color=$('modalColor').value}}
- closeModal();mxKbDone();save();render();toast('Изменения сохранены');
+ closeModal();const _kb=mxKbDone();save();render();if(_nfx){try{twNameFxArm(_nfx,_kb)}catch(e){}}toast('Изменения сохранены');
 };
 $('modalName').addEventListener('keydown',e=>{if(e.key==='Enter'){$('modalSave').click()}});
 $('deleteCategoryBtn').onclick=()=>{if(noWheel()){toast('Колёс уже нет');return}requestDeleteWheel(state.active)};
@@ -9756,7 +9761,7 @@ function bindAcc(){
  $('taNameOk').addEventListener('click',async function(){
   var n=$('taNameIn').value.trim();
   if(!NAMERE.test(n)){say('Введите имя — любое, до 24 символов.');return}
-  try{await S.m.auth.updateProfile(S.user,{displayName:n});renderAcc();closePanel();say('Имя обновлено');push(true)}catch(e){say(errText(e))}
+  try{var _nf=null;try{_nf=twNameFxBegin(n,'#taName','tw-namefx-u',2147483600)}catch(e){_nf=null}await S.m.auth.updateProfile(S.user,{displayName:n});renderAcc();closePanel();if(_nf){try{twNameFxArm(_nf,typeof mxKbDone==='function'?mxKbDone():null)}catch(e){}}say('Имя обновлено');push(true)}catch(e){say(errText(e))}
  });
  $('taNameIn').addEventListener('keydown',function(e){if(e.key==='Enter')$('taNameOk').click()});
  $('taMailGo').addEventListener('click',async function(){
@@ -10454,6 +10459,93 @@ window.requestWheelMenu=function(id){
  ['pointerup','touchend','click'].forEach(function(n){addEventListener(n,function(){lockWeb();lockTG()},{capture:true,passive:true,once:false})});
  document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
  sync();setTimeout(sync,500);setTimeout(sync,1800);
+})();
+</script>
+<script>
+/* 0.47.40: смена имени колеса — старое имя стирается хаосом справа налево, новое вырисовывается слева направо */
+(function(){
+ function el0(sel){var e=document.querySelector(sel||'.wheel-head-btn .wheel-name');if(!e)return null;var r=e.getBoundingClientRect();return(r.width>0&&r.height>0)?e:null}
+ function chars(el){
+  var out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){var s=n.nodeValue;for(var i=0;i<s.length;i++){
+   var r=document.createRange();try{r.setStart(n,i);r.setEnd(n,i+1)}catch(e){continue}
+   var b=r.getClientRects()[0];if(!b)continue;out.push({c:s[i],l:b.left,t:b.top,w:b.width,h:b.height})}}
+  return out}
+ function sty(el){var c=getComputedStyle(el);return{ff:c.fontFamily,fs:c.fontSize,fw:c.fontWeight,ls:c.letterSpacing,col:c.color,tt:c.textTransform}}
+ var LIM=0,cur=null;
+ function kill(){
+  if(!cur)return;var o=cur;cur=null;
+  try{cancelAnimationFrame(o.raf)}catch(e){}
+  try{document.documentElement.classList.remove('tw-namefx','tw-namefx-u')}catch(e){}
+  try{if(o.box&&o.box.parentNode)o.box.remove()}catch(e){}
+  try{hapSeqCancel()}catch(e){}
+ }
+ window.twNameFxKill=kill;
+ window.twNameFxBegin=function(newName,sel,cls,z){
+  kill();
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return null}catch(e){}
+  var el=el0(sel);if(!el)return null;
+  if(String(el.textContent).trim()===String(newName).trim())return null;
+  var ch=chars(el);if(!ch.length)return null;
+  return{ch:ch,st:sty(el),sel:sel,cls:cls||'tw-namefx',z:z};
+ };
+ window.twNameFxArm=function(o,kb){
+  document.documentElement.classList.add(o.cls);
+  var failsafe=setTimeout(function(){if(!cur)document.documentElement.classList.remove(o.cls)},3200);
+  Promise.resolve(kb).then(function(){return new Promise(function(r){setTimeout(r,200)})}).then(function(){
+   clearTimeout(failsafe);
+   try{run(o)}catch(e){console.warn('namefx',e);kill();document.documentElement.classList.remove(o.cls)}
+  });
+ };
+ function run(o){
+  var el=el0(o.sel);if(!el){document.documentElement.classList.remove(o.cls);return}
+  var nch=chars(el);if(!nch.length){document.documentElement.classList.remove(o.cls);return}
+  var nst=sty(el),och=o.ch,n=och.length,m=nch.length;
+  var dx=nch[0].l-och[0].l,dy=nch[0].t-och[0].t;
+  var box=document.createElement('div');box.id='twNameFx';if(o.z)box.style.zIndex=String(o.z);document.body.appendChild(box);
+  var GL=(typeof MX_GLYPHS!=='undefined')?MX_GLYPHS:'#$%&*+=<>ABCXYZ0123456789'.split('');
+  var PAL=['rgb(217,255,145)','#ffffff','rgb(169,236,93)','#50e6c8','rgb(244,255,208)'];
+  function mk(c,st,x,y,w,h){
+   var s=document.createElement('span');s.className='nfx-c';var q=s.style;
+   q.left=x.toFixed(2)+'px';q.top=y.toFixed(2)+'px';q.width=Math.max(w,2).toFixed(2)+'px';q.height=h.toFixed(2)+'px';q.lineHeight=h.toFixed(2)+'px';
+   q.fontFamily=st.ff;q.fontSize=st.fs;q.fontWeight=st.fw;q.letterSpacing=st.ls;q.color=st.col;q.textTransform=st.tt;
+   s.textContent=c;box.appendChild(s);return s}
+  var A=och.map(function(c,i){var sp=/\s/.test(c.c)||c.c==='\u00ad'||c.w<.6;return{c:c.c,sp:sp,el:mk(c.c,o.st,c.l+dx,c.t+dy,c.w,c.h),s:(n-1-i)/Math.max(1,n-1),sw:0,dead:false,col:o.st.col}});
+  var E=Math.min(1250,420+n*55),DUR=340,D=Math.min(1600,520+m*70),DD=400,GAP=60;
+  var B=nch.map(function(c,i){var sp=/\s/.test(c.c)||c.c==='\u00ad'||c.w<.6;var e=mk('',nst,c.l,c.t,c.w,c.h);e.style.opacity='0';return{c:c.c,sp:sp,el:e,s:i/Math.max(1,m-1),sw:0,state:0}});
+  var tD0=E+GAP,TOT=tD0+D+60;
+  function chaosOn(s,st,now){
+   if(now-s.sw>48){s.sw=now;s.el.textContent=GL[Math.random()*GL.length|0];var q=s.el.style;
+    q.color=PAL[Math.random()*PAL.length|0];
+    q.transform='translate('+((Math.random()-.5)*5).toFixed(1)+'px,'+((Math.random()-.5)*5).toFixed(1)+'px) scale('+(.75+Math.random()*.6).toFixed(2)+') rotate('+((Math.random()-.5)*30).toFixed(0)+'deg)';
+    q.textShadow='0 0 8px rgba(169,236,93,.9)'}
+  }
+  try{var ev=[],q=0;while(q<TOT-120){ev.push([Math.round(q),6,.25+.35*Math.random()]);q+=70}ev.push([Math.round(TOT-60),18,.8]);hapSeq(ev,{prio:3})}catch(e){}
+  var t0=0;
+  cur={box:box,raf:0};
+  function frame(now){
+   if(!cur||cur.box!==box)return;
+   if(!t0)t0=now;var t=now-t0,i;
+   for(i=0;i<A.length;i++){var a=A[i];if(a.dead||a.sp)continue;
+    var st=a.s*(E-DUR),k=t-st;
+    if(k<0)continue;
+    if(k>=DUR){a.dead=true;a.el.style.opacity='0';continue}
+    chaosOn(a,o.st,now);a.el.style.opacity=String(1-k/DUR*.6)}
+   if(t>=tD0){
+    var td=t-tD0;
+    for(i=0;i<B.length;i++){var b=B[i];if(b.state===2||b.sp){if(b.sp)b.state=2;continue}
+     var st2=b.s*(D-DD),k2=td-st2;
+     if(k2<0)continue;
+     if(k2>=DD){b.state=2;var q=b.el.style;b.el.textContent=b.c;q.transform='';q.color=nst.col;q.textShadow='0 0 12px rgba(217,255,145,.85)';q.opacity='1';(function(e){setTimeout(function(){try{e.style.textShadow=''}catch(_){}},220)})(b.el);continue}
+     b.el.style.opacity='1';chaosOn(b,nst,now)}
+   }
+   if(t>=TOT){
+    document.documentElement.classList.remove(o.cls);
+    var bx=box;cur=null;requestAnimationFrame(function(){try{bx.remove()}catch(e){}});return}
+   cur.raf=requestAnimationFrame(frame);
+  }
+  cur.raf=requestAnimationFrame(frame);
+ }
 })();
 </script>
 </body>
