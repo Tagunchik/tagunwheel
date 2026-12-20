@@ -2097,17 +2097,6 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 @keyframes trIn{from{opacity:0}to{opacity:1}}
 #twNameFx{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
 #twNameFx .nfx-c{position:fixed;display:block;text-align:center;white-space:pre;overflow:visible;margin:0;padding:0}
-@keyframes wpFade{from{opacity:0}to{opacity:1}}
-.wp-pop:not(.closing){animation:wpFade .26s ease both!important}
-.soon-wide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;margin:0 0 10px;padding:0 14px;box-sizing:border-box;border-radius:999px;border:1px dashed rgb(var(--c-a9ec5d) / .55);background:linear-gradient(180deg,rgb(var(--c-a9ec5d) / .09),rgb(var(--c-a9ec5d) / .02));color:rgb(var(--c-d9ff91));font-weight:800;font-size:13px;letter-spacing:.02em;animation:soonDash 3.4s ease-in-out infinite;cursor:pointer;box-shadow:none}
-.soon-wide .soon-dot{width:7px;height:7px;border-radius:50%;background:rgb(var(--c-a9ec5d));box-shadow:0 0 10px rgb(var(--c-a9ec5d));flex:none;animation:soonBlink 2.2s ease-in-out infinite}
-.soon-wide .soon-chev{font-size:12px;line-height:1;transition:transform .3s ease}
-.soon-wide.open .soon-chev{transform:rotate(180deg)}
-.soon-drop{display:grid;grid-template-rows:0fr;opacity:0;margin:0;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),opacity .25s ease,margin .4s cubic-bezier(.22,1,.36,1)}
-.soon-drop.open{grid-template-rows:1fr;opacity:1;margin:0 0 12px}
-.soon-drop .soon-in{overflow:hidden;min-height:0}
-.soon-drop p{margin:0;padding:11px 13px;border-radius:12px;border:1px dashed rgb(var(--c-a9ec5d) / .4);background:rgb(var(--c-a9ec5d) / .05);font-size:12.5px;line-height:1.5;color:var(--muted)}
-#twAcc .soon-wide{margin:0 0 8px}
 #twRowEd{position:fixed;z-index:3000;width:min(320px,calc(100vw - 20px));box-sizing:border-box;padding:12px;border-radius:16px;border:1px solid rgb(var(--c-a9ec5d) / .35);background:linear-gradient(180deg,rgb(var(--c-1a281e)),rgb(var(--c-0e1811)));box-shadow:0 18px 44px -6px #000,0 0 0 1px rgb(var(--c-a9ec5d) / .08);color:rgb(var(--c-f1f8ed));opacity:0;transform:translate3d(0,6px,0) scale(.97);transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1);display:grid;gap:9px}
 #twRowEd.on{opacity:1;transform:none}
 #twRowEd .re-f{display:grid;gap:4px;min-width:0}
@@ -2117,7 +2106,10 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 #twRowEd .re-r{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #twRowEd .re-b{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #twRowEd .re-b button{height:42px;min-height:42px;padding:0 10px;text-align:center;display:grid;place-items:center}
-@media(prefers-reduced-motion:reduce){#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
+#soonRow{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;padding:11px 14px;margin-top:12px;border-radius:12px;background:linear-gradient(180deg,rgb(var(--c-0c140f)),rgb(var(--c-0a120d)));border:1px solid rgb(var(--c-2a3a2d));color:var(--text);font-size:14px;font-weight:800;cursor:pointer;min-width:0;transition:border-color .18s,box-shadow .18s}
+#soonRow:hover,#soonRow:active{border-color:rgb(var(--c-789c5d))}
+#soonRow .soon-dot,#taSoon .soon-dot{width:7px;height:7px;border-radius:50%;background:rgb(var(--c-a9ec5d));box-shadow:0 0 10px rgb(var(--c-a9ec5d));flex:none;animation:soonBlink 2.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#soonRow .soon-dot,#taSoon .soon-dot{animation:none}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
 </head>
@@ -2169,15 +2161,14 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
   <div class="ta-ver" id="taVer"><span id="taVerT"></span><button type="button" id="taVerB">Отправить письмо</button></div>
  </div>
  <div class="ta-st"><i class="ta-dot idle" id="taDot"></i><span id="taSt">Синхронизация…</span><button type="button" class="ta-sync" id="taSync" aria-label="Синхронизировать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>
- <button type="button" class="soon-wide" id="taSoon"><i class="soon-dot"></i><span>Скоро</span></button>
  <div class="ta-tiles">
-  <button type="button" class="ta-tile" id="taPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg><span>Аватар</span></button>
+  <button type="button" class="ta-tile" id="taPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg><span>Фото</span></button>
   <button type="button" class="ta-tile" id="taRename"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Имя</span></button>
   <button type="button" class="ta-tile" id="taMailB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span>Почта</span></button>
   <button type="button" class="ta-tile" id="taPass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.8"/><path d="M10.7 12.3L19 4M16 7l3 3M14 9l2 2"/></svg><span>Пароль</span></button>
  </div>
  <div class="ta-panel" id="taPanel">
-  <div class="tp" data-m="photo"><button type="button" class="ta-rb" id="taPhChange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg><span class="ph-no">Загрузить фото</span><span class="ph-yes">Сменить фото</span></button><button type="button" class="ta-rb ph-only" id="taPhEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><span>Настроить</span></button><button type="button" class="ta-rb dng ph-only" id="taPhDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg><span>Удалить фото</span></button></div>
+  <div class="tp" data-m="photo"><button type="button" class="ta-rb" id="taSoon"><i class="soon-dot"></i><span>Скоро</span></button><button type="button" class="ta-rb" id="taPhChange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg><span class="ph-no">Загрузить фото</span><span class="ph-yes">Сменить фото</span></button><button type="button" class="ta-rb ph-only" id="taPhEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg><span>Настроить</span></button><button type="button" class="ta-rb dng ph-only" id="taPhDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/></svg><span>Удалить фото</span></button></div>
   <div class="tp" data-m="name"><div class="ta-edit"><input class="ta-in" id="taNameIn" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Новое имя"><button type="button" class="ta-go" id="taNameOk">OK</button></div></div>
   <div class="tp" data-m="mail"><p class="tp-t">Мы отправим ссылку на новый адрес. Почта сменится, когда вы перейдёте по ссылке из письма.</p><input class="ta-in" id="taMailIn" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Новая почта"><input class="ta-in" id="taMailPw" type="password" autocomplete="current-password" placeholder="Текущий пароль"><button type="button" class="ta-go" id="taMailGo">Отправить ссылку</button></div>
   <div class="tp" data-m="pass"><p class="tp-t">Мы отправим письмо со ссылкой для смены пароля на вашу почту.</p><button type="button" class="ta-go" id="taPassGo">Отправить письмо</button></div>
@@ -2260,8 +2251,6 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
   </section>
   <div class="divider"></div>
   <section>
-   <button type="button" class="soon-wide" id="whSoon" aria-expanded="false"><i class="soon-dot"></i><span>Скоро</span><b class="soon-chev">▾</b></button>
-   <div class="soon-drop" id="whSoonDrop"><div class="soon-in"><p>Скоро здесь появится кое-что интересное для кастомизации колеса. Следите за обновлениями!</p></div></div>
    <div class="section-title" style="margin-bottom:4px">Параметры колеса</div>
     <div class="params-wheel" id="paramsWheelName"></div>
    <div class="settings-grid">
@@ -2274,6 +2263,7 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
     <label class="toggle"><input id="weightedToggle" type="checkbox" checked> Учитывать вес секторов</label>
      <label class="toggle"><input id="noNamesToggle" type="checkbox"> Без названий секторов (только цвета)</label>
    </div>
+   <button type="button" class="soon-row" id="soonRow"><i class="soon-dot"></i><span>Скоро</span></button>
   </section>
   <div class="divider"></div>
   <section>
@@ -2375,7 +2365,7 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.47</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.49</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -2834,7 +2824,7 @@ const PERF_TIER=(()=>{let t=LITE?1:0;try{if(/Telegram-Android[^)]*;\s*LOW\)/.tes
 const PG=(()=>{
  const coarse=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
  let lvl=PERF_TIER>=2?3:((PERF_TIER>=1||coarse)?1:0);
- try{const s=localStorage.getItem('tw_fx');if(s!==null&&+s>=0&&+s<=3)lvl=Math.max(PERF_TIER>=2?3:0,+s)}catch(e){}
+ try{const s=localStorage.getItem('tw_fx');if(s!==null&&+s>=0&&+s<=3)lvl=Math.max(PERF_TIER>=2?3:0,Math.min(+s,1))}catch(e){}
  const P={lvl,coarse};let ema=0,acc=0,last=0,upAt=0,calmAt=0,calm=0;
  P.apply=()=>{try{const c=document.documentElement.classList;for(let i=0;i<4;i++)c.remove('fx-'+i);c.add('fx-'+P.lvl);window.__fxLvl=P.lvl;window.__rafMin=P.lvl>=2?29:(coarse?14:0);if(coarse||P.lvl>=2)localStorage.setItem('tw_fx',String(P.lvl))}catch(e){}};
  P.tick=(now)=>{
@@ -3109,7 +3099,7 @@ function changeLang(code,opts){
   const dt=lastNow?now-lastNow:16;lastNow=now;
   if(dt>140)slow++;else slow=Math.max(0,slow-1);
   if(slow>=28||dt>2500){finish();return}
-  dtAvg=dtAvg*.88+dt*.12;window.__gp=Math.min(.25,dt/1000*3);PG.tick(now);
+  dtAvg=dtAvg*.88+dt*.12;window.__gp=Math.min(.25,dt/1000*3);if(!INTRO)PG.tick(now);
   if(now-rsT>420){rsT=now;if(dtAvg>25&&rs>.5){rs=Math.max(.5,+(rs-.12).toFixed(2));applyRS()}else if(dtAvg<17.2&&rs<rsMax){rs=Math.min(rsMax,+(rs+.08).toFixed(2));applyRS()}}
 
   lag=Math.max(0,lag+(dt>42?1:-.4));
@@ -3862,7 +3852,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.47';
+const BUILD='0.47.49';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -5781,7 +5771,7 @@ function applySide(){
  const d=$('dockBtn');if(d){d.textContent='☰';d.title=sideCollapsed?'Открыть панель':'Закрыть панель'}
  clearTimeout(window.__apT);window.__apT=setTimeout(()=>{try{localStorage.setItem('tagunwheel.panel',JSON.stringify({w:sideW,c:sideCollapsed}))}catch(e){}},400);
 }
-function setCollapsed(v){try{if(LANG_BUSY)return}catch(e){}sideCollapsed=!!v;applySide()}
+function setCollapsed(v){sideCollapsed=!!v;applySide()}
 /* мягкий доезд панели после отпускания пальца: чем дальше ехать, тем дольше (≈0.6–0.9 с) */
 function sbSoft(rem,close,v){const sb=document.querySelector('.sidebar'),lay=$('layout');if(!sb)return;const W=(sb.offsetWidth||320)+30,rm=Math.min(1,Math.max(0,rem)),ms=Math.round(950+450*rm),D=Math.max(8,rm*W);let s=(v&&v>0)?v*ms/D:.5;s=Math.max(.4,Math.min(1.5,s));const ez='cubic-bezier(.25,'+(.25*s).toFixed(3)+',.2,1)';sb.style.transition='transform '+ms+'ms '+ez+',visibility 0s linear '+(close?ms:0)+'ms,z-index 0s linear '+(close?ms+40:0)+'ms';if(lay)lay.style.setProperty('--sbms',ms+'ms');clearTimeout(window.__sbT);window.__sbT=setTimeout(()=>{try{sb.style.removeProperty('transition');if(lay)lay.style.removeProperty('--sbms')}catch(e){}},ms+160)}
 try{const raw=localStorage.getItem('tagunwheel.panel');if(raw&&innerWidth>=1180){const x=JSON.parse(raw);if(x.w)sideW=Math.max(280,Math.min(560,x.w))}}catch(e){}
@@ -7656,15 +7646,13 @@ function openExamples(){
  if(spinning){toast('Дождитесь окончания прокрута');return}
  const m=$('exModal');if(m.classList.contains('open')&&!m.classList.contains('closing'))return;
  window.__mY=window.scrollY||0;window.__exOpenAt=performance.now();exBuild();clearTimeout(window.__exT);exResetInline();
- m.classList.remove('closing','sliding');m.classList.add('open');m.setAttribute('aria-hidden','false');clearTimeout(window.__exS);window.__exS=setTimeout(()=>{if(m.classList.contains('open')&&!m.classList.contains('closing'))m.classList.add('settled')},3600);$('exGrid').style.overflowY='';$('exGrid').scrollTop=0;exSetH();try{window.exPlaceOpen&&window.exPlaceOpen()}catch(e){}requestAnimationFrame(exSetH);
+ m.classList.remove('closing','sliding');m.classList.add('open');m.setAttribute('aria-hidden','false');clearTimeout(window.__exS);window.__exS=setTimeout(()=>{if(m.classList.contains('open')&&!m.classList.contains('closing'))m.classList.add('settled')},3600);$('exGrid').scrollTop=0;exSetH();try{window.exPlaceOpen&&window.exPlaceOpen()}catch(e){}requestAnimationFrame(exSetH);
 }
 function closeExamples(){
  const m=$('exModal');if(!m.classList.contains('open')||m.classList.contains('closing')||m.classList.contains('sliding'))return;
  try{window.exDisarm&&window.exDisarm()}catch(e){}
  window.__exTok=(window.__exTok||0)+1;
- try{const _g=$('exGrid');_g.style.overflowY='hidden';_g.scrollTop=_g.scrollTop}catch(e){}
- try{const els=[...m.querySelectorAll('.ex-item,.ex-item>*,.ex-wheel,.ex-em')],vals=els.map(el=>{const s=getComputedStyle(el);return [s.opacity,s.transform]});els.forEach((el,i)=>{el.style.animation='none';el.style.opacity=vals[i][0];el.style.transform=vals[i][1]})}catch(e){}
- clearTimeout(window.__exS);
+  clearTimeout(window.__exS);
  m.classList.add('closing');m.setAttribute('aria-hidden','true');clearTimeout(window.__exT);
  window.__exT=setTimeout(()=>{m.classList.remove('open','closing');exResetInline()},1050);
 }
@@ -9080,7 +9068,7 @@ try{Object.assign(TRT,{"Текущее колесо":["Current wheel","Roue actu
  let ty=0,sx=0,sy=0,dragging=false,decided=false,dx=0,w=320,lx=0,lt=0,vx=0,snapped=false;
  const overlayMode=()=>!lay.classList.contains('collapsed')&&matchMedia('(max-width:1180px)').matches;
  const mine=t=>t===lay||sb.contains(t)||(overlayMode()&&!(t.closest&&t.closest('#dockBtn,.dim,.modal,.ask,.toast,#themePop,#langPop,#volPop,#wheelPop,.cs-pop,#sectorPop,header')));
- lay.addEventListener('touchstart',e=>{try{if(LANG_BUSY)return}catch(_){}if(e.touches.length!==1||!mine(e.target))return;const t=e.touches[0];sx=lx=t.clientX;sy=ty=t.clientY;lt=performance.now();vx=0;dragging=false;decided=false;dx=0;w=sb.offsetWidth||320},{passive:true});
+ lay.addEventListener('touchstart',e=>{if(e.touches.length!==1||!mine(e.target))return;const t=e.touches[0];sx=lx=t.clientX;sy=ty=t.clientY;lt=performance.now();vx=0;dragging=false;decided=false;dx=0;w=sb.offsetWidth||320},{passive:true});
  const onTM=e=>{
   if(e.touches.length!==1||!mine(e.target))return;const t=e.touches[0];
   if(overlayMode()){
@@ -10394,7 +10382,7 @@ window.requestWheelMenu=function(id){
 };
 (function(){
  var soon=$('soonBtn');
- if(soon)soon.addEventListener('click',function(){confirmBox({one:true,ic:true,t:'Скоро будет кое-что новое',p:'В будущем здесь появится новая функция. Мы уже работаем над ней, чтобы всё было красиво, удобно и плавно. Следите за обновлениями!',yes:'Понятно'})}); var _ts=$('taSoon');if(_ts)_ts.addEventListener('click',function(){confirmBox({one:true,ic:true,t:'Скоро будет кое-что интересное для кастомизации',p:'Мы готовим новые возможности, чтобы ты мог настроить свой профиль и аватар по-своему. Следите за обновлениями!',yes:'Понятно'})});
+ if(soon)soon.addEventListener('click',function(){confirmBox({one:true,ic:true,t:'Скоро будет кое-что новое',p:'В будущем здесь появится новая функция. Мы уже работаем над ней, чтобы всё было красиво, удобно и плавно. Следите за обновлениями!',yes:'Понятно'})});
  function placeTop(){
   var top=$('phTop'),ha=document.querySelector('.header-actions'),mp=document.querySelector('.music-pill'),lb=$('langBtnTop'),sb=$('soonBtn'),fs=$('fullscreenBtn'),acc=$('accBtn');
   if(!top||!ha||!mp||!lb||!sb)return;
@@ -10597,7 +10585,7 @@ window.requestWheelMenu=function(id){
       b.el.style.opacity='1';chaos(b,now)}
     }
    }
-   if(t>=maxTot){hideOff();cur=null;if(snd){try{snd.run(1046.5,5,.09,.026,1)}catch(e){}var _s2=snd;setTimeout(function(){try{_s2.stop()}catch(e){}},1300)}requestAnimationFrame(function(){boxes.forEach(function(bx){try{bx.remove()}catch(e){}})});return}
+   if(t>=maxTot){hideOff();cur=null;if(snd){try{snd.run(1046.5,5,.09,.026,1)}catch(e){}var _s=snd;setTimeout(function(){try{_s.stop()}catch(e){}},1300)}requestAnimationFrame(function(){boxes.forEach(function(bx){try{bx.remove()}catch(e){}})});return}
    me.raf=requestAnimationFrame(frame);
   }
   me.raf=requestAnimationFrame(frame);
@@ -10648,12 +10636,9 @@ window.requestWheelMenu=function(id){
 })();
 </script>
 <script>
-/* 0.47.47: «Скоро» в аккаунте и в параметрах колеса */
-try{Object.assign(TRT,{"Аватар": ["Avatar", "Avatar", "Avatar", "Avatar", "Avatar", "头像", "アバター", "아바타", "الصورة الرمزية"], "Скоро будет кое-что интересное для кастомизации": ["Something interesting for customization is coming soon", "Du nouveau pour la personnalisation arrive bientôt", "Pronto habrá algo interesante para personalizar", "Bald kommt etwas Interessantes zur Anpassung", "Presto arriverà qualcosa di interessante per la personalizzazione", "个性化定制即将推出有趣的新功能", "カスタマイズの面白い新機能が近日登場します", "곧 커스터마이징을 위한 흥미로운 기능이 나옵니다", "قريبًا شيء مثير للاهتمام للتخصيص"], "Мы готовим новые возможности, чтобы ты мог настроить свой профиль и аватар по-своему. Следите за обновлениями!": ["We are preparing new features so you can customize your profile and avatar your way. Stay tuned!", "Nous préparons de nouvelles fonctions pour personnaliser votre profil et votre avatar à votre façon. Restez à l'écoute !", "Estamos preparando nuevas funciones para que personalices tu perfil y avatar a tu manera. ¡Atento a las novedades!", "Wir bereiten neue Funktionen vor, damit du dein Profil und deinen Avatar nach Wunsch gestalten kannst. Bleib dran!", "Stiamo preparando nuove funzioni per personalizzare profilo e avatar a modo tuo. Resta aggiornato!", "我们正在准备新功能,让你按自己的方式定制资料和头像。敬请期待!", "プロフィールとアバターを自分好みにカスタマイズできる新機能を準備中です。お楽しみに!", "프로필과 아바타를 원하는 대로 꾸밀 수 있는 새 기능을 준비 중입니다. 기대해 주세요!", "نجهّز ميزات جديدة لتخصيص ملفك الشخصي وصورتك الرمزية بطريقتك. ترقّب التحديثات!"], "Скоро здесь появится кое-что интересное для кастомизации колеса. Следите за обновлениями!": ["Something interesting for customizing the wheel will appear here soon. Stay tuned!", "Du nouveau pour personnaliser la roue arrive bientôt ici. Restez à l'écoute !", "Pronto aparecerá aquí algo interesante para personalizar la ruleta. ¡Atento a las novedades!", "Hier erscheint bald etwas Interessantes zur Anpassung des Rads. Bleib dran!", "Presto qui comparirà qualcosa di interessante per personalizzare la ruota. Resta aggiornato!", "这里很快会出现个性化定制轮盘的有趣功能。敬请期待!", "ここにまもなくホイールのカスタマイズに関する面白い機能が登場します。お楽しみに!", "곧 여기에서 휠을 꾸밀 수 있는 흥미로운 기능을 만나보실 수 있어요. 기대해 주세요!", "قريبًا سيظهر هنا شيء مثير لتخصيص العجلة. ترقّب التحديثات!"]})}catch(e){}
 (function(){
- var b=document.getElementById('whSoon'),d=document.getElementById('whSoonDrop');
- if(b&&d)b.addEventListener('click',function(){var o=!d.classList.contains('open');d.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')});
- try{if(typeof LANG!=='undefined'&&LANG!=='ru'&&typeof i18nAll==='function')i18nAll()}catch(e){}
+ function go(){var b=document.getElementById('soonBtn');if(b)b.click()}
+ ['soonRow','taSoon'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('click',go)});
 })();
 </script>
 </body>
