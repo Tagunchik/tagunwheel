@@ -2145,6 +2145,33 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 @keyframes spkBar{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
 @keyframes spkRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 @keyframes spkCard{0%,100%{opacity:.35}50%{opacity:1}}
+/* ===== 0.47.56: связь с разработчиками ===== */
+#twAcc .ta-fb{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:46px;min-height:0;margin:12px 0 0;padding:0 14px;border-radius:16px;border:1px dashed rgb(var(--c-a9ec5d) / .5)!important;background:linear-gradient(180deg,rgb(var(--c-a9ec5d) / .09),rgb(var(--c-a9ec5d) / .02))!important;box-shadow:none!important;color:rgb(var(--c-d9ff91));font:800 13.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+#twAcc .ta-fb::after{content:none!important}
+#twAcc .ta-fb:hover{border-color:rgb(var(--c-a9ec5d) / .85)!important}
+#twAcc .ta-fb:active{transform:scale(.97)}
+#twAcc .ta-fb svg{width:19px;height:19px;flex:none;color:rgb(var(--c-a9ec5d))}
+#twAcc .ta-fb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#twAcc .fb-chev{width:8px;height:8px;flex:none;margin-left:2px;border-right:2px solid rgb(var(--c-a9ec5d));border-bottom:2px solid rgb(var(--c-a9ec5d));transform:translateY(-2px) rotate(45deg);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+#twAcc .ta-fb.open{border-style:solid!important;border-color:rgb(var(--c-a9ec5d) / .8)!important;background:rgb(var(--c-a9ec5d) / .14)!important}
+#twAcc .ta-fb.open .fb-chev{transform:translateY(2px) rotate(225deg)}
+#twAcc .ta-fbx{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .5s}
+#twAcc .ta-fbx.on{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .35s ease .05s,visibility 0s}
+#twAcc .fbx-in{overflow:hidden;min-height:0;display:grid;gap:8px;padding:0 1px}
+#twAcc .ta-fbx.on .fbx-in{padding-top:8px}
+#twAcc .ta-fbo{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;border:1px solid rgb(var(--c-a9ec5d) / .22);background:rgb(var(--c-a9ec5d) / .07);color:rgb(var(--c-f1f8ed));text-decoration:none;cursor:pointer;opacity:0;transform:translate3d(0,10px,0);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s}
+#twAcc .ta-fbx.on .ta-fbo{opacity:1;transform:none}
+#twAcc .ta-fbx.on .ta-fbo:nth-child(1){transition-delay:.08s,.08s,0s,0s}
+#twAcc .ta-fbx.on .ta-fbo:nth-child(2){transition-delay:.16s,.16s,0s,0s}
+#twAcc .ta-fbo:hover{background:rgb(var(--c-a9ec5d) / .15);border-color:rgb(var(--c-a9ec5d) / .5)}
+#twAcc .ta-fbo:active{transform:scale(.97)}
+#twAcc .ta-fbo>svg{width:26px;height:26px;flex:none;color:rgb(var(--c-a9ec5d))}
+#twAcc .fbo-t{display:grid;gap:3px;min-width:0;text-align:left}
+#twAcc .fbo-t b{font-size:14px;font-weight:800}
+#twAcc .fbo-t small{font-size:11.5px;color:rgb(var(--c-a6b8a4));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .25s}
+#twAcc .ta-fbo.ok small{color:rgb(var(--c-d9ff91))}
+#twAcc.show .ta-fb{animation:taUp .5s both cubic-bezier(.2,.9,.3,1);animation-delay:.34s}
+#twAcc.closing .ta-fb{animation:taDown .32s both cubic-bezier(.5,0,.8,.4);animation-delay:0s}
 @media(prefers-reduced-motion:reduce){.speak-btn .spk-eq b,.speak-btn::before,#resultCard.speaking .spk-ring{animation:none!important}#soonRow,#taSoon,#soonRow .soon-dot,#taSoon .soon-dot{animation:none!important}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
@@ -2209,6 +2236,11 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
   <div class="tp" data-m="mail"><p class="tp-t">Мы отправим ссылку на новый адрес. Почта сменится, когда вы перейдёте по ссылке из письма.</p><input class="ta-in" id="taMailIn" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Новая почта"><input class="ta-in" id="taMailPw" type="password" autocomplete="current-password" placeholder="Текущий пароль"><button type="button" class="ta-go" id="taMailGo">Отправить ссылку</button></div>
   <div class="tp" data-m="pass"><p class="tp-t">Мы отправим письмо со ссылкой для смены пароля на вашу почту.</p><button type="button" class="ta-go" id="taPassGo">Отправить письмо</button></div>
  </div>
+ <button type="button" class="ta-fb" id="taFb" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Написать разработчикам</span><i class="fb-chev" aria-hidden="true"></i></button>
+ <div class="ta-fbx" id="taFbx"><div class="fbx-in">
+  <a class="ta-fbo" id="taFbTg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6 2.3 2.2 6.5 3.3-4.4 4.7 3.4z"/><path d="M9 13.5 21 4"/></svg><span class="fbo-t"><b>Telegram</b><small>Чат с ботом — самый быстрый путь</small></span></a>
+  <a class="ta-fbo" id="taFbMail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span class="fbo-t"><b>Почта</b><small id="taFbAddr">tagun-proposals@yandex.ru</small></span></a>
+ </div></div>
  <input type="file" id="taFile" accept="image/*" hidden>
  <button type="button" class="ta-out" id="taOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span>Выйти из аккаунта</span></button>
 </div>
@@ -2407,7 +2439,7 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.55</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.56</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3894,7 +3926,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.55';
+const BUILD='0.47.56';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -10826,6 +10858,38 @@ try{Object.assign(TRT,{"Озвучка результата": ["Voice the result
  const sb=$('spinBtn');if(sb)sb.addEventListener('click',stop,true);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  try{if(ui()!=='ru'&&typeof i18nAll==='function')i18nAll()}catch(e){}
+})();
+</script>
+<script>
+try{Object.assign(TRT,{"Написать разработчикам": ["Contact the developers", "Écrire aux développeurs", "Escribir a los desarrolladores", "Entwickler kontaktieren", "Scrivi agli sviluppatori", "联系开发者", "開発者に連絡", "개발자에게 문의", "مراسلة المطوّرين"], "Чат с ботом — самый быстрый путь": ["Chat with the bot — the fastest way", "Discuter avec le bot — le plus rapide", "Chat con el bot: lo más rápido", "Chat mit dem Bot – am schnellsten", "Chat con il bot: il modo più rapido", "与机器人聊天——最快的方式", "ボットとチャット（最速）", "봇과 채팅 — 가장 빠른 방법", "الدردشة مع البوت — الأسرع"], "Бот скоро появится": ["The bot is coming soon", "Le bot arrive bientôt", "El bot llegará pronto", "Der Bot kommt bald", "Il bot arriverà presto", "机器人即将上线", "ボットは近日公開", "봇이 곧 열려요", "البوت قريبًا"], "Мы готовим бота, чтобы вы могли быстро написать нам идею или вопрос. Пока можно написать на почту!": ["We're preparing a bot so you can quickly send us an idea or question. For now, you can email us!", "Nous préparons un bot pour nous envoyer rapidement une idée ou une question. En attendant, écrivez-nous par e-mail !", "Estamos preparando un bot para que nos escribas rápido una idea o pregunta. ¡Mientras tanto, escríbenos por correo!", "Wir bereiten einen Bot vor, damit du uns schnell eine Idee oder Frage schicken kannst. Bis dahin schreib uns gern per E-Mail!", "Stiamo preparando un bot per inviarci in fretta un'idea o una domanda. Intanto scrivici via email!", "我们正在准备一个机器人，方便你快速发送想法或问题。目前可以先发邮件给我们！", "アイデアや質問をすばやく送れるボットを準備中です。それまではメールでご連絡ください！", "아이디어나 질문을 빠르게 보낼 수 있는 봇을 준비하고 있어요. 지금은 이메일로 보내 주세요!", "نُجهّز بوتًا لترسل لنا فكرة أو سؤالًا بسرعة. حتى ذلك الحين راسلنا عبر البريد!"], "Адрес скопирован": ["Address copied", "Adresse copiée", "Dirección copiada", "Adresse kopiert", "Indirizzo copiato", "地址已复制", "アドレスをコピーしました", "주소를 복사했어요", "تم نسخ العنوان"]})}catch(e){}
+/* 0.47.56: связь с разработчиками. Чтобы включить Telegram-бота, впишите его имя в bot (без @), например 'TagunWheelBot' */
+window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:''};
+(function(){
+ const fb=$('taFb'),bx=$('taFbx'),tg=$('taFbTg'),ml=$('taFbMail'),acc=$('twAcc'),F=window.TW_FEEDBACK;
+ if(!fb||!bx||!tg||!ml)return;
+ const L2=s=>{try{return tr(s)}catch(e){return s}};
+ const set=on=>{bx.classList.toggle('on',on);fb.classList.toggle('open',on);fb.setAttribute('aria-expanded',on?'true':'false')};
+ fb.addEventListener('click',()=>set(!bx.classList.contains('on')));
+ try{new MutationObserver(()=>{if(!acc.classList.contains('show'))set(false)}).observe(acc,{attributes:true,attributeFilter:['class']})}catch(e){}
+ const url=()=>F.bot?('https://t.me/'+String(F.bot).replace(/^@/,'')+'?start=tagunwheel'):'';
+ tg.addEventListener('click',e=>{
+  e.preventDefault();const u=url();
+  if(!u){try{if(window.twSoon)twSoon('Бот скоро появится','Мы готовим бота, чтобы вы могли быстро написать нам идею или вопрос. Пока можно написать на почту!')}catch(_){}return}
+  try{const W=window.Telegram&&Telegram.WebApp;if(W&&W.openTelegramLink&&W.initData){W.openTelegramLink(u);return}}catch(_){}
+  window.open(u,'_blank','noopener');
+ });
+ const sm=ml.querySelector('small');
+ ml.addEventListener('click',e=>{
+  e.preventDefault();
+  let b='';try{b='\n\n—\nTagunWheel '+BUILD+' · '+(typeof LANG!=='undefined'?LANG:'')}catch(_){}
+  const href='mailto:'+F.mail+'?subject='+encodeURIComponent('TagunWheel — идея / вопрос')+'&body='+encodeURIComponent(b);
+  try{if(navigator.clipboard)navigator.clipboard.writeText(F.mail).catch(()=>{})}catch(_){}
+  ml.classList.add('ok');if(sm)sm.textContent=L2('Адрес скопирован');
+  setTimeout(()=>{ml.classList.remove('ok');if(sm)sm.textContent=F.mail},2200);
+  try{const a=document.createElement('a');a.href=href;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),50)}catch(_){location.href=href}
+ });
+ if(sm)sm.textContent=F.mail;
+ try{if(typeof LANG!=='undefined'&&LANG!=='ru'&&typeof i18nAll==='function')i18nAll()}catch(e){}
 })();
 </script>
 </body>
