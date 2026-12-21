@@ -923,6 +923,7 @@ html.dt-boot body>*{visibility:hidden}
 html.dt-boot body>#twGate{visibility:visible}
 .lang-fx.tw-ign{animation:twIgnite 1.4s cubic-bezier(.16,.8,.2,1) backwards}
 #dtClose{display:none}
+#appAnimWrap[hidden],.toggle[hidden]{display:none!important}
 html.is-desktop #dtClose{display:grid;position:fixed;top:0;right:0;z-index:9500;width:40px;height:26px;padding:0;place-items:center;border:0;border-radius:0 0 0 12px;background:rgb(var(--c-0b130e) / .72);color:rgb(var(--c-d9ff91));font-size:15px;line-height:1;box-shadow:inset 0 0 0 1px rgb(var(--c-5b8c49) / .55);transition:background .15s,color .15s,opacity .25s}
 html.is-desktop #dtClose:hover{background:rgba(214,64,64,.9);color:#fff}
 html.dt-anim #dtClose,html.dt-boot #dtClose{opacity:0;pointer-events:none}
@@ -1660,7 +1661,8 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 #twAuth{display:none;position:fixed;inset:0;z-index:2147483600;background:rgb(var(--c-070c09));color:rgb(var(--c-f1f8ed));overflow:hidden;-webkit-text-size-adjust:100%;touch-action:none;overscroll-behavior:none}
 html.tw-gate-on #twAuth,#twAuth.show{display:block}
 html.tw-gate-on,html.tw-gate-on body{overflow:hidden!important;overscroll-behavior:none!important}
-html.tw-gate-on body>*:not(#twAuth):not(#twAcc):not(#twChoice):not(script):not(style){visibility:hidden!important}
+html.tw-gate-on body>*:not(#twAuth):not(#twAcc):not(#twChoice):not(#twGate):not(.lang-fx):not(.tw-wand):not(script):not(style){visibility:hidden!important}
+html.tw-pre #twAuth{visibility:hidden!important}
 #twAuth *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 #twAuth .au-bg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,rgb(var(--c-173321)) 0%,rgb(var(--c-0b140e)) 48%,rgb(var(--c-060a07)) 100%)}
 #twAuth .au-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;will-change:transform}
@@ -2113,7 +2115,37 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 #twConfirm button.dng,#twAcc .ta-rb.dng,#twWheelMenu button.dng,#twAcc .ta-out{--vx:255 107 107}
 #exModal.closing .ex-item:not(.ex-onscr){animation:none!important}
 #exModal.closing .ex-item:not(.ex-onscr),#exModal.closing .ex-item:not(.ex-onscr) *{animation:none!important;will-change:auto!important;visibility:hidden!important}
-@media(prefers-reduced-motion:reduce){#soonRow,#taSoon,#soonRow .soon-dot,#taSoon .soon-dot{animation:none!important}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
+/* ===== 0.47.55: озвучка результата ===== */
+.spk-box{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;margin-top:0;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .3s ease,margin-top .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .5s}
+.spk-box.on{grid-template-rows:1fr;opacity:1;visibility:visible;margin-top:12px;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .35s ease .08s,margin-top .5s cubic-bezier(.22,1,.36,1),visibility 0s}
+.spk-in{overflow:hidden;min-height:0;padding:2px}
+.spk-in label b{margin-left:6px;color:rgb(var(--c-d9ff91));font-weight:800}
+.spk-hint{margin-top:9px;font-size:12px;line-height:1.35;color:var(--muted)}
+#speakTest.playing{border-color:rgb(var(--c-a9ec5d));box-shadow:0 0 0 1px rgb(var(--c-a9ec5d) / .4),0 0 18px rgb(var(--c-a9ec5d) / .35)}
+#resultCard{position:relative}
+.speak-btn{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;border:1px dashed rgb(var(--c-a9ec5d) / .55)!important;background:linear-gradient(180deg,rgb(var(--c-a9ec5d) / .12),rgb(var(--c-a9ec5d) / .03))!important;box-shadow:none!important;color:rgb(var(--c-d9ff91));cursor:pointer;opacity:0;transform:scale(.4) rotate(-25deg);pointer-events:none;visibility:hidden;transition:opacity .35s ease,transform .55s cubic-bezier(.2,1.25,.3,1),border-color .25s,background .25s,visibility 0s linear .55s}
+.speak-btn::after{content:none!important}
+html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .35s ease,transform .55s cubic-bezier(.2,1.25,.3,1),border-color .25s,background .25s,visibility 0s}
+.speak-btn:active{transform:scale(.9)!important}
+.speak-btn svg{width:20px;height:20px;grid-area:1/1;transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.3,1)}
+.speak-btn .spk-w2{transform-origin:6px 12px}
+.speak-btn .spk-eq{grid-area:1/1;display:flex;align-items:center;gap:2.5px;height:18px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.3,1)}
+.speak-btn .spk-eq b{display:block;width:3px;height:100%;border-radius:2px;background:rgb(var(--c-d9ff91));box-shadow:0 0 8px rgb(var(--c-a9ec5d));transform-origin:50% 50%;transform:scaleY(.25);animation:spkBar .9s ease-in-out infinite;animation-play-state:paused}
+.speak-btn .spk-eq b:nth-child(2){animation-delay:-.25s;animation-duration:.75s}
+.speak-btn .spk-eq b:nth-child(3){animation-delay:-.5s;animation-duration:1.05s}
+.speak-btn .spk-eq b:nth-child(4){animation-delay:-.15s;animation-duration:.82s}
+.speak-btn.speaking{border-style:solid!important;border-color:rgb(var(--c-a9ec5d))!important;background:linear-gradient(180deg,rgb(var(--c-a9ec5d) / .26),rgb(var(--c-a9ec5d) / .08))!important}
+.speak-btn.speaking svg{opacity:0;transform:scale(.5)}
+.speak-btn.speaking .spk-eq{opacity:1;transform:none}
+.speak-btn.speaking .spk-eq b{animation-play-state:running}
+.speak-btn::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid rgb(var(--c-a9ec5d) / .7);opacity:0;pointer-events:none}
+.speak-btn.speaking::before{animation:spkRing 1.5s ease-out infinite}
+.spk-ring{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;border:1px solid rgb(var(--c-a9ec5d) / .7);box-shadow:0 0 26px rgb(var(--c-a9ec5d) / .3),inset 0 0 26px rgb(var(--c-a9ec5d) / .12);transition:opacity .4s ease}
+#resultCard.speaking .spk-ring{opacity:1;animation:spkCard 1.7s ease-in-out infinite}
+@keyframes spkBar{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+@keyframes spkRing{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes spkCard{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.speak-btn .spk-eq b,.speak-btn::before,#resultCard.speaking .spk-ring{animation:none!important}#soonRow,#taSoon,#soonRow .soon-dot,#taSoon .soon-dot{animation:none!important}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
 </head>
@@ -2276,7 +2308,13 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
     <label class="toggle"><input id="soundToggle" type="checkbox" checked> Звуки интерфейса</label>
     <label class="toggle" id="finaleToggleWrap"><input id="finaleToggle" type="checkbox" checked> Мелодия результата</label>
     <label class="toggle"><input id="musicToggle" type="checkbox"> Фоновая музыка</label>
+    <label class="toggle" id="speakWrap"><input id="speakToggle" type="checkbox"> Озвучка результата</label>
    </div>
+   <div class="spk-box" id="speakBox"><div class="spk-in">
+    <div class="field"><label for="speakVoice">Голос</label><div class="finale-row"><select id="speakVoice"></select><button class="small" id="speakTest" type="button" title="Прослушать голос" aria-label="Прослушать голос">▶</button></div></div>
+    <div class="field" style="margin-top:10px"><label for="speakRate">Скорость речи <b id="speakRateV">100%</b></label><input id="speakRate" type="range" min="70" max="140" step="5" value="100"></div>
+    <div class="spk-hint" id="speakHint" hidden>Для вашего языка нет голосов — установите их в настройках устройства</div>
+   </div></div>
    <div id="hapBlock" style="margin-top:12px"><div style="display:grid;gap:9px"><label class="toggle" id="hapToggleWrap"><input id="hapToggle" type="checkbox" checked> Вибрация</label>
     <div id="hapTest" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="small" id="hapTestBtn" type="button">Проверить вибрацию</button><span id="hapTestSt" style="font-size:12px;color:var(--muted)"></span><span id="hapAsk" hidden style="align-items:center;gap:6px;flex-wrap:wrap"><span id="hapAskTx">Вы почувствовали вибрацию?</span><button class="small" id="hapYes" type="button">Да</button><button class="small" id="hapNo" type="button">Нет</button></span></div></div>
    <div class="field" style="margin-top:10px"><label for="hapLevel">Сила вибрации</label><div class="hap-wrap" id="hapSelWrap"><select id="hapLevel"><option value="-1" hidden>Не выбрано</option><option value="0">Мягкая</option><option value="1" selected>Обычная</option><option value="2">Сильная</option></select></div></div></div>
@@ -2369,7 +2407,7 @@ body.shuffling #hub,body.shuffling #spinBtn,body.shuffling #quickResetBtn,body.s
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.54</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.55</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -2789,7 +2827,7 @@ function mxRGB(){
 }
 addEventListener('keydown',e=>{if(LANG_BUSY){e.preventDefault();e.stopImmediatePropagation()}},true);
 addEventListener('keyup',e=>{if(LANG_BUSY){e.stopImmediatePropagation()}},true);
-function mxSound(){
+function mxSound(quiet){
  const ctx=ensureAudio();if(!ctx||!master)return null;
  const S={ctx};
  const out=ctx.createGain();out.gain.value=.9;out.connect(master);S.out=out;
@@ -2817,7 +2855,7 @@ function mxSound(){
  S.set=(g)=>{out.gain.setTargetAtTime(g,ctx.currentTime,.1)};
  S.fadeOut=(sec)=>{const t=ctx.currentTime;try{out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(Math.max(.0004,out.gain.value),t);out.gain.exponentialRampToValueAtTime(.0003,t+sec)}catch(e){}};
  S.stop=()=>{try{S.fadeOut(.4);setTimeout(()=>{try{out.disconnect()}catch(e){}},1400)}catch(e){}};
- S.run(659.25,5,.06,.026,1);
+ if(!quiet)S.run(659.25,5,.06,.026,1);
  return S;
 }
 const mxAny=()=>MX_ALL[Math.random()*MX_ALL.length|0];
@@ -3856,7 +3894,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.54';
+const BUILD='0.47.55';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -5366,6 +5404,7 @@ function finishSpin(winner,items,cat,targetMod){
  armCelebrate(item.color);
  pointerHit(1.1,true);
  if(state.settings.finaleOn!==false)playVictory();
+ try{if(!state.settings.noNames&&window.twSpeak)twSpeak(value)}catch(e){}
  launchShow(item.color);
  const winnerIndex=items.indexOf(item);
  const fin=FINALES.find(f=>f.id===(state.settings.finale||'jackpot'))||FINALES[0];
@@ -8694,25 +8733,11 @@ function dtSplash(){
   const img=new Image();const em=document.querySelector('.brand-emblem img');if(em)img.src=em.src;
   let imgS=img;const _th=()=>{try{imgS=mxThemedEmblem(img)}catch(e){}};
   if(img.complete&&img.naturalWidth)_th();else img.addEventListener('load',_th);
-  try{snd=mxSound()}catch(e){snd=null}
+  try{snd=mxSound(true)}catch(e){snd=null}
   const TL=4700,T=[];
   const K=1.45;
   const at=(ms,fn)=>T.push(setTimeout(()=>{try{fn()}catch(e){}},ms*K));
-  if(snd){
-   const bl=(fs_,v,d)=>{try{fs_.forEach((f,i)=>bell(f,snd.ctx.currentTime+i*.06,v,d,2.6))}catch(e){}};
-   at(150,()=>snd.run(329.63,8,.12,.028,1));
-   at(350,()=>snd.digits(6,.014));
-   at(800,()=>snd.glitch(.04));
-   at(1100,()=>snd.run(440,10,.085,.03,1));
-   at(1500,()=>bl([659.25,783.99,987.77,1318.5],.03,1.5));
-   at(1900,()=>snd.digits(8,.016));
-   at(2300,()=>snd.run(523.25,12,.065,.03,1));
-   at(2800,()=>{snd.glitch(.05);snd.digits(5,.015)});
-   at(3300,()=>{bl([1046.5,1318.5,1568,1975.5,2349],.036,1.9);snd.run(784,8,.045,.026,1)});
-   at(3550,()=>snd.run(2093,14,.045,.02,-1));
-   at(3950,()=>snd.digits(10,.012));
-   at(4250,()=>snd.fadeOut(.55));
-  }
+  if(snd){try{dtScore(snd,K)}catch(e){console.warn('score',e)}at(4250,()=>snd.fadeOut(.55))}
   const N=26,sl=Array.from({length:N},(_,i)=>({ta:250+Math.random()*1000,dir:Math.random()<.5?-1:1,j:Math.random()}));
   const title='TAGUNWHEEL',tag=(()=>{try{return tr('Твоё колесо.')+' '+tr('Твои правила.')}catch(e){return ''}})();
   const lt=title.split('').map((c,i)=>({c,t:1500+i*105}));
@@ -9050,6 +9075,68 @@ html.fx-3 .lang-fx.tw-ign{animation:none}
  });
 }
 
+/* ---------- музыка заставки: одна тональность (ля минор, пентатоника), дрон, арпеджио логотипа, мелодия букв и светлое разрешение в ля мажор ---------- */
+function dtScore(S,K){
+ const c=S.ctx;if(!c||c.state==='closed')return;
+ const t0=c.currentTime+.06,at=ms=>t0+ms*K/1000,N=n=>440*Math.pow(2,n/12);
+ const pl=(n,ms,g,d,ty)=>{try{S.blip(N(n),g,d,ty||'sine',at(ms))}catch(e){}};
+ const pad=(n,from,to,g,ty)=>{try{
+  const o=c.createOscillator(),e=c.createGain(),f=c.createBiquadFilter(),a=at(from),b=at(to),r=a+Math.min(1.4,(b-a)*.35),h=Math.max(r,b-1.2);
+  o.type=ty||'sine';o.frequency.value=N(n);f.type='lowpass';f.frequency.value=900;
+  e.gain.setValueAtTime(.0001,a);e.gain.exponentialRampToValueAtTime(g,r);e.gain.setValueAtTime(g,h);e.gain.exponentialRampToValueAtTime(.0001,b);
+  o.connect(f);f.connect(e);e.connect(S.out);o.start(a);o.stop(b+.05);
+ }catch(e){}};
+ /* основа: тихий дрон ля-ми, который растёт вместе с заставкой */
+ pad(-36,0,4500,.05);pad(-29,200,4500,.03);pad(-24,500,4300,.018,'triangle');
+ /* «биты» данных: ровная сетка, только две ноты ля/ми */
+ [350,525,700,875,1050,1225,1400].forEach((m,i)=>pl(i%2?19:24,m,.011,.06));
+ /* появление логотипа: восходящее арпеджио пентатоники */
+ [-12,-9,-5,-2,0,3,7,12].forEach((n,i)=>pl(n,250+i*140,.03+i*.003,.9,'triangle'));
+ /* название по буквам: мелодия под каждую букву, бас под ней */
+ [7,10,12,10,7,12,15,12,10,12].forEach((n,i)=>pl(n,1500+i*105,.04,.8));
+ pl(-24,1500,.05,1.5);pl(-17,1920,.04,1.3);
+ /* ля минор add9 под подзаголовком */
+ [-12,-5,0,3,14].forEach((n,i)=>pl(n,2450+i*40,.02,1.1));
+ /* вспышка: разрешение в ля мажор */
+ [-24,-12,-5,0,4,7,19].forEach((n,i)=>pl(n,3300+i*35,i===0?.06:.03,2.8));
+ /* логотип рассыпается: тихий нисходящий отзвук */
+ [24,19,16,12,7].forEach((n,i)=>pl(n,3550+i*130,.018,1.2));
+ setTimeout(()=>{try{S.glitch(.03)}catch(e){}},1450*K);setTimeout(()=>{try{S.glitch(.04)}catch(e){}},3300*K);
+}
+/* ---------- палочка раскрывает экран входа ---------- */
+function twAuthReveal(){
+ return new Promise(res=>{
+  const de=document.documentElement;let n=0;
+  const go=()=>{
+   const g=document.getElementById('twAuth');
+   const fin0=()=>{de.classList.remove('tw-pre','dt-boot','dt-anim');window.__dtBusy=false;res()};
+   if(!g){if(++n<80){setTimeout(go,50);return}fin0();return}
+   if(!g.animate){try{g.style.clipPath=''}catch(e){}fin0();return}
+   const H=innerHeight,D=2300,E='cubic-bezier(.5,.05,.25,1)',[R,G,B]=mxRGB(),L=[R,G,B].map(v=>v+Math.round((255-v)*.72));
+   const w=document.createElement('div');w.className='tw-wand wy';w.style.setProperty('--wm',R+','+G+','+B);w.style.setProperty('--wl',L.join(','));w.style.zIndex='2147483601';w.style.visibility='visible';
+   document.body.appendChild(w);
+   g.style.clipPath='inset(0 0 100% 0)';de.classList.remove('tw-pre');
+   try{
+    const S=mxSound(true);
+    if(S){const c=S.ctx,tt=c.currentTime+.03,nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+     const src=c.createBufferSource();src.buffer=nb;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.1;bp.frequency.setValueAtTime(260,tt);bp.frequency.exponentialRampToValueAtTime(4200,tt+D/1000);
+     const ge=c.createGain();ge.gain.setValueAtTime(.0001,tt);ge.gain.exponentialRampToValueAtTime(.034,tt+D/1000*.4);ge.gain.exponentialRampToValueAtTime(.0001,tt+D/1000);
+     src.connect(bp);bp.connect(ge);ge.connect(S.out);src.start(tt);src.stop(tt+D/1000+.1);
+     const N=n=>440*Math.pow(2,n/12);
+     [-5,0,3,7,12].forEach((n,i)=>S.blip(N(n),.026,1.1,'sine',tt+D/1000*(.1+i*.15)));
+     [0,4,7,14].forEach((n,i)=>S.blip(N(n),.02,1.8,'sine',tt+D/1000*.96+i*.04));
+     setTimeout(()=>{try{S.stop()}catch(e){}},D+2200);
+    }
+   }catch(e){}
+   const a=g.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:D,easing:E,fill:'forwards'});
+   w.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,'+H+'px,0)'}],{duration:D,easing:E,fill:'forwards'});
+   let fin=false;
+   const end=()=>{if(fin)return;fin=true;try{w.style.transition='opacity .4s';w.style.opacity='0'}catch(e){}setTimeout(()=>{try{w.remove()}catch(e){}},450);try{a.cancel()}catch(e){}try{g.style.clipPath=''}catch(e){}fin0()};
+   a.onfinish=end;setTimeout(end,D+900);
+  };
+  go();
+ });
+}
 async function dtBoot(){
  window.__dtBusy=true;
  let sp=null,gp=null;
@@ -9060,12 +9147,13 @@ async function dtBoot(){
  try{await sp}catch(e){}
  try{await gp}catch(e){console.warn('gate',e)}
  if(window.__gateExiting)return;
+ if(document.documentElement.classList.contains('tw-pre')){try{await twAuthReveal()}catch(e){console.warn('reveal',e);document.documentElement.classList.remove('tw-pre','dt-boot','dt-anim');window.__dtBusy=false}return}
  let ok=false;try{ok=changeLang(null,{intro:true})}catch(e){console.warn('intro',e)}
  if(!ok){window.__dtBusy=false;document.documentElement.classList.remove('dt-boot','dt-anim')}
 }
 
 dtInit();
-if(window.__twApp){if(document.documentElement.classList.contains('tw-gate-on'))window.__dtBootPending=true;else dtBoot()}
+if(window.__twApp){const _d=document.documentElement;if(_d.classList.contains('tw-gate-on')){window.__dtBootPending=true;if(!_d.classList.contains('tw-arrive')){_d.classList.add('tw-pre');setTimeout(()=>_d.classList.remove('tw-pre'),30000);dtBoot()}}else dtBoot()}
 (function(){
  const a=$('ask');if(!a)return;let openedAt=0;
  new MutationObserver(()=>{if(a.classList.contains('open')&&!a.classList.contains('closing'))openedAt=performance.now()}).observe(a,{attributes:true,attributeFilter:['class']});
@@ -10660,6 +10748,84 @@ window.requestWheelMenu=function(id){
 (function(){
  var D={soonRow:["Скоро: колесо по-вашему","Мы готовим кое-что, что позволит оформить колесо по-вашему. Подробности пока секрет — совсем скоро вы всё увидите!"],taSoon:["Скоро: профиль по-вашему","Мы готовим кое-что, чтобы профиль стал по-настоящему вашим. Подробности пока секрет — совсем скоро вы всё увидите!"]};
  Object.keys(D).forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('click',function(){if(window.twSoon)twSoon(D[id][0],D[id][1])})});
+})();
+</script>
+<script>
+try{Object.assign(TRT,{"Озвучка результата": ["Voice the result", "Annoncer le résultat à voix haute", "Leer el resultado en voz alta", "Ergebnis vorlesen", "Leggi il risultato ad alta voce", "语音播报结果", "結果を音声で読み上げ", "결과 음성 안내", "نطق النتيجة صوتيًا"], "Голос": ["Voice", "Voix", "Voz", "Stimme", "Voce", "语音", "音声", "음성", "الصوت"], "Автоматически": ["Automatic", "Automatique", "Automático", "Automatisch", "Automatico", "自动", "自動", "자동", "تلقائي"], "Скорость речи": ["Speech speed", "Vitesse de la voix", "Velocidad de voz", "Sprechtempo", "Velocità della voce", "语速", "話す速さ", "말하기 속도", "سرعة الكلام"], "Озвучить результат": ["Read the result aloud", "Lire le résultat à voix haute", "Leer el resultado en voz alta", "Ergebnis vorlesen", "Leggi il risultato", "朗读结果", "結果を読み上げる", "결과 읽어주기", "قراءة النتيجة"], "Остановить озвучку": ["Stop speaking", "Arrêter la lecture", "Detener la lectura", "Vorlesen stoppen", "Interrompi la lettura", "停止朗读", "読み上げを停止", "읽기 중지", "إيقاف القراءة"], "Прослушать голос": ["Preview voice", "Écouter la voix", "Escuchar la voz", "Stimme anhören", "Ascolta la voce", "试听声音", "音声を試聴", "음성 미리듣기", "استماع إلى الصوت"], "Для вашего языка нет голосов — установите их в настройках устройства": ["No voices for your language — install them in your device settings", "Aucune voix pour votre langue — installez-en dans les réglages de l'appareil", "No hay voces para tu idioma: instálalas en los ajustes del dispositivo", "Keine Stimmen für deine Sprache – installiere sie in den Geräteeinstellungen", "Nessuna voce per la tua lingua: installala dalle impostazioni del dispositivo", "没有适用于你的语言的语音，请在设备设置中安装", "お使いの言語の音声がありません。端末の設定からインストールしてください", "사용 중인 언어의 음성이 없어요. 기기 설정에서 설치해 주세요", "لا توجد أصوات للغتك — ثبّتها من إعدادات الجهاز"]})}catch(e){}
+/* 0.47.55: озвучка результата (встроенный синтез речи браузера и системы) */
+(function(){
+ const SS=window.speechSynthesis,UT=window.SpeechSynthesisUtterance,sup=!!(SS&&UT);
+ const tg=$('speakToggle'),wrap=$('speakWrap'),box=$('speakBox'),sel=$('speakVoice'),test=$('speakTest'),rate=$('speakRate'),rv=$('speakRateV'),hint=$('speakHint'),card=$('resultCard'),rt=$('resultText');
+ if(!tg||!card)return;
+ if(!sup){if(wrap)wrap.style.display='none';if(box)box.style.display='none';return}
+ const K={on:'tw_speak',v:'tw_speak_voice',r:'tw_speak_rate'},de=document.documentElement;
+ const gl=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},sl=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const BC={ru:'ru-RU',en:'en-US',fr:'fr-FR',es:'es-ES',de:'de-DE',it:'it-IT',zh:'zh-CN',ja:'ja-JP',ko:'ko-KR',ar:'ar-SA'};
+ const SAMPLE={ru:'Привет! Так звучит озвучка результата.',en:'Hello! This is how the result will sound.',fr:'Bonjour ! Voici comment le résultat sera annoncé.',es:'¡Hola! Así sonará el resultado.',de:'Hallo! So klingt die Ansage des Ergebnisses.',it:'Ciao! Così suonerà il risultato.',zh:'你好！这就是结果播报的声音。',ja:'こんにちは！結果はこんなふうに読み上げられます。',ko:'안녕하세요! 결과는 이렇게 읽어 드려요.',ar:'مرحبًا! هكذا ستُنطق النتيجة.'};
+ const ui=()=>{try{return(typeof LANG!=='undefined'&&LANG)||'ru'}catch(e){return'ru'}};
+ const detect=s=>{if(/[\u0400-\u04FF]/.test(s))return'ru';if(/[\u3040-\u30FF]/.test(s))return'ja';if(/[\uAC00-\uD7AF]/.test(s))return'ko';if(/[\u4E00-\u9FFF]/.test(s))return'zh';if(/[\u0600-\u06FF]/.test(s))return'ar';const l=ui();return/^(en|fr|es|de|it)$/.test(l)?l:'en'};
+ const pre=v=>String(v.lang||'').toLowerCase().split(/[-_]/)[0];
+ let V=[];const load=()=>{try{V=SS.getVoices()||[]}catch(e){V=[]}};
+ const BAD=/compact|novelty|bad news|bells|boing|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|bahh|deranged|fred|hysterical|junior|kathy|ralph/i;
+ const score=v=>{const n=v.name||'';let s=0;if(/premium|enhanced|natural|neural|siri|online/i.test(n))s+=4;if(/google/i.test(n))s+=2;if(v.localService)s+=1;if(BAD.test(n))s-=6;return s};
+ const list=l=>V.filter(v=>pre(v)===l).sort((a,b)=>score(b)-score(a));
+ const chosen=l=>{const id=gl(K.v,'');if(id){const v=V.find(x=>x.voiceURI===id);if(v&&pre(v)===l)return v}return list(l)[0]||null};
+ let spkId=0,speaking=false,testing=false;
+ const btn=document.createElement('button');btn.type='button';btn.id='speakBtn';btn.className='speak-btn';
+ btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" fill-opacity=".18"/><path class="spk-w2" d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.4 5.7a9 9 0 0 1 0 12.6"/></svg><span class="spk-eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>';
+ const ring=document.createElement('i');ring.className='spk-ring';ring.setAttribute('aria-hidden','true');
+ card.appendChild(ring);card.appendChild(btn);
+ const lab=()=>{const s=tr(speaking&&!testing?'Остановить озвучку':'Озвучить результат');btn.title=s;btn.setAttribute('aria-label',s)};lab();
+ const paint=()=>{card.classList.toggle('speaking',speaking&&!testing);btn.classList.toggle('speaking',speaking&&!testing);if(test){test.textContent=speaking&&testing?'■':'▶';test.classList.toggle('playing',speaking&&testing)}lab()};
+ const realText=()=>{try{if(state.settings.noNames||!state.history.length)return'';const v=state.history[0].value;return(rt&&rt.textContent===v)?v:''}catch(e){return''}};
+ const upd=()=>{btn.classList.toggle('has',!!realText())};
+ try{new MutationObserver(upd).observe(rt,{childList:true,characterData:true,subtree:true})}catch(e){}
+ upd();
+ function stop(){spkId++;try{SS.cancel()}catch(e){}if(speaking){speaking=false;testing=false;paint();try{duckMusic(false)}catch(e){}}}
+ function speak(text,o){
+  if(!text)return false;o=o||{};load();
+  const lang=o.lang||detect(text),v=chosen(lang);
+  try{SS.cancel()}catch(e){}
+  const u=new UT(text);
+  if(v){u.voice=v;u.lang=v.lang}else u.lang=BC[lang]||'en-US';
+  u.rate=Math.max(.5,Math.min(1.6,(+gl(K.r,'100')||100)/100));u.pitch=1;u.volume=1;
+  const id=++spkId;window.__spkU=u;
+  const fin=()=>{if(id!==spkId||!speaking)return;speaking=false;testing=false;paint();try{duckMusic(false)}catch(e){}};
+  u.onstart=()=>{if(id!==spkId)return;speaking=true;testing=!!o.test;paint();try{duckMusic(true)}catch(e){}};
+  u.onend=fin;u.onerror=fin;
+  try{SS.speak(u)}catch(e){return false}
+  setTimeout(()=>{if(id===spkId&&!speaking&&!SS.speaking&&!SS.pending){testing=false;paint()}},1800);
+  return true;
+ }
+ function unlock(){try{if(unlock.done||!SS)return;unlock.done=1;const u=new UT(' ');u.volume=0;SS.speak(u)}catch(e){}}
+ addEventListener('pointerdown',()=>{if(gl(K.on,'0')==='1')unlock()},{capture:true,once:true});
+ window.twSpeak=text=>{if(gl(K.on,'0')!=='1'||!text)return;setTimeout(()=>{if(!window.__langTail)speak(text)},520)};
+ window.twSpeakStop=stop;
+ function fill(){
+  load();if(!sel)return;
+  const l=ui(),a=list(l),cur=gl(K.v,'');
+  sel.innerHTML='';
+  const o0=document.createElement('option');o0.value='';o0.textContent=tr('Автоматически');sel.appendChild(o0);
+  a.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=String(v.name||'').replace(/\s*\(.*?\)\s*/g,' ').trim()+' · '+v.lang;sel.appendChild(o)});
+  sel.value=a.some(v=>v.voiceURI===cur)?cur:'';
+  if(hint)hint.hidden=!(V.length>0&&a.length===0);
+ }
+ const setRateUI=()=>{const r=Math.max(70,Math.min(140,+gl(K.r,'100')||100));rate.value=r;rv.textContent=r+'%';rate.style.setProperty('--v',((r-70)/70*100)+'%')};
+ const on0=gl(K.on,'0')==='1';
+ tg.checked=on0;box.classList.toggle('on',on0);de.classList.toggle('spk-on',on0);setRateUI();fill();
+ [400,1200,3000].forEach(ms=>setTimeout(fill,ms));
+ try{SS.addEventListener('voiceschanged',fill)}catch(e){try{SS.onvoiceschanged=fill}catch(_){}}
+ tg.addEventListener('change',()=>{
+  const on=tg.checked;sl(K.on,on?'1':'0');box.classList.toggle('on',on);de.classList.toggle('spk-on',on);
+  if(on){unlock();fill()}else stop();
+ });
+ if(sel){sel.addEventListener('change',()=>{sl(K.v,sel.value);speak(SAMPLE[ui()]||SAMPLE.en,{test:true,lang:ui()})});const w=sel.parentNode;if(w)w.addEventListener('pointerdown',fill,true)}
+ if(rate){rate.addEventListener('input',()=>{const r=+rate.value;rv.textContent=r+'%';rate.style.setProperty('--v',((r-70)/70*100)+'%')});rate.addEventListener('change',()=>{sl(K.r,String(rate.value));speak(SAMPLE[ui()]||SAMPLE.en,{test:true,lang:ui()})})}
+ if(test)test.addEventListener('click',()=>{if(speaking&&testing){stop();return}unlock.done=1;speak(SAMPLE[ui()]||SAMPLE.en,{test:true,lang:ui()})});
+ btn.addEventListener('click',()=>{if(speaking&&!testing){stop();return}const s=realText();if(s)speak(s,{src:'btn'})});
+ const sb=$('spinBtn');if(sb)sb.addEventListener('click',stop,true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ try{if(ui()!=='ru'&&typeof i18nAll==='function')i18nAll()}catch(e){}
 })();
 </script>
 </body>
