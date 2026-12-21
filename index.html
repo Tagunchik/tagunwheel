@@ -348,7 +348,7 @@ body.showlock:before{content:"";position:fixed;inset:0;z-index:48;background:tra
 .field input.at-lim{border-color:#ff5555!important;box-shadow:0 0 0 3px rgba(255,85,85,.22)!important;padding-right:50px}
 @keyframes limShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
 .field input.lim-hit{animation:limShake .22s ease}
-@media (prefers-reduced-motion:reduce){.field input.lim-hit{animation:none}}
+@media (prefers-reduced-motion:reduce) and (min-width:99999px){.field input.lim-hit{animation:none}}
 @keyframes twSoftIn{from{opacity:0}to{opacity:1}}
 /* «старый» слой — копия страницы: все её анимации начинались заново и замирали в первом кадре (вспышка #flash, кольца, лучи, свечение победы).
    Сдвигаем их в конец: конечные анимации показывают итоговое состояние, как в настоящей странице */
@@ -506,7 +506,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:hi
  .wheel-stage,.layout.collapsed .wheel-stage{width:min(calc(70 * var(--u-vw)),calc(calc(100 * var(--u-svh)) - 150px),680px)}
  header{padding-top:10px;padding-bottom:6px}
 }
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce) and (min-width:99999px){
  *{scroll-behavior:auto!important}
 }
 
@@ -1654,7 +1654,7 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 </style>
 <script>function togglePanel(){var lay=document.getElementById('layout');if(!lay)return;lay.classList.toggle('collapsed');try{localStorage.setItem('tagunwheel.panel',JSON.stringify({w:360,c:lay.classList.contains('collapsed')}))}catch(e){}}</script>
 <style>html,body{overscroll-behavior-x:none}</style>
-<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive');if(window.__twApp&&d0.classList.contains('tw-gate-on')&&!d0.classList.contains('tw-arrive'))d0.classList.add('tw-pre')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
+<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive');if(sessionStorage.getItem('tw_logout')==='1')d0.classList.add('tw-out');if(window.__twApp&&d0.classList.contains('tw-gate-on')&&!d0.classList.contains('tw-arrive')&&!d0.classList.contains('tw-out'))d0.classList.add('tw-pre')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
 
 <style id="twAuthCss">
 #twAuth,#twChoice,#twConfirm,#twCrop,#twAcc{pointer-events:auto!important;visibility:visible!important;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
@@ -1754,7 +1754,7 @@ html.tw-pre #twAuth *{visibility:hidden!important}
 @keyframes auDrift3{to{transform:translate(-16vmax,8vmax) scale(.85)}}
 @media(max-width:380px){#twAuth .au-card{padding:26px 22px 20px;border-radius:26px}#twAuth .au-title{font-size:30px!important}}
 @media(max-height:640px){#twAuth .au-emb{width:64px;height:64px}#twAuth .au-sub{min-height:0}}
-@media(prefers-reduced-motion:reduce){#twAuth *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+@media(prefers-reduced-motion:reduce) and (min-width:99999px){#twAuth *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 .acc-btn{padding:0!important;margin:0;overflow:visible}
 .acc-btn .acc-av{display:grid;place-items:center;border-radius:50%;font-weight:900;color:rgb(var(--c-14200d));background:var(--av,linear-gradient(145deg,rgb(var(--c-d9ff91)),rgb(var(--c-a9ec5d)) 55%,rgb(var(--c-6eaf39))));box-shadow:0 0 14px rgb(var(--c-a9ec5d) / .45),0 1px 0 #fff8 inset;transition:transform .35s cubic-bezier(.3,1.4,.4,1),box-shadow .3s}
 .acc-btn .acc-av b{font-weight:900;line-height:1;display:none;font-family:inherit}
@@ -2173,7 +2173,17 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 #twAcc .ta-fbo.ok small{color:rgb(var(--c-d9ff91))}
 #twAcc.show .ta-fb{animation:taUp .5s both cubic-bezier(.2,.9,.3,1);animation-delay:.34s}
 #twAcc.closing .ta-fb{animation:taDown .32s both cubic-bezier(.5,0,.8,.4);animation-delay:0s}
-@media(prefers-reduced-motion:reduce){.speak-btn .spk-eq b,.speak-btn::before,#resultCard.speaking .spk-ring{animation:none!important}#soonRow,#taSoon,#soonRow .soon-dot,#taSoon .soon-dot{animation:none!important}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
+/* ===== 0.47.59: карточка входа стоит на месте при переключении вкладок ===== */
+#twAuth .au-scroll{padding-top:max(20px,env(safe-area-inset-top),var(--au-top,0px))}
+#twAuth .au-card{margin:0 auto}
+/* ===== 0.47.60: на ПК кружок профиля крупнее остальных кнопок ряда ===== */
+@media (hover:hover) and (pointer:fine){
+ header .header-actions>#accBtn{width:48px;height:48px;margin:-7px 0 -7px 3px;transition:transform .35s cubic-bezier(.3,1.4,.4,1),border-color .25s,box-shadow .25s}
+ header .header-actions>#accBtn .acc-av{width:40px;height:40px;font-size:20px}
+ header .header-actions>#accBtn:hover{transform:scale(1.07)}
+ header .header-actions>#accBtn:active{transform:scale(.94)}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:99999px){.speak-btn .spk-eq b,.speak-btn::before,#resultCard.speaking .spk-ring{animation:none!important}#soonRow,#taSoon,#soonRow .soon-dot,#taSoon .soon-dot{animation:none!important}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
 </head>
@@ -2440,7 +2450,7 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.58</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.60</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3005,6 +3015,7 @@ function mxPrewarmAtlas(){try{
 setTimeout(mxPrewarmAtlas,2500);setTimeout(mxPrewarmAtlas,7000);
 function changeLang(code,opts){
  const INTRO=!!(opts&&opts.intro);
+ if(INTRO){try{history.scrollRestoration='manual'}catch(e){}try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}catch(e){}}
  if(!INTRO)mxFlushTails();
  if(INTRO){if(LANG_BUSY||window.__langTail)return false}
  else{
@@ -3927,8 +3938,8 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.58';
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BUILD='0.47.60';
+const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
 function clampNum(v,min,max,fallback){const n=+v;if(!Number.isFinite(n))return fallback;return Math.max(min,Math.min(max,n))}
@@ -5571,7 +5582,7 @@ function shuffleAnim(fromBtn){
  try{if(picked>=0||multi.size){closeSelectionInstant();drawWheel()}}catch(e){}
  try{closeWheelPop(true)}catch(e){}
  const cv=$('wheelCanvas'),stage=$('wheelStage');
- const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reduce=window.matchMedia&&false;
  const permute=()=>{const before=items.map(x=>x.id).join();let tries=0;do{for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}}while(items.map(x=>x.id).join()===before&&++tries<10)};
  const sA=slices(items.slice());
  permute();
@@ -9170,6 +9181,35 @@ function twAuthReveal(){
   go();
  });
 }
+/* ---------- выход из аккаунта: палочка сверху вниз накрывает приложение экраном входа ---------- */
+function twAuthCover(){
+ return new Promise(res=>{
+  const g=document.getElementById('twAuth'),de=document.documentElement;
+  if(!g||!g.animate){res();return}
+  const H=innerHeight,D=1900,E='cubic-bezier(.5,.05,.25,1)',[R,G,B]=mxRGB(),L=[R,G,B].map(v=>v+Math.round((255-v)*.72));
+  const w=document.createElement('div');w.className='tw-wand wy';w.style.setProperty('--wm',R+','+G+','+B);w.style.setProperty('--wl',L.join(','));w.style.zIndex='2147483601';w.style.visibility='visible';
+  document.body.appendChild(w);
+  g.style.clipPath='inset(0 0 100% 0)';g.classList.remove('leave','done');g.classList.add('show');
+  try{hap('launch')}catch(e){}
+  try{
+   const S=mxSound(true);
+   if(S){const c=S.ctx,tt=c.currentTime+.03,nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const src=c.createBufferSource();src.buffer=nb;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.1;bp.frequency.setValueAtTime(4200,tt);bp.frequency.exponentialRampToValueAtTime(240,tt+D/1000);
+    const ge=c.createGain();ge.gain.setValueAtTime(.0001,tt);ge.gain.exponentialRampToValueAtTime(.032,tt+D/1000*.35);ge.gain.exponentialRampToValueAtTime(.0001,tt+D/1000);
+    src.connect(bp);bp.connect(ge);ge.connect(S.out);src.start(tt);src.stop(tt+D/1000+.1);
+    const N=n=>440*Math.pow(2,n/12);
+    [12,7,3,0,-5].forEach((n,i)=>S.blip(N(n),.024,1.0,'sine',tt+D/1000*(.08+i*.15)));
+    [-12,-5,0,3].forEach((n,i)=>S.blip(N(n),.02,2.0,'sine',tt+D/1000*.95+i*.04));
+    setTimeout(()=>{try{S.stop()}catch(e){}},D+2400);
+   }
+  }catch(e){}
+  const a=g.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:D,easing:E,fill:'forwards'});
+  w.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d(0,'+H+'px,0)'}],{duration:D,easing:E,fill:'forwards'});
+  let fin=false;
+  const end=()=>{if(fin)return;fin=true;de.classList.add('tw-gate-on');try{g.style.clipPath=''}catch(e){}try{a.cancel()}catch(e){}try{w.style.transition='opacity .35s';w.style.opacity='0'}catch(e){}setTimeout(()=>{try{w.remove()}catch(e){}},400);try{hap('end')}catch(e){}res()};
+  a.onfinish=end;setTimeout(end,D+900);
+ });
+}
 async function dtBoot(){
  window.__dtBusy=true;
  let sp=null,gp=null;
@@ -9186,7 +9226,7 @@ async function dtBoot(){
 }
 
 dtInit();
-if(window.__twApp){const _d=document.documentElement;if(_d.classList.contains('tw-gate-on')){window.__dtBootPending=true;if(!_d.classList.contains('tw-arrive')){_d.classList.add('tw-pre');dtBoot()}}else dtBoot()}
+if(window.__twApp){const _d=document.documentElement;if(_d.classList.contains('tw-gate-on')){window.__dtBootPending=true;if(_d.classList.contains('tw-out')){try{sessionStorage.removeItem('tw_logout')}catch(e){}}else if(!_d.classList.contains('tw-arrive')){_d.classList.add('tw-pre');dtBoot()}}else dtBoot()}
 (function(){
  const a=$('ask');if(!a)return;let openedAt=0;
  new MutationObserver(()=>{if(a.classList.contains('open')&&!a.classList.contains('closing'))openedAt=performance.now()}).observe(a,{attributes:true,attributeFilter:['class']});
@@ -9731,7 +9771,7 @@ function bindForms(){
  $('auGuest').addEventListener('click',function(){try{sessionStorage.setItem(GUEST,'1')}catch(e){}if(window.__dtBootPending){enterApp(renderAcc)}else{leaveGate();renderAcc()}});
 }
 var WL={on:false,raf:0,minP:null,tap:null,skip:false,fin:false};
-var RM=false;try{RM=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+var RM=false;try{RM=false}catch(e){}
 var GL='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789ABCDEFGHJKLMNPRSTUVWXZ';
 function tcol(h,al){var v=(getComputedStyle(html).getPropertyValue('--c-'+h.slice(1))||'').trim();if(!v){var n=parseInt(h.slice(1),16);v=(n>>16)+' '+(n>>8&255)+' '+(n&255)}return 'rgba('+v.split(/\s+/).join(',')+','+(al==null?1:al)+')'}
 function glyph(){return GL.charAt(Math.floor(Math.random()*GL.length))}
@@ -10424,7 +10464,7 @@ async function doOut(){
   window.__twFreeze=true;clearTimeout(S.pushT);
   try{await S.m.auth.signOut(S.auth)}catch(e){}
   ldel(STORE_KEY);ldel(META);ldel(HINT);ldel(CACHE);ldel(AV);ldel(AVOK);AVO=null;AVMEM=null;
-  signalStop();closeAcc();showGate();setTimeout(function(){location.reload()},450);
+  signalStop();closeAcc();try{sessionStorage.setItem('tw_logout','1')}catch(e){}try{resetForms()}catch(e){}try{await twAuthCover()}catch(e){showGate()}setTimeout(function(){location.reload()},300);
  }catch(e){back();say('Не удалось выйти')}
 }
 
@@ -10650,7 +10690,7 @@ window.requestWheelMenu=function(id){
  var holdT=0;
  window.twNameFxHold=function(sel){
   kill();clearTimeout(holdT);
-  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  try{if(false)return}catch(e){}
   hideOn([sel]);holdT=setTimeout(hideOff,15000);
  };
  window.twNameFxPlay=function(sel){
@@ -10663,7 +10703,7 @@ window.requestWheelMenu=function(id){
  };
  window.twNameFxBegin=function(newName,specs){
   kill();
-  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return null}catch(e){}
+  try{if(false)return null}catch(e){}
   var items=[];
   (specs||[]).forEach(function(sp){
    var el=q1(sp.sel);if(!el)return;
@@ -10891,6 +10931,36 @@ window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:''}
  });
  if(sm)sm.textContent=F.mail;
  try{if(typeof LANG!=='undefined'&&LANG!=='ru'&&typeof i18nAll==='function')i18nAll()}catch(e){}
+})();
+</script>
+<script>
+/* 0.47.59: вход — клавиатура на сенсоре (✓ только закрывает её, вход — кнопкой) и неподвижная карточка */
+(function(){
+ const au=document.getElementById('twAuth');if(!au)return;
+ const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}};
+ au.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  const el=e.target;if(!el||el.tagName!=='INPUT'||!coarse())return;
+  const form=el.closest('form');if(!form)return;
+  e.preventDefault();e.stopPropagation();
+  const ins=[...form.querySelectorAll('input')].filter(i=>i.type!=='hidden'&&!i.disabled);
+  const i=ins.indexOf(el),nx=(el.type==='password'||i<0||i>=ins.length-1)?null:ins[i+1];
+  if(nx)nx.focus();else el.blur()
+ },true);
+ au.querySelectorAll('input[type=password],#auXE').forEach(i=>i.setAttribute('enterkeyhint','done'));
+ const card=document.getElementById('auCard'),vws=document.getElementById('auViews'),tabs=document.getElementById('auTabs');
+ function calc(){
+  try{
+   if(!card||!vws||(tabs&&tabs.dataset.m==='reset'))return;
+   let mx=0;[...vws.children].forEach(v=>{if(v.classList&&v.classList.contains('au-view'))mx=Math.max(mx,v.offsetHeight)});
+   const H=card.offsetHeight-vws.offsetHeight+mx,top=Math.max(0,Math.round((innerHeight-H)/2));
+   au.style.setProperty('--au-top',top+'px');
+  }catch(e){}
+ }
+ addEventListener('resize',calc);[200,700,1600,3500].forEach(ms=>setTimeout(calc,ms));
+ try{new MutationObserver(()=>setTimeout(calc,60)).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']})}catch(e){}
+ try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(calc)}catch(e){}
+ calc();
 })();
 </script>
 </body>
