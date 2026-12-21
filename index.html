@@ -2175,7 +2175,7 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 #twAcc.closing .ta-fb{animation:taDown .32s both cubic-bezier(.5,0,.8,.4);animation-delay:0s}
 /* ===== 0.47.59: карточка входа стоит на месте при переключении вкладок ===== */
 #twAuth .au-scroll{padding-top:max(20px,env(safe-area-inset-top),var(--au-top,0px))}
-#twAuth .au-card{margin:0 auto}
+#twAuth .au-card{margin:0 auto;align-self:flex-start}
 /* ===== 0.47.60: на ПК кружок профиля крупнее остальных кнопок ряда ===== */
 @media (hover:hover) and (pointer:fine){
  header .header-actions>#accBtn{width:48px;height:48px;margin:-7px 0 -7px 3px;transition:transform .35s cubic-bezier(.3,1.4,.4,1),border-color .25s,box-shadow .25s}
@@ -2450,7 +2450,7 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.60</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.61</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3938,7 +3938,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.60';
+const BUILD='0.47.61';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -9190,6 +9190,9 @@ function twAuthCover(){
   const w=document.createElement('div');w.className='tw-wand wy';w.style.setProperty('--wm',R+','+G+','+B);w.style.setProperty('--wl',L.join(','));w.style.zIndex='2147483601';w.style.visibility='visible';
   document.body.appendChild(w);
   g.style.clipPath='inset(0 0 100% 0)';g.classList.remove('leave','done');g.classList.add('show');
+  /* экран входа сразу в фирменных зелёных цветах (после выхода данные и тема сбрасываются) и с правильной высотой карточки */
+  try{const tp=document.createElement('div');tp.style.cssText=mxOvVars(THEMES[0]);for(let i=0;i<tp.style.length;i++){const p=tp.style[i];g.style.setProperty(p,tp.style.getPropertyValue(p))}}catch(e){}
+  try{void g.offsetHeight;if(window.__auCalc)window.__auCalc()}catch(e){}
   try{hap('launch')}catch(e){}
   try{
    const S=mxSound(true);
@@ -10952,12 +10955,13 @@ window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:''}
  function calc(){
   try{
    if(!card||!vws||(tabs&&tabs.dataset.m==='reset'))return;
+   if(!card.offsetHeight||!vws.offsetHeight||au.offsetHeight<50)return;
    let mx=0;[...vws.children].forEach(v=>{if(v.classList&&v.classList.contains('au-view'))mx=Math.max(mx,v.offsetHeight)});
    const H=card.offsetHeight-vws.offsetHeight+mx,top=Math.max(0,Math.round((innerHeight-H)/2));
    au.style.setProperty('--au-top',top+'px');
   }catch(e){}
  }
- addEventListener('resize',calc);[200,700,1600,3500].forEach(ms=>setTimeout(calc,ms));
+ window.__auCalc=calc;addEventListener('resize',calc);[200,700,1600,3500].forEach(ms=>setTimeout(calc,ms));
  try{new MutationObserver(()=>setTimeout(calc,60)).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']})}catch(e){}
  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(calc)}catch(e){}
  calc();
