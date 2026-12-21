@@ -2183,6 +2183,9 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
  header .header-actions>#accBtn:hover{transform:scale(1.07)}
  header .header-actions>#accBtn:active{transform:scale(.94)}
 }
+/* ===== 0.47.62: производные цвета пересчитываются внутри экрана входа; после выхода карточка не «вспыхивает» заново ===== */
+#twAuth{--bg:rgb(var(--c-080d0a));--panel:rgb(var(--c-111a14));--panel2:rgb(var(--c-17231a));--panel3:rgb(var(--c-0c130e));--line:rgb(var(--c-2b3c2e));--text:rgb(var(--c-f1f8ed));--muted:rgb(var(--c-9cad9d));--lime:rgb(var(--c-a9ec5d));--lime2:rgb(var(--c-d9ff91));--lime3:rgb(var(--c-6eaf39));--win:rgb(var(--c-d9ff91))}
+html.tw-out #twAuth .au-card{animation:none}
 @media(prefers-reduced-motion:reduce) and (min-width:99999px){.speak-btn .spk-eq b,.speak-btn::before,#resultCard.speaking .spk-ring{animation:none!important}#soonRow,#taSoon,#soonRow .soon-dot,#taSoon .soon-dot{animation:none!important}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
@@ -2450,7 +2453,7 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.61</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.62</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3938,7 +3941,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.61';
+const BUILD='0.47.62';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
