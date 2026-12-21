@@ -1654,7 +1654,7 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 </style>
 <script>function togglePanel(){var lay=document.getElementById('layout');if(!lay)return;lay.classList.toggle('collapsed');try{localStorage.setItem('tagunwheel.panel',JSON.stringify({w:360,c:lay.classList.contains('collapsed')}))}catch(e){}}</script>
 <style>html,body{overscroll-behavior-x:none}</style>
-<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive');if(sessionStorage.getItem('tw_logout')==='1')d0.classList.add('tw-out');if(window.__twApp&&d0.classList.contains('tw-gate-on')&&!d0.classList.contains('tw-arrive')&&!d0.classList.contains('tw-out'))d0.classList.add('tw-pre')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
+<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive');try{var _k='tw_auvh_'+Math.round(innerWidth/20),_v=localStorage.getItem(_k);if(_v)d0.style.setProperty('--au-vh',_v)}catch(_e){}if(sessionStorage.getItem('tw_logout')==='1')d0.classList.add('tw-out');if(window.__twApp&&d0.classList.contains('tw-gate-on')&&!d0.classList.contains('tw-arrive')&&!d0.classList.contains('tw-out'))d0.classList.add('tw-pre')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
 
 <style id="twAuthCss">
 #twAuth,#twChoice,#twConfirm,#twCrop,#twAcc{pointer-events:auto!important;visibility:visible!important;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
@@ -2174,8 +2174,7 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 #twAcc.show .ta-fb{animation:taUp .5s both cubic-bezier(.2,.9,.3,1);animation-delay:.34s}
 #twAcc.closing .ta-fb{animation:taDown .32s both cubic-bezier(.5,0,.8,.4);animation-delay:0s}
 /* ===== 0.47.59: карточка входа стоит на месте при переключении вкладок ===== */
-#twAuth .au-scroll{padding-top:max(20px,env(safe-area-inset-top),var(--au-top,0px))}
-#twAuth .au-card{margin:0 auto;align-self:flex-start}
+#twAuth .au-views{min-height:var(--au-vh,323px)}
 /* ===== 0.47.60: на ПК кружок профиля крупнее остальных кнопок ряда ===== */
 @media (hover:hover) and (pointer:fine){
  header .header-actions>#accBtn{width:48px;height:48px;margin:-7px 0 -7px 3px;transition:transform .35s cubic-bezier(.3,1.4,.4,1),border-color .25s,box-shadow .25s}
@@ -2453,7 +2452,7 @@ html.tw-out #twAuth .au-card{animation:none}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.62</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.63</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3941,7 +3940,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.62';
+const BUILD='0.47.63';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -10960,8 +10959,7 @@ window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:''}
    if(!card||!vws||(tabs&&tabs.dataset.m==='reset'))return;
    if(!card.offsetHeight||!vws.offsetHeight||au.offsetHeight<50)return;
    let mx=0;[...vws.children].forEach(v=>{if(v.classList&&v.classList.contains('au-view'))mx=Math.max(mx,v.offsetHeight)});
-   const H=card.offsetHeight-vws.offsetHeight+mx,top=Math.max(0,Math.round((innerHeight-H)/2));
-   au.style.setProperty('--au-top',top+'px');
+   if(mx>60){au.style.setProperty('--au-vh',mx+'px');try{localStorage.setItem('tw_auvh_'+Math.round(innerWidth/20),mx+'px')}catch(e){}}
   }catch(e){}
  }
  window.__auCalc=calc;addEventListener('resize',calc);[200,700,1600,3500].forEach(ms=>setTimeout(calc,ms));
