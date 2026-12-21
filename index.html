@@ -1654,7 +1654,7 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 </style>
 <script>function togglePanel(){var lay=document.getElementById('layout');if(!lay)return;lay.classList.toggle('collapsed');try{localStorage.setItem('tagunwheel.panel',JSON.stringify({w:360,c:lay.classList.contains('collapsed')}))}catch(e){}}</script>
 <style>html,body{overscroll-behavior-x:none}</style>
-<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
+<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive');if(window.__twApp&&d0.classList.contains('tw-gate-on')&&!d0.classList.contains('tw-arrive'))d0.classList.add('tw-pre')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
 
 <style id="twAuthCss">
 #twAuth,#twChoice,#twConfirm,#twCrop,#twAcc{pointer-events:auto!important;visibility:visible!important;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
@@ -2439,7 +2439,7 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.56</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.57</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3926,7 +3926,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.56';
+const BUILD='0.47.57';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -9185,7 +9185,7 @@ async function dtBoot(){
 }
 
 dtInit();
-if(window.__twApp){const _d=document.documentElement;if(_d.classList.contains('tw-gate-on')){window.__dtBootPending=true;if(!_d.classList.contains('tw-arrive')){_d.classList.add('tw-pre');setTimeout(()=>_d.classList.remove('tw-pre'),30000);dtBoot()}}else dtBoot()}
+if(window.__twApp){const _d=document.documentElement;if(_d.classList.contains('tw-gate-on')){window.__dtBootPending=true;if(!_d.classList.contains('tw-arrive')){_d.classList.add('tw-pre');dtBoot()}}else dtBoot()}
 (function(){
  const a=$('ask');if(!a)return;let openedAt=0;
  new MutationObserver(()=>{if(a.classList.contains('open')&&!a.classList.contains('closing'))openedAt=performance.now()}).observe(a,{attributes:true,attributeFilter:['class']});
