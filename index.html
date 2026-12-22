@@ -2465,7 +2465,7 @@ html.tw-out #twAuth .au-emb img{transition:none}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.84</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.85</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3973,7 +3973,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.84';
+const BUILD='0.47.85';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -11078,7 +11078,7 @@ window.twPwFx=function(inp,show){
 </script>
 <style id="twTourCss">
 /* ===== 0.47.77: знакомство с TagunWheel — «кино»: программа сама всё показывает ===== */
-#twTour{position:fixed;inset:0;z-index:2147483200;pointer-events:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
+#twTour{position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
 #twTour .tt-blk{position:absolute;inset:0;pointer-events:auto;background:transparent}
 #twTour .tt-ring{position:fixed;left:0;top:0;width:0;height:0;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .35s;box-shadow:0 0 0 2px rgb(var(--c-a9ec5d) / .95),0 0 26px 4px rgb(var(--c-a9ec5d) / .5),inset 0 0 18px rgb(var(--c-a9ec5d) / .14);animation:ttPulse 1.9s ease-in-out infinite}
 #twTour.hl .tt-ring{opacity:1}
@@ -11113,6 +11113,8 @@ html.tt-done #taTour{display:none!important}
 #twTour .tt-cf{position:fixed;top:-30px;font-size:22px;pointer-events:none;animation:ttFall var(--d,2.6s) cubic-bezier(.3,.2,.5,1) forwards}
 @keyframes ttFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:1}100%{transform:translate3d(var(--x,0),110vh,0) rotate(var(--r,360deg));opacity:.9}}
 html.tt-on #toast{z-index:2147483300}
+#twTour .tt-xx{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:34px;height:34px;padding:0;border-radius:50%;background:rgba(0,0,0,.5);color:var(--muted);border:1px solid rgb(var(--c-5b8c49) / .6);font:700 14px/1 Inter,system-ui,sans-serif;pointer-events:auto;opacity:.65}
+#twTour .tt-xx:hover{opacity:1;color:var(--text)}
 .tt-offer{padding:24px 22px 20px!important}
 .tt-offer .tt-em{font-size:46px;line-height:1;margin-bottom:8px;display:block;animation:ttSpin 7s linear infinite}
 @keyframes ttSpin{to{transform:rotate(360deg)}}
@@ -11212,7 +11214,7 @@ let R=null,CAP=null,RING=null,PROBE=null;
 function build(){
  if(R)return;
  R=document.createElement('div');R.id='twTour';
- R.innerHTML='<div class="tt-blk"></div><div class="tt-ring"></div><div class="tt-cap" role="dialog" aria-live="polite"><div class="tt-top"><span class="tt-prog"><span data-t="prog"></span><span class="tt-dots" data-t="dots"></span></span><button type="button" class="tt-x" data-tt="exit"></button></div><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"><span class="tt-t"></span><span class="tt-r"></span></p><div class="tt-foot"><span data-t="st" style="font:700 12px/1.2 Inter,system-ui,sans-serif;color:var(--muted)"></span><button type="button" class="tt-main" data-tt="next" disabled></button></div></div>';
+ R.innerHTML='<div class="tt-blk"></div><div class="tt-ring"></div><div class="tt-cap" role="dialog" aria-live="polite"><div class="tt-top"><span class="tt-prog"><span data-t="prog"></span><span class="tt-dots" data-t="dots"></span></span><button type="button" class="tt-x" data-tt="exit"></button></div><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"><span class="tt-t"></span><span class="tt-r"></span></p><div class="tt-foot"><span data-t="st" style="font:700 12px/1.2 Inter,system-ui,sans-serif;color:var(--muted)"></span><button type="button" class="tt-main" data-tt="next" disabled></button></div></div><button type="button" class="tt-xx" data-tt="exit" aria-label="Exit">✕</button>';
  document.body.appendChild(R);CAP=R.querySelector('.tt-cap');RING=R.querySelector('.tt-ring');
  PROBE=document.createElement('div');PROBE.style.cssText='position:fixed;left:0;top:0;bottom:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';R.appendChild(PROBE);
 }
@@ -11226,12 +11228,13 @@ function mkHelpers(tok){
  const chk=()=>{if(dead())throw DEAD};
  const rip=el=>{try{const r=el.getBoundingClientRect(),d=document.createElement('i');d.className='tt-tap';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';R.appendChild(d);setTimeout(()=>d.remove(),900)}catch(e){}};
  const h={
-  w:ms=>new Promise((res,rej)=>setTimeout(()=>{dead()?rej(DEAD):res()},ms)),
+  w:ms=>new Promise((res,rej)=>setTimeout(()=>{dead()?rej(DEAD):res()},ms>=500?Math.round(ms*.55):ms)),
+  raw:ms=>new Promise((res,rej)=>setTimeout(()=>{dead()?rej(DEAD):res()},ms)),
   until:async(fn,max,step)=>{const t0=Date.now();while(Date.now()-t0<(max||8000)){chk();let ok=false;try{ok=!!fn()}catch(e){}if(ok)return true;await h.w(step||120)}return false},
   /* рассказ: печатается посимвольно, а потом даётся время дочитать */
   say:async(a,hold)=>{chk();const txt=L(a),p=q('p'),T=p.firstChild,Rm=p.lastChild,ch=Array.from(txt),n=ch.length;T.textContent='';Rm.textContent=txt;p.classList.add('typing');
-   for(let i=1;i<=n;i++){chk();T.textContent=ch.slice(0,i).join('');Rm.textContent=ch.slice(i).join('');const c=ch[i-1];if(c!==' ')sfx.tick(i);await h.w(c===' '?16:(/[.!?…]/.test(c)?190:(c===','?110:27)))}
-   p.classList.remove('typing');await h.w(hold===undefined?Math.max(2600,n*40):hold)},
+   for(let i=1;i<=n;i++){chk();T.textContent=ch.slice(0,i).join('');Rm.textContent=ch.slice(i).join('');const c=ch[i-1];if(c!==' ')sfx.tick(i);await h.raw(c===' '?10:(/[.!?…]/.test(c)?120:(c===','?70:19)))}
+   p.classList.remove('typing');await h.raw(hold===undefined?Math.max(1500,n*22):Math.round(hold*.6))},
   dock:m=>{S.force=m||null},
   ring:el=>{chk();S.el=el||null;if(el)S.force=null;R.classList.toggle('hl',!!el)},
   /* «тихий» показ: на время действия пропадают подпись и подсветка, чтобы смотреть только на анимацию */
@@ -11260,6 +11263,7 @@ function mkHelpers(tok){
 async function closeStuff(){
  try{closeWheelPop(true)}catch(e){}
  try{closeExamples()}catch(e){}
+ try{const m=$('twAcc');if(m&&m.classList.contains('show')&&!(S.i>=0&&CH[S.i]&&CH[S.i].k==='profile'))document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}catch(e){}
  try{if($('sectorPop')&&!$('sectorPop').hidden)closeSector()}catch(e){}
  try{closeModal()}catch(e){}
  try{langPopClose(true)}catch(e){}
@@ -11345,14 +11349,17 @@ const CH=[
  {k:'profile',title:['Профиль','Profile'],run:async h=>{
   const A=window.__twAuth&&window.__twAuth.S,au=window.__twAuth,logged=!!(A&&A.user&&au&&au.demoAv);
   const ab=pick('#accBtn','#accBtnTop');
+  const accOpen=()=>{const m=$('twAcc');return !!(m&&m.classList.contains('show'))};
+  const openAccCard=async()=>{if(!accOpen()){await h.tap(ab);await h.until(accOpen,4000);await h.w(600)}};
+  const closeAccCard=async()=>{if(accOpen()){await h.tap(ab);await h.until(()=>!accOpen(),3000)}};
   if(!logged){if(ab)h.ring(ab);await h.say(['В профиле у вас будут имя и аватарка, и меняются они так же красиво. Войдите в аккаунт — и посмотрите сами! 🐬','Your profile will have a name and an avatar, and they change just as beautifully. Sign in and see for yourself! 🐬']);return}
   h.ring(ab);
   await h.say(['А вот и профиль! У каждого игрока здесь своё имя и своя аватарка. Сейчас покажем, как красиво они меняются. Ваши настоящие данные мы не тронем!','And here is the profile! Every player has their own name and avatar here. We will show how beautifully they change. We will not touch your real data!']);
-  await h.act(async()=>{await h.tap(ab);await h.until(()=>{const m=$('twAcc');return m&&m.classList.contains('show')},4000);await h.w(1800)});
+  await h.act(async()=>{await openAccCard();await h.w(1800)});
   h.ring($('taName'));
   await h.say(['Начнём с имени. Смотрите на него!','Let’s start with the name. Watch it!'],1200);
   const orig=$('taName').textContent,test=L(['Нео 🐬','Neo 🐬']);
-  const nameFx=async to=>{let nf=null;try{nf=twNameFxBegin(to,[{sel:'#taName',z:2147483600}])}catch(e){}$('taName').textContent=to;if(nf){try{twNameFxArm(nf,Promise.resolve())}catch(e){}}await h.w(4800)};
+  const nameFx=async to=>{await openAccCard();let nf=null;try{nf=twNameFxBegin(to,[{sel:'#taName',z:2147483600}])}catch(e){}$('taName').textContent=to;if(nf){try{twNameFxArm(nf,Promise.resolve())}catch(e){}}await h.w(4800)};
   await h.act(async()=>{await nameFx(test)});
   h.ring($('taName'));
   await h.say(['Вот так имя превращается в другое: буква за буквой, как в матрице!','That is how a name turns into another: letter by letter, like in the Matrix!']);
@@ -11361,12 +11368,12 @@ const CH=[
   const cv=document.createElement('canvas');cv.width=cv.height=320;
   {const c=cv.getContext('2d'),g=c.createRadialGradient(160,130,10,160,160,230);g.addColorStop(0,'#d9ff91');g.addColorStop(.5,'#2f8f4e');g.addColorStop(1,'#08140c');c.fillStyle=g;c.fillRect(0,0,320,320);c.font='700 18px monospace';c.fillStyle='rgba(169,236,93,.35)';for(let y=14;y<320;y+=20)for(let x=6;x<320;x+=16)c.fillText(String.fromCharCode(0x30A0+((x*7+y*3)%60)),x,y);c.font='170px serif';c.textAlign='center';c.textBaseline='middle';c.fillText('🐬',160,172)}
   const testAv=cv.toDataURL('image/jpeg',.86);
-  await h.act(async()=>{await new Promise(res=>au.demoAv(testAv,res));await h.w(2200)});
+  await h.act(async()=>{await openAccCard();await Promise.race([new Promise(res=>au.demoAv(testAv,res)),h.raw(9000)]);await h.w(2200)});
   h.ring(document.querySelector('#twAcc .ta-avbox'));
   await h.say(['Аватарка рассыпалась на пиксели и собралась заново! Красота и величие 🐬','The avatar crumbled into pixels and came together again! Beauty and grandeur 🐬']);
   await h.say(['А теперь вернём всё как было. Ваша настоящая аватарка и имя в полной безопасности.','Now let us put everything back. Your real avatar and name are perfectly safe.'],1400);
-  await h.act(async()=>{await nameFx(orig);await new Promise(res=>au.restoreAv(res));await h.w(2000)});
-  await h.act(async()=>{await h.tap(ab);await h.w(1600)});
+  await h.act(async()=>{await nameFx(orig);await Promise.race([new Promise(res=>au.restoreAv(res)),h.raw(9000)]);await h.w(2000)});
+  await h.act(async()=>{await closeAccCard();await h.w(1200)});
  }},
  {k:'tune',title:['Тонкие настройки','Fine settings'],run:async h=>{
   await h.act(async()=>{await h.panel(true)});
@@ -11633,7 +11640,10 @@ window.addEventListener('click',e=>{
  const tg=e.target;if(!tg||!tg.closest)return;
  if((R&&R.contains(tg))||(offerEl&&offerEl.contains(tg)))e.stopPropagation();
 },true));
-addEventListener('keydown',e=>{if(!S.on)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();end();return}if([' ','Spacebar','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)){const tg=e.target;if(!(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))){e.stopPropagation();e.preventDefault()}}},true);
+const inTour=t=>{try{return !!(t&&((R&&R.contains(t))||(offerEl&&offerEl.contains(t))))}catch(e){return false}};
+/* пока идёт показ, живой человек ничего на сайте не делает: его нажатия и клавиши гасятся, а наши программные работают (у них isTrusted=false) */
+['click','dblclick','pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','contextmenu','keyup','input','change'].forEach(ev=>window.addEventListener(ev,e=>{if(S.on&&e.isTrusted&&!inTour(e.target)){e.stopPropagation();e.preventDefault()}},{capture:true,passive:false}));
+addEventListener('keydown',e=>{if(!S.on||!e.isTrusted)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();end();return}if(!inTour(e.target)){e.stopPropagation();e.preventDefault()}},true);
 ['wheel','touchmove'].forEach(ev=>window.addEventListener(ev,e=>{if(S.on)e.preventDefault()},{passive:false,capture:true}));
 {const tb=$('taTour');if(tb)tb.addEventListener('click',()=>{try{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}catch(e){}setTimeout(()=>start(),800)})}
 window.TWTour={start:()=>start(),go:i=>go(i),end,state:S,chapters:CH,offer:()=>{showOffer()},reset:()=>{clearFlags();H.classList.remove('tt-done')}};
