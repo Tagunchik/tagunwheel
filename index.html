@@ -2465,7 +2465,7 @@ html.tw-out #twAuth .au-emb img{transition:none}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.77</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.81</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3973,7 +3973,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.77';
+const BUILD='0.47.81';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -11078,7 +11078,7 @@ window.twPwFx=function(inp,show){
 #twTour .tt-ring{position:fixed;left:0;top:0;width:0;height:0;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .35s;box-shadow:0 0 0 2px rgb(var(--c-a9ec5d) / .95),0 0 26px 4px rgb(var(--c-a9ec5d) / .5),inset 0 0 18px rgb(var(--c-a9ec5d) / .14);animation:ttPulse 1.9s ease-in-out infinite}
 #twTour.hl .tt-ring{opacity:1}
 @keyframes ttPulse{0%,100%{box-shadow:0 0 0 2px rgb(var(--c-a9ec5d) / .95),0 0 20px 3px rgb(var(--c-a9ec5d) / .4),inset 0 0 14px rgb(var(--c-a9ec5d) / .1)}50%{box-shadow:0 0 0 3px rgb(var(--c-d9ff91)),0 0 34px 8px rgb(var(--c-a9ec5d) / .62),inset 0 0 22px rgb(var(--c-a9ec5d) / .2)}}
-#twTour .tt-cap{position:fixed;left:50%;top:10px;width:min(440px,calc(100vw - 20px));box-sizing:border-box;margin-left:calc(min(440px,calc(100vw - 20px)) / -2);padding:10px 14px 11px;border-radius:18px;background:linear-gradient(155deg,rgb(var(--c-1b2b20) / .94),rgb(var(--c-0b130e) / .94));border:1px solid rgb(var(--c-5b8c49));box-shadow:0 14px 40px #000a,0 0 30px rgb(var(--c-a9ec5d) / .1);color:var(--text);pointer-events:auto;text-align:left;opacity:0;transform:translateY(8px);transition:top .5s cubic-bezier(.22,1,.36,1),opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+#twTour .tt-cap{position:fixed;left:0;top:0;width:min(440px,calc(100vw - 20px));box-sizing:border-box;padding:10px 14px 11px;border-radius:18px;background:linear-gradient(155deg,rgb(var(--c-1b2b20) / .94),rgb(var(--c-0b130e) / .94));border:1px solid rgb(var(--c-5b8c49));box-shadow:0 14px 40px #000a,0 0 30px rgb(var(--c-a9ec5d) / .1);color:var(--text);pointer-events:auto;text-align:left;opacity:0;transform:translateY(8px);transition:top .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1),opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)}
 #twTour.on .tt-cap{opacity:1;transform:none}
 #twTour .tt-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #twTour .tt-prog{display:flex;align-items:center;gap:5px;font:800 11px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
@@ -11087,8 +11087,11 @@ window.twPwFx=function(inp,show){
 #twTour .tt-dots i.d{background:rgb(var(--c-a9ec5d) / .75)}
 #twTour .tt-dots i.c{background:rgb(var(--c-d9ff91));transform:scale(1.35)}
 #twTour .tt-h{margin:7px 0 3px;font:900 15.5px/1.25 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--lime2)}
-#twTour .tt-p{margin:0;min-height:2.9em;font:500 13.5px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--text);transition:opacity .22s,transform .22s}
-#twTour.sw .tt-p{opacity:0;transform:translateY(4px)}
+#twTour .tt-p{margin:0;min-height:4.35em;font:500 13.5px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--text);transition:opacity .22s,transform .22s}
+#twTour .tt-r{visibility:hidden}
+#twTour .tt-p.typing .tt-t::after{content:'▍';margin-left:1px;color:rgb(var(--c-a9ec5d));animation:ttBlink .7s steps(1) infinite}
+@keyframes ttBlink{50%{opacity:0}}
+html.tt-done #taTour{display:none!important}
 #twTour .tt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
 #twTour button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:13px;font:850 13.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .15s,filter .2s,opacity .25s}
 #twTour button:active{transform:scale(.96)}
@@ -11099,6 +11102,7 @@ window.twPwFx=function(inp,show){
 @keyframes ttNudge{0%,100%{transform:none}50%{transform:scale(1.045)}}
 #twTour .tt-x{height:auto;padding:6px 2px;font:750 12px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--muted)}
 #twTour .tt-x:hover{color:var(--text)}
+#twTour .tt-cap[dir=rtl]{text-align:right}
 #twTour .tt-tap{position:fixed;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;border:3px solid rgb(var(--c-d9ff91));background:rgb(var(--c-a9ec5d) / .32);pointer-events:none;animation:ttTap .85s ease-out forwards}
 @keyframes ttTap{0%{transform:scale(.3);opacity:0}25%{opacity:1}100%{transform:scale(1.6);opacity:0}}
 #twTour .tt-cf{position:fixed;top:-30px;font-size:22px;pointer-events:none;animation:ttFall var(--d,2.6s) cubic-bezier(.3,.2,.5,1) forwards}
@@ -11119,10 +11123,12 @@ html.tt-on #toast{z-index:2147483300}
 'use strict';
 if(window.TWTour)return;
 const $=id=>document.getElementById(id),H=document.documentElement;
-const LS='tagunwheel.tour.v1',sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LS='tagunwheel.tour.v1',LSD='tagunwheel.tour.done',sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const S={on:false,tok:0,i:-1,snap:null,fz:undefined,side0:true,rect:null,hole:null,el:null,top:false,nl:'ru',run:false,ending:false};
-const ru=()=>{if(S.on)return S.nl==='ru';try{return typeof LANG==='undefined'||LANG==='ru'}catch(e){return true}};
-const L=a=>Array.isArray(a)?((ru()||!a[1])?a[0]:a[1]):a;
+const TX={"Want to get to know TagunWheel?": ["Envie de découvrir TagunWheel ?", "¿Quieres conocer TagunWheel?", "Möchten Sie TagunWheel kennenlernen?", "Vuoi conoscere TagunWheel?", "想认识一下 TagunWheel 吗？", "TagunWheel を知ってみませんか？", "TagunWheel을 알아보시겠어요?", "هل تود التعرف على TagunWheel؟"], "We will now show you everything and tell you what this is all about, from your first wheel to the finest settings. All you do is watch and tap “Next”. Whatever we show will be put back as it was.": ["Nous allons tout vous montrer et vous expliquer de quoi il s’agit : de votre première roue aux réglages les plus fins. Vous n’avez qu’à regarder et appuyer sur « Suivant ». Tout ce que nous montrerons sera remis comme avant.", "Ahora te mostraremos todo y te contaremos de qué va esto, desde tu primera ruleta hasta los ajustes más finos. Tú solo mira y pulsa «Siguiente». Todo lo que mostremos volverá a quedar como estaba.", "Wir zeigen Ihnen jetzt alles und erklären, worum es hier überhaupt geht: vom ersten Rad bis zu den feinsten Einstellungen. Sie müssen nur zuschauen und auf „Weiter“ tippen. Alles, was wir zeigen, wird danach wieder zurückgesetzt.", "Ora ti mostreremo tutto e ti racconteremo di cosa si tratta, dalla prima ruota alle impostazioni più fini. Tu devi solo guardare e premere «Avanti». Tutto ciò che mostreremo tornerà com’era.", "我们现在就把一切展示给你，并告诉你这到底是什么：从第一个转盘到最细致的设置。你只需要看着，然后点“下一步”。我们展示的所有内容之后都会恢复原样。", "今から私たちが、最初のホイールから細かな設定まで、すべてをお見せして、これが何なのかご説明します。あなたは見ながら「次へ」を押すだけ。お見せしたものは、あとで元に戻ります。", "지금부터 저희가 모든 걸 보여 드리고, 이게 대체 뭔지 설명해 드릴게요. 처음 만드는 룰렛부터 세밀한 설정까지요. 보시면서 “다음”만 누르시면 돼요. 저희가 보여 드린 내용은 나중에 원래대로 돌아가요.", "سنُريك الآن كل شيء ونحكي لك ما هذا كله، من أول عجلة إلى أدق الإعدادات. كل ما عليك أن تشاهد وتضغط «التالي». وكل ما نعرضه سيعود كما كان."], "No, thanks": ["Non merci", "No, gracias", "Nein, danke", "No, grazie", "不用了", "いりません", "괜찮아요", "لا، شكرًا"], "Let’s go!": ["C’est parti !", "¡Vamos!", "Los geht’s!", "Andiamo!", "开始吧！", "始めましょう！", "시작해요!", "هيّا بنا!"], "No problem at all!": ["Aucun problème !", "¡Sin problema!", "Kein Problem!", "Nessun problema!", "没问题！", "大丈夫です！", "괜찮아요!", "لا مشكلة إطلاقًا!"], "If you change your mind, the tour is always waiting in your profile: the “Get to know TagunWheel” button. You can take it any time. Enjoy!": ["Si vous changez d’avis, la visite vous attend toujours dans votre profil : le bouton « Découvrir TagunWheel ». Vous pouvez la faire à tout moment. Bonne utilisation !", "Si cambias de opinión, el recorrido te espera siempre en tu perfil: el botón «Conoce TagunWheel». Puedes hacerlo cuando quieras. ¡Disfruta!", "Falls Sie es sich anders überlegen: Die Tour wartet immer in Ihrem Profil, mit der Schaltfläche „TagunWheel kennenlernen“. Sie können sie jederzeit machen. Viel Spaß!", "Se cambi idea, il tour ti aspetta sempre nel profilo: il pulsante «Scopri TagunWheel». Puoi farlo quando vuoi. Buon divertimento!", "如果你改变主意，导览一直在你的个人资料里等你：点“认识 TagunWheel”按钮。你随时可以体验。祝使用愉快！", "気が変わったら、ツアーはいつでもプロフィールで待っています。「TagunWheel を知ろう」ボタンです。いつでも体験できます。どうぞお楽しみください！", "마음이 바뀌시면, 둘러보기는 언제나 프로필에서 기다리고 있어요. “TagunWheel 알아보기” 버튼이에요. 언제든 해보실 수 있어요. 즐겁게 사용하세요!", "إذا غيّرت رأيك، فالجولة تنتظرك دائمًا في ملفك الشخصي: زر «تعرّف على TagunWheel». يمكنك خوضها في أي وقت. استمتع!"], "Okay": ["D’accord", "Vale", "Okay", "Va bene", "好的", "OK", "알겠어요", "حسنًا"], "Meet TagunWheel 🎡": ["Découvrez TagunWheel 🎡", "Conoce TagunWheel 🎡", "Lernen Sie TagunWheel kennen 🎡", "Scopri TagunWheel 🎡", "认识 TagunWheel 🎡", "TagunWheel を知ろう 🎡", "TagunWheel 알아보기 🎡", "تعرّف على TagunWheel 🎡"], "Welcome to TagunWheel, where an ordinary choice turns into a real show! 🎡✨": ["Bienvenue dans TagunWheel, où un simple choix devient un vrai spectacle ! 🎡✨", "¡Bienvenido a TagunWheel, donde una simple elección se convierte en un auténtico espectáculo! 🎡✨", "Willkommen bei TagunWheel, wo aus einer gewöhnlichen Wahl eine echte Show wird! 🎡✨", "Benvenuto in TagunWheel, dove una semplice scelta diventa un vero spettacolo! 🎡✨", "欢迎来到 TagunWheel，在这里，普通的选择变成了一场真正的表演！🎡✨", "TagunWheel へようこそ。ふつうの選択が本物のショーに変わる場所です！🎡✨", "TagunWheel에 오신 걸 환영해요. 평범한 선택이 진짜 쇼로 바뀌는 곳이에요! 🎡✨", "مرحبًا بك في TagunWheel، حيث يتحول الاختيار العادي إلى عرض حقيقي! 🎡✨"], "Make yourself comfortable: we will now show and tell you what this whole thing is about 😎 All you do is watch and tap “Next”. And whatever we do will vanish without a trace 😉": ["Installez-vous confortablement : nous allons vous montrer et vous raconter de quoi il s’agit 😎 Vous n’avez qu’à regarder et appuyer sur « Suivant ». Et tout ce que nous ferons disparaîtra sans laisser de trace 😉", "Ponte cómodo: ahora te mostraremos y te contaremos de qué va todo esto 😎 Tú solo mira y pulsa «Siguiente». Y todo lo que hagamos desaparecerá sin dejar rastro 😉", "Machen Sie es sich bequem: Wir zeigen und erzählen Ihnen jetzt, worum es hier überhaupt geht 😎 Sie schauen nur zu und tippen auf „Weiter“. Und alles, was wir anstellen, verschwindet spurlos 😉", "Mettiti comodo: ora ti mostreremo e ti racconteremo di cosa si tratta 😎 Tu devi solo guardare e premere «Avanti». E tutto quello che combineremo sparirà senza lasciare traccia 😉", "请坐好：我们现在就带你看看、讲讲这到底是什么 😎 你只管看，然后点“下一步”。我们折腾的一切之后都会不留痕迹地消失 😉", "どうぞ楽にしてください。これが何なのか、私たちがこれからお見せして、お話しします 😎 あなたは見て「次へ」を押すだけ。私たちが何をしても、あとで跡形もなく消えます 😉", "편하게 앉으세요. 지금부터 저희가 이게 대체 뭔지 보여 드리고 들려 드릴게요 😎 보시면서 “다음”만 누르세요. 저희가 벌이는 모든 일은 흔적도 없이 사라져요 😉", "اجلس براحة: سنُريك ونحكي لك الآن ما هذا كله 😎 كل ما عليك أن تشاهد وتضغط «التالي». وكل ما سنفعله سيختفي دون أثر 😉"], "Wheels": ["Roues", "Ruletas", "Räder", "Ruote", "转盘", "ホイール", "룰렛", "العجلات"], "The wheel name lives at the top. One touch, and your whole world of wheels opens up…": ["Le nom de la roue vit en haut. Un seul toucher, et tout votre monde de roues s’ouvre…", "El nombre de la ruleta vive arriba. Un toque, y se abre todo tu mundo de ruletas…", "Oben wohnt der Name des Rades. Eine Berührung, und Ihre ganze Welt der Räder öffnet sich…", "Il nome della ruota vive in alto. Un tocco, e si apre tutto il tuo mondo di ruote…", "转盘的名字在最上面。轻轻一点，你的整个转盘世界就展开了……", "ホイールの名前は上にあります。ひと触れで、あなたのホイールの世界が開きます…", "룰렛 이름은 맨 위에 있어요. 한 번 터치하면 나만의 룰렛 세상이 열려요…", "اسم العجلة يعيش في الأعلى. لمسة واحدة ويُفتح عالم عجلاتك كله…"], "There they are, your wheels! Pin favourites to the top, and find ready-made sets for every occasion in “Ideas”.": ["Les voilà, vos roues ! Épinglez vos favorites en haut, et trouvez des ensembles prêts à l’emploi dans « Idées ».", "¡Ahí están tus ruletas! Fija las favoritas arriba y encuentra conjuntos listos para cada ocasión en «Ideas».", "Da sind sie, Ihre Räder! Heften Sie Favoriten nach oben und finden Sie unter „Ideen“ fertige Sets für jeden Anlass.", "Eccole, le tue ruote! Fissa le preferite in alto e trova set già pronti per ogni occasione in «Idee».", "它们在这儿，你的转盘！把喜欢的用图钉固定在最上面，还能在“创意”里找到适合各种场合的现成方案。", "これがあなたのホイールです！お気に入りはピンで上に固定、「アイデア」にはあらゆる場面に使える用意済みのセットがあります。", "여기 있어요, 당신의 룰렛들! 좋아하는 건 핀으로 맨 위에 고정하고, “아이디어”에서 상황별로 준비된 세트도 찾아보세요.", "ها هي عجلاتك! ثبّت المفضلة في الأعلى بدبوس، وستجد في «الأفكار» مجموعات جاهزة لكل مناسبة."], "And now, the birth of a new wheel. Hit the plus, and off we go!": ["Place à la naissance d’une nouvelle roue. Un appui sur le plus, et c’est parti !", "Y ahora, el nacimiento de una nueva ruleta. ¡Pulsa el más y allá vamos!", "Und nun die Geburt eines neuen Rades. Auf das Plus tippen, und los geht’s!", "E ora, la nascita di una nuova ruota. Premi il più e si parte!", "现在，迎接新转盘的诞生。点一下加号，出发！", "さて、新しいホイールの誕生です。プラスを押せば、スタート！", "이제 새 룰렛이 태어날 차례예요. 플러스를 누르면 출발이에요!", "والآن ولادة عجلة جديدة. اضغط على علامة الزائد وننطلق!"], "Time for a name. A name is destiny, so let’s do it with feeling…": ["Il faut un nom. Un nom, c’est un destin, alors mettons-y du cœur…", "Toca ponerle nombre. Un nombre es el destino, así que hagámoslo con sentimiento…", "Zeit für einen Namen. Ein Name ist Schicksal, also mit Gefühl…", "È ora di darle un nome. Un nome è destino, quindi facciamolo con sentimento…", "该起个名字了。名字就是命运，所以要用心……", "名前をつけましょう。名前は運命。心を込めて…", "이름을 지어 줄 시간이에요. 이름은 운명이니까, 마음을 담아서…", "حان وقت الاسم. الاسم قدر، فلنفعلها بإحساس…"], "Where to have dinner?": ["Où dîner ce soir ?", "¿Dónde cenamos?", "Wo essen wir heute?", "Dove andiamo a cena?", "去哪儿吃晚饭？", "晩ごはん、どこにする？", "저녁 어디서 먹을까?", "أين نتناول العشاء؟"], "Saving, and look: the wheel materialises out of thin air. Magic? No, just TagunWheel ✨": ["On enregistre, et regardez : la roue se matérialise à partir de rien. De la magie ? Non, juste TagunWheel ✨", "Guardamos, y mira: la ruleta se materializa de la nada. ¿Magia? No, solo TagunWheel ✨", "Wir speichern, und schauen Sie: Das Rad entsteht aus dem Nichts. Magie? Nein, einfach TagunWheel ✨", "Salviamo, e guarda: la ruota si materializza dal nulla. Magia? No, solo TagunWheel ✨", "保存，看好了：转盘凭空出现。魔法？不，这只是 TagunWheel ✨", "保存すると…ほら、ホイールが無から現れます。魔法？いいえ、TagunWheel です ✨", "저장하면, 보세요. 룰렛이 아무것도 없는 곳에서 나타나요. 마법일까요? 아니요, 그냥 TagunWheel이에요 ✨", "نحفظ، وانظر: العجلة تتجسد من العدم. سحر؟ لا، إنها TagunWheel فقط ✨"], "Options and sectors": ["Options et secteurs", "Opciones y sectores", "Optionen und Sektoren", "Opzioni e settori", "选项与扇区", "選択肢とセクター", "항목과 섹터", "الخيارات والقطاعات"], "Now the main thing: the control panel. Opening the gates…": ["Voici l’essentiel : le panneau de commande. On ouvre les portes…", "Ahora lo principal: el panel de control. Abrimos las puertas…", "Jetzt das Wichtigste: das Bedienfeld. Wir öffnen die Tore…", "Ora la cosa principale: il pannello di controllo. Apriamo le porte…", "现在是重头戏：控制面板。打开大门……", "いよいよ大事なところ、コントロールパネルです。扉を開けます…", "이제 가장 중요한 것, 제어판이에요. 문을 열어요…", "الآن الأهم: لوحة التحكم. نفتح الأبواب…"], "Here you can rename the wheel or wipe it off the face of the earth (but first we politely ask if you made a mistake).": ["Ici, on peut renommer la roue ou l’effacer de la surface de la terre (mais d’abord, nous demandons poliment si vous ne faites pas erreur).", "Aquí puedes renombrar la ruleta o borrarla de la faz de la tierra (pero antes te preguntamos con educación si no te has equivocado).", "Hier können Sie das Rad umbenennen oder vom Erdboden tilgen (aber zuerst fragen wir höflich nach, ob Sie sich nicht vertan haben).", "Qui puoi rinominare la ruota o cancellarla dalla faccia della terra (ma prima chiediamo con garbo se non hai sbagliato).", "在这里你可以给转盘改名，或把它从地球上抹去（不过我们会先礼貌地问一句，你是不是点错了）。", "ここではホイールの名前を変えたり、この世から消し去ったりできます（その前に、間違いじゃないかと丁寧にお聞きします）。", "여기서 룰렛 이름을 바꾸거나 이 세상에서 지워 버릴 수 있어요. (그 전에 실수 아니냐고 정중하게 먼저 물어봐요.)", "هنا يمكنك إعادة تسمية العجلة أو محوها من على وجه الأرض (لكننا نسأل أولًا بلطف إن لم تكن مخطئًا)."], "Options go in a column, one per line. Pizza, sushi, burgers, dumplings. A classic 🍕": ["Les options s’écrivent en colonne, une par ligne. Pizza, sushi, burgers, raviolis. Un classique 🍕", "Las opciones van en columna, una por línea. Pizza, sushi, hamburguesas, empanadillas. Un clásico 🍕", "Optionen kommen in eine Spalte, eine pro Zeile. Pizza, Sushi, Burger, Maultaschen. Ein Klassiker 🍕", "Le opzioni vanno in colonna, una per riga. Pizza, sushi, hamburger, ravioli. Un classico 🍕", "选项竖着写，每行一个。披萨、寿司、汉堡、饺子。经典组合 🍕", "選択肢は縦に、1行に1つずつ書きます。ピザ、寿司、ハンバーガー、餃子。定番です 🍕", "항목은 세로로, 한 줄에 하나씩 적어요. 피자, 초밥, 햄버거, 만두. 고전이죠 🍕", "نكتب الخيارات في عمود، كل خيار في سطر. بيتزا، سوشي، برغر، زلابية. كلاسيكية 🍕"], "Pizza\nSushi\nBurgers\nDumplings": ["Pizza\nSushi\nBurgers\nRaviolis", "Pizza\nSushi\nHamburguesas\nEmpanadillas", "Pizza\nSushi\nBurger\nMaultaschen", "Pizza\nSushi\nHamburger\nRavioli", "披萨\n寿司\n汉堡\n饺子", "ピザ\n寿司\nハンバーガー\n餃子", "피자\n초밥\n햄버거\n만두", "بيتزا\nسوشي\nبرغر\nزلابية"], "Tapping “Add”, and the wheel comes alive: sectors grow one after another, like in the Matrix, only prettier!": ["On appuie sur « Ajouter », et la roue prend vie : les secteurs poussent les uns après les autres, comme dans Matrix, en plus beau !", "Pulsamos «Añadir» y la ruleta cobra vida: los sectores crecen uno tras otro, como en Matrix, ¡pero más bonito!", "Wir tippen auf „Hinzufügen“, und das Rad erwacht zum Leben: Die Sektoren wachsen nacheinander, wie in Matrix, nur schöner!", "Premiamo «Aggiungi» e la ruota si anima: i settori crescono uno dopo l’altro, come in Matrix, ma più belli!", "点“添加”，转盘就活了：扇区一个接一个长出来，就像《黑客帝国》里那样，只是更漂亮！", "「追加」を押すと、ホイールが息を吹き返します。セクターが次々と育ちます。マトリックスのように、でももっと綺麗に！", "“추가”를 누르면 룰렛이 살아나요. 섹터가 하나씩 자라나요. 매트릭스처럼, 하지만 더 예쁘게요!", "نضغط «إضافة» فتدبّ الحياة في العجلة: القطاعات تنمو واحدًا تلو الآخر كما في ماتريكس، لكن أجمل!"], "What a twist! Every option got its own colour, and it all spins, shimmers and breathes 💚": ["Quel retournement ! Chaque option a reçu sa couleur, et tout tourne, scintille et respire 💚", "¡Qué giro! Cada opción tiene su propio color, y todo gira, brilla y respira 💚", "Was für eine Wendung! Jede Option hat ihre eigene Farbe, und alles dreht sich, funkelt und atmet 💚", "Che colpo di scena! Ogni opzione ha il suo colore, e tutto gira, scintilla e respira 💚", "太惊艳了！每个选项都有自己的颜色，整个转盘旋转、闪烁、呼吸 💚", "なんという展開！どの選択肢にも自分の色があって、全部が回って、きらめいて、息づいています 💚", "이런 반전이! 모든 항목이 자기만의 색을 얻었고, 전부 돌아가고, 반짝이고, 숨 쉬고 있어요 💚", "يا لها من مفاجأة! لكل خيار لونه الخاص، وكل شيء يدور ويلمع ويتنفس 💚"], "A sector up close": ["Un secteur de près", "Un sector de cerca", "Ein Sektor aus der Nähe", "Un settore da vicino", "近看一个扇区", "セクターを間近で", "섹터 가까이 보기", "قطاع عن قرب"], "Tap a sector and it proudly leaps forward! It is not just a slice of the wheel but a whole settings card.": ["Touchez un secteur et il bondit fièrement en avant ! Ce n’est pas une simple part de la roue, mais toute une carte de réglages.", "¡Toca un sector y salta orgulloso hacia delante! No es solo un trozo de la ruleta, sino toda una tarjeta de ajustes.", "Tippen Sie auf einen Sektor, und er springt stolz nach vorn! Das ist nicht nur ein Stück vom Rad, sondern eine ganze Einstellungskarte.", "Tocca un settore e balza fiero in avanti! Non è solo una fetta di ruota, ma un’intera scheda di impostazioni.", "点一下扇区，它就骄傲地向前跳出来！它不只是转盘的一小块，而是一整张设置卡片。", "セクターをタップすると、誇らしげに前へ飛び出します！ただの一切れではなく、設定カードまるごとです。", "섹터를 탭하면 당당하게 앞으로 튀어나와요! 그냥 룰렛 한 조각이 아니라 설정 카드 한 장이에요.", "المس قطاعًا فيقفز بفخر إلى الأمام! إنه ليس مجرد شريحة من العجلة، بل بطاقة إعدادات كاملة."], "Rename, change the share and colour here. Let’s turn “Sushi” into “Sushi bar”: sounds much classier…": ["Ici, on change le nom, la part et la couleur. Transformons « Sushi » en « Bar à sushi » : ça sonne bien mieux…", "Aquí se cambia el nombre, la parte y el color. Convirtamos «Sushi» en «Sushi bar»: suena mucho mejor…", "Hier ändern Sie Name, Anteil und Farbe. Machen wir aus „Sushi“ eine „Sushi-Bar“: klingt viel edler…", "Qui si cambiano nome, quota e colore. Trasformiamo «Sushi» in «Sushi bar»: suona molto meglio…", "在这里可以改名称、占比和颜色。把“寿司”改成“寿司吧”，听起来高级多了……", "ここで名前、割合、色を変えられます。「寿司」を「寿司バー」にしましょう。ぐっと格好よくなります…", "여기서 이름, 비율, 색을 바꿀 수 있어요. “초밥”을 “초밥 바”로 바꿔 볼게요. 훨씬 멋지게 들리죠…", "هنا تغيّر الاسم والنسبة واللون. لنحوّل «سوشي» إلى «بار سوشي»: يبدو أرقى بكثير…"], "Sushi bar": ["Bar à sushi", "Sushi bar", "Sushi-Bar", "Sushi bar", "寿司吧", "寿司バー", "초밥 바", "بار سوشي"], "And now paint it pink, so the whole world sees who is in charge here 🌸": ["Et maintenant peignons-le en rose, pour que le monde entier voie qui commande ici 🌸", "Y ahora píntalo de rosa, para que todo el mundo vea quién manda aquí 🌸", "Und jetzt färben wir ihn rosa, damit alle sehen, wer hier das Sagen hat 🌸", "E ora coloriamolo di rosa, così il mondo intero vede chi comanda qui 🌸", "现在把它涂成粉色，让全世界都看看这里谁说了算 🌸", "では、ピンク色に塗りましょう。ここの主役が誰か、世界中に見せつけるために 🌸", "이제 분홍색으로 칠해 볼게요. 여기서 누가 주인공인지 온 세상이 알 수 있게요 🌸", "والآن نلوّنه بالوردي، ليرى العالم كله من هنا صاحب القرار 🌸"], "An extra sector? No problem! A confirmation, and it dissolves beautifully, as if it never existed.": ["Un secteur en trop ? Pas de souci ! Une confirmation, et il se dissout joliment, comme s’il n’avait jamais existé.", "¿Un sector de sobra? ¡No pasa nada! Una confirmación y se disuelve con elegancia, como si nunca hubiera existido.", "Ein Sektor zu viel? Kein Problem! Eine Bestätigung, und er löst sich schön auf, als hätte es ihn nie gegeben.", "Un settore di troppo? Nessun problema! Una conferma e si dissolve con grazia, come se non fosse mai esistito.", "多了一个扇区？没关系！确认一下，它就优雅地消散，仿佛从未存在过。", "余分なセクター？大丈夫！確認すると、最初からなかったかのように美しく消えていきます。", "섹터가 하나 남아도나요? 걱정 마세요! 확인만 누르면 처음부터 없었던 것처럼 예쁘게 사라져요.", "قطاع زائد؟ لا بأس! تأكيد واحد فيذوب بجمال كأنه لم يكن."], "Fine settings": ["Réglages fins", "Ajustes finos", "Feineinstellungen", "Impostazioni fini", "精细设置", "細かな設定", "세밀한 설정", "إعدادات دقيقة"], "Fine settings, the holy of holies. Duration and turns: we set 6 seconds so we do not keep you waiting.": ["Les réglages fins, le saint des saints. Durée et tours : nous mettons 6 secondes pour ne pas vous faire attendre.", "Los ajustes finos, el santuario. Duración y vueltas: ponemos 6 segundos para no hacerte esperar.", "Die Feineinstellungen, das Allerheiligste. Dauer und Umdrehungen: Wir stellen 6 Sekunden ein, damit Sie nicht warten müssen.", "Le impostazioni fini, il sancta sanctorum. Durata e giri: mettiamo 6 secondi per non farti aspettare.", "精细设置，这是核心中的核心。时长和圈数：我们设成 6 秒，不让你久等。", "細かな設定は、いわば聖域です。長さと回転数：お待たせしないように6秒にします。", "세밀한 설정, 가장 신성한 곳이에요. 시간과 회전 수: 기다리시지 않도록 6초로 맞출게요.", "الإعدادات الدقيقة، قدس الأقداس. المدة والدورات: نضبطها على 6 ثوانٍ كي لا نجعلك تنتظر."], "Spin direction: clockwise, counter-clockwise or left to chance. Let fate decide which way to turn.": ["Sens de rotation : horaire, antihoraire ou laissé au hasard. Que le destin décide dans quel sens tourner.", "Sentido de giro: horario, antihorario o al azar. Que el destino decida hacia dónde girar.", "Drehrichtung: im Uhrzeigersinn, dagegen oder dem Zufall überlassen. Das Schicksal entscheidet, wohin es sich dreht.", "Direzione di rotazione: oraria, antioraria o lasciata al caso. Che sia il destino a decidere da che parte girare.", "旋转方向：顺时针、逆时针或者交给运气。让命运决定往哪边转。", "回転方向：時計回り、反時計回り、またはおまかせ。どちらに回るかは運命が決めます。", "회전 방향: 시계 방향, 반시계 방향, 또는 운에 맡기기. 어느 쪽으로 돌지는 운명이 정해요.", "اتجاه الدوران: مع عقارب الساعة أو عكسها أو بالصدفة. دع القدر يقرر إلى أين تدور."], "Smart toggles: sector weights (some get better odds!), winner elimination and a “colours only” mode for true minimalists.": ["Interrupteurs malins : poids des secteurs (certains ont plus de chances !), élimination du gagnant et mode « couleurs seulement » pour les vrais minimalistes.", "Interruptores inteligentes: peso de los sectores (¡algunos tienen más probabilidades!), eliminación del ganador y modo «solo colores» para auténticos minimalistas.", "Clevere Schalter: Sektorgewichte (manche haben bessere Chancen!), Ausscheiden des Gewinners und ein Modus „nur Farben“ für echte Minimalisten.", "Interruttori intelligenti: peso dei settori (alcuni hanno più probabilità!), eliminazione del vincitore e modalità «solo colori» per i veri minimalisti.", "智能开关：扇区权重（有些概率更大！）、赢家淘汰，以及给真正极简主义者的“仅颜色”模式。", "スマートなスイッチ：セクターの重み（確率が高いものも！）、当選したら除外、そして真のミニマリスト向けの「色だけ」モード。", "똑똑한 스위치: 섹터 가중치(어떤 건 확률이 더 높아요!), 당첨 항목 제외, 그리고 진정한 미니멀리스트를 위한 “색만” 모드.", "مفاتيح ذكية: أوزان القطاعات (بعضها حظه أكبر!)، إخراج الفائز، ووضع «الألوان فقط» لعشاق البساطة."], "Sounds, a victory melody, background music, a voice announcing the result and vibration: a whole cinema in your pocket 🎧": ["Sons, mélodie de victoire, musique de fond, voix qui annonce le résultat et vibrations : tout un cinéma dans votre poche 🎧", "Sonidos, melodía de victoria, música de fondo, una voz que anuncia el resultado y vibración: todo un cine en tu bolsillo 🎧", "Töne, eine Siegesmelodie, Hintergrundmusik, eine Stimme, die das Ergebnis verkündet, und Vibration: ein ganzes Kino in Ihrer Tasche 🎧", "Suoni, melodia della vittoria, musica di sottofondo, una voce che annuncia il risultato e vibrazione: un intero cinema in tasca 🎧", "音效、胜利旋律、背景音乐、语音播报结果和振动：一整座电影院装进你的口袋 🎧", "効果音、勝利のメロディ、BGM、結果を読み上げる声、そしてバイブレーション：ポケットの中の映画館です 🎧", "효과음, 승리 멜로디, 배경 음악, 결과를 읽어 주는 목소리, 진동까지. 주머니 속 영화관이에요 🎧", "أصوات، لحن الفوز، موسيقى خلفية، صوت يعلن النتيجة، واهتزاز: سينما كاملة في جيبك 🎧"], "Confetti for a win and the language choice. A celebration must feel like one!": ["Des confettis pour une victoire et le choix de la langue. Une fête doit ressembler à une fête !", "Confeti al ganar y elección de idioma. ¡Una fiesta tiene que parecer una fiesta!", "Konfetti bei einem Sieg und die Sprachwahl. Ein Fest soll sich auch wie ein Fest anfühlen!", "Coriandoli per la vittoria e scelta della lingua. Una festa deve sembrare una festa!", "获胜时的彩带和语言选择。庆祝就该有庆祝的样子！", "勝ったときの紙吹雪と言語の選択。お祝いはお祝いらしく！", "당첨 때의 색종이와 언어 선택. 축하는 축하답게요!", "قصاصات ملونة عند الفوز واختيار اللغة. الاحتفال يجب أن يبدو احتفالًا!"], "History keeps itself: every result stays in the wheel’s chronicle forever 📜": ["L’historique se tient tout seul : chaque résultat reste à jamais dans la chronique de la roue 📜", "El historial se lleva solo: cada resultado queda para siempre en la crónica de la ruleta 📜", "Der Verlauf führt sich selbst: Jedes Ergebnis bleibt für immer in der Chronik des Rades 📜", "La cronologia si tiene da sola: ogni risultato resta per sempre nella cronaca della ruota 📜", "历史记录会自动记，每个结果都永远留在转盘的编年史里 📜", "履歴は自動で残ります。どの結果も、ホイールの年代記に永遠に刻まれます 📜", "기록은 저절로 남아요. 모든 결과가 룰렛의 연대기에 영원히 남아요 📜", "السجل يحفظ نفسه: كل نتيجة تبقى للأبد في سجل العجلة 📜"], "And here are the quick resets. In case you want to start with a clean slate?": ["Et voici les remises à zéro rapides. Au cas où vous voudriez repartir de zéro ?", "Y aquí están los reinicios rápidos. ¿Por si quieres empezar de cero?", "Und hier die schnellen Zurücksetzungen. Falls Sie ganz von vorn anfangen möchten?", "Ed ecco i ripristini rapidi. Nel caso volessi ricominciare da zero?", "这里是快速重置。万一你想从头再来呢？", "こちらはクイックリセット。まっさらからやり直したくなったときのために？", "여기는 빠른 초기화예요. 처음부터 다시 시작하고 싶을 때를 위해서요.", "وهنا إعادات الضبط السريعة. في حال أردت البدء من الصفر؟"], "Spin!": ["On tourne !", "¡A girar!", "Drehen!", "Si gira!", "转起来！", "回そう！", "돌려요!", "لندِر!"], "This is it, the moment of truth. The whole world holds its breath…": ["Nous y voilà, le moment de vérité. Le monde entier retient son souffle…", "Es el momento de la verdad. Todo el mundo contiene la respiración…", "Das ist er, der Moment der Wahrheit. Die ganze Welt hält den Atem an…", "Ecco il momento della verità. Il mondo intero trattiene il respiro…", "真相时刻到了。全世界都屏住了呼吸……", "さあ、運命の瞬間です。世界中が息をのんでいます…", "이제 진실의 순간이에요. 온 세상이 숨을 죽였어요…", "إنها لحظة الحقيقة. العالم كله يحبس أنفاسه…"], "Spinning! Can you feel the vibration of fate? Fingers crossed 🤞": ["Ça tourne ! Vous sentez cette vibration du destin ? On croise les doigts 🤞", "¡Gira! ¿Sientes esa vibración del destino? Cruzamos los dedos 🤞", "Es dreht sich! Spüren Sie diese Schwingung des Schicksals? Daumen drücken 🤞", "Gira! Senti questa vibrazione del destino? Teniamo le dita incrociate 🤞", "转起来啦！感受到命运的震动了吗？祈祷好运 🤞", "回ってる！この運命の振動、感じますか？指をクロスして祈りましょう 🤞", "돌아가요! 이 운명의 떨림이 느껴지세요? 두 손 모아 빌어요 🤞", "تدور! هل تشعر باهتزاز القدر؟ نشبك الأصابع 🤞"], "And the winner is announced! Pretty, isn’t it? We love it too 🙃 Honestly, we rewatch this every single day.": ["Et le gagnant est annoncé ! Joli, non ? Nous aussi, on adore 🙃 Franchement, on le regarde tous les jours.", "¡Y el ganador queda anunciado! ¿Bonito, verdad? A nosotros también nos encanta 🙃 En serio, lo vemos todos los días.", "Und der Gewinner steht fest! Schön, oder? Uns gefällt es auch 🙃 Ehrlich, wir schauen uns das jeden Tag an.", "E il vincitore è annunciato! Bello, vero? Piace molto anche a noi 🙃 Davvero, lo riguardiamo ogni giorno.", "赢家揭晓！好看吧？我们自己也很喜欢 🙃 说真的，我们天天都在重看。", "そして勝者の発表です！きれいでしょう？私たち自身も大好きです 🙃 本当に、毎日見返しています。", "그리고 당첨자가 발표돼요! 예쁘죠? 저희도 정말 좋아해요 🙃 진짜로, 매일 다시 봐요.", "وأُعلن الفائز! جميلة، أليس كذلك؟ نحن أيضًا نحبها 🙃 صدقًا، نعيد مشاهدتها كل يوم."], "Shuffle": ["Mélanger", "Mezclar", "Mischen", "Mescola", "打乱", "シャッフル", "섞기", "خلط"], "The button next to the wheel name is a true sector shuffler. Let’s tap it once…": ["Le bouton à côté du nom de la roue est un vrai mélangeur de secteurs. Appuyons une fois…", "El botón junto al nombre de la ruleta es un auténtico mezclador de sectores. Pulsémoslo una vez…", "Der Knopf neben dem Radnamen ist ein echter Sektormischer. Tippen wir ihn einmal an…", "Il pulsante accanto al nome della ruota è un vero mescolatore di settori. Premiamolo una volta…", "转盘名字旁边的按钮是名副其实的扇区打乱器。我们先点一下……", "ホイール名の隣のボタンは、本物のセクターシャッフラーです。まず1回押してみましょう…", "룰렛 이름 옆 버튼은 진짜 섹터 섞기 장치예요. 먼저 한 번만 눌러 볼게요…", "الزر بجانب اسم العجلة خلّاط حقيقي للقطاعات. لنضغط عليه مرة واحدة…"], "Watch the sectors swirl and take new places, like digital rain from the Matrix 💚": ["Regardez les secteurs tourbillonner et prendre de nouvelles places, comme la pluie numérique de Matrix 💚", "Mira cómo los sectores se arremolinan y ocupan nuevos lugares, como la lluvia digital de Matrix 💚", "Sehen Sie, wie die Sektoren wirbeln und neue Plätze einnehmen, wie der digitale Regen aus Matrix 💚", "Guarda i settori vorticare e prendere nuovi posti, come la pioggia digitale di Matrix 💚", "看扇区旋转，换到新位置，就像《黑客帝国》里的数字雨 💚", "セクターが渦を巻いて新しい位置に収まっていくのを見てください。マトリックスのデジタルの雨のように 💚", "섹터가 소용돌이치며 새 자리를 차지하는 걸 보세요. 매트릭스의 디지털 비처럼요 💚", "شاهد القطاعات تدور في دوامة وتأخذ أماكن جديدة، كالمطر الرقمي في ماتريكس 💚"], "That was a single tap. Now let’s tap lots and lots and lots, fast, fast, fast! 🔥": ["C’était un seul appui. Maintenant, appuyons encore et encore et encore, vite, vite, vite ! 🔥", "Eso fue un solo toque. ¡Ahora pulsemos muchas, muchas, muchas veces, rápido, rápido, rápido! 🔥", "Das war ein einziges Tippen. Jetzt tippen wir viel, viel, viel, schnell, schnell, schnell! 🔥", "Era un solo tocco. Ora premiamo tante, tante, tante volte, veloci, veloci, veloci! 🔥", "刚才只点了一下。现在我们要点很多很多很多下，快快快！🔥", "今のは1回だけ。次は、たくさん、たくさん、たくさん、速く、速く、速く押します！🔥", "방금은 딱 한 번이었어요. 이제 많이, 많이, 많이, 빨리, 빨리, 빨리 눌러 볼게요! 🔥", "كانت تلك ضغطة واحدة. والآن نضغط كثيرًا وكثيرًا وكثيرًا، بسرعة بسرعة بسرعة! 🔥"], "See? Every tap feeds the vortex more energy: the faster you tap, the wilder it spins. A true hurricane of beauty! 🌪️✨": ["Vous voyez ? Chaque appui donne plus d’énergie au tourbillon : plus vous appuyez vite, plus il tourne fort. Un vrai ouragan de beauté ! 🌪️✨", "¿Ves? Cada toque da más energía al torbellino: cuanto más rápido pulsas, más salvaje gira. ¡Un auténtico huracán de belleza! 🌪️✨", "Sehen Sie? Jedes Tippen gibt dem Wirbel mehr Energie: Je schneller Sie tippen, desto wilder dreht er sich. Ein echter Orkan der Schönheit! 🌪️✨", "Vedi? Ogni tocco dà più energia al vortice: più premi veloce, più gira selvaggio. Un vero uragano di bellezza! 🌪️✨", "看到了吗？每次点击都会给漩涡增加能量：你点得越快，它转得越疯狂。一场美丽的飓风！🌪️✨", "見ましたか？タップするたびに渦にエネルギーが注がれ、速く押すほど激しく回ります。まさに美しいハリケーン！🌪️✨", "보이시나요? 한 번 누를 때마다 소용돌이에 에너지가 쌓여요. 빨리 누를수록 더 사납게 돌아요. 아름다운 허리케인이에요! 🌪️✨", "هل رأيت؟ كل ضغطة تمنح الدوامة طاقة أكبر: كلما ضغطت أسرع دارت أشرس. إعصار حقيقي من الجمال! 🌪️✨"], "Colour themes": ["Thèmes de couleurs", "Temas de color", "Farbthemen", "Temi colore", "配色主题", "カラーテーマ", "컬러 테마", "سمات الألوان"], "One tap, and the whole service changes its mood: colours, light, atmosphere…": ["Un appui, et tout le service change d’humeur : couleurs, lumière, atmosphère…", "Un toque, y todo el servicio cambia de humor: colores, luz, atmósfera…", "Ein Tipp, und der ganze Dienst wechselt die Stimmung: Farben, Licht, Atmosphäre…", "Un tocco, e l’intero servizio cambia umore: colori, luce, atmosfera…", "轻轻一点，整个服务就换了心情：色彩、光线、氛围……", "ひとタップで、サービス全体の気分が変わります。色、光、雰囲気…", "한 번 탭하면 서비스 전체의 분위기가 바뀌어요. 색, 빛, 공기까지…", "ضغطة واحدة فيغيّر الموقع كله مزاجه: ألوان وضوء وأجواء…"], "Here are themes for every taste. Let’s pick a bold one!": ["Voici des thèmes pour tous les goûts. Choisissons un thème audacieux !", "Aquí hay temas para todos los gustos. ¡Elijamos uno atrevido!", "Hier sind Themen für jeden Geschmack. Nehmen wir ein kühnes!", "Ecco temi per tutti i gusti. Scegliamone uno audace!", "这里有适合各种口味的主题。我们选个大胆的！", "あらゆる好みのテーマがあります。大胆なものを選びましょう！", "취향대로 고를 수 있는 테마가 있어요. 대담한 걸로 골라 볼게요!", "هنا سمات لكل الأذواق. لنختر واحدة جريئة!"], "Hold on tight! Beauty and grandeur incoming! ✨": ["Accrochez-vous ! Beauté et grandeur en approche ! ✨", "¡Agárrate fuerte! ¡Belleza y grandeza en camino! ✨", "Festhalten! Schönheit und Größe im Anflug! ✨", "Tieniti forte! Bellezza e grandezza in arrivo! ✨", "抓紧了！美丽与壮观即将到来！✨", "しっかりつかまって！美しさと壮大さがやってきます！✨", "꽉 잡으세요! 아름다움과 웅장함이 몰려와요! ✨", "تمسّك جيدًا! الجمال والعظمة قادمان! ✨"], "This is not just a colour swap, it is the rebirth of the whole interface: a flash, green rain, and the world is different!": ["Ce n’est pas un simple changement de couleur, c’est la renaissance de toute l’interface : un éclair, une pluie verte, et le monde est différent !", "No es solo un cambio de color, es el renacimiento de toda la interfaz: un destello, lluvia verde, ¡y el mundo es distinto!", "Das ist nicht nur ein Farbwechsel, sondern die Wiedergeburt der ganzen Oberfläche: ein Blitz, grüner Regen, und die Welt ist eine andere!", "Non è solo un cambio di colore, è la rinascita dell’intera interfaccia: un lampo, pioggia verde, e il mondo è diverso!", "这不只是换个颜色，而是整个界面的重生：一道闪光，一场绿色的雨，世界就不一样了！", "これは色を変えるだけではありません。インターフェース全体の生まれ変わりです。閃光、緑の雨、そして世界が変わりました！", "이건 단순한 색 변경이 아니라 인터페이스 전체의 다시 태어남이에요. 번쩍임, 초록 비, 그리고 세상이 달라졌어요!", "هذا ليس مجرد تغيير ألوان، بل ولادة جديدة للواجهة كلها: وميض، مطر أخضر، وصار العالم مختلفًا!"], "Now let us put it back as it was. We know how to exit beautifully too.": ["Maintenant, remettons tout comme avant. Nous savons aussi sortir avec élégance.", "Ahora lo dejamos como estaba. También sabemos salir con elegancia.", "Jetzt stellen wir alles wieder so her, wie es war. Auch schön abtreten können wir.", "Ora rimettiamo tutto com’era. Sappiamo anche uscire di scena con stile.", "现在把一切恢复原样。我们也懂得优雅退场。", "では、元に戻しましょう。美しく去るのも得意です。", "이제 원래대로 돌려 놓을게요. 멋지게 퇴장하는 법도 알아요.", "والآن نعيد كل شيء كما كان. نعرف كيف نغادر بأناقة أيضًا."], "Languages": ["Langues", "Idiomas", "Sprachen", "Lingue", "语言", "言語", "언어", "اللغات"], "Ten languages, and each one switches with a magic wand that writes a new reality right on your screen!": ["Dix langues, et chacune change avec une baguette magique qui écrit une nouvelle réalité sur votre écran !", "Diez idiomas, y cada uno cambia con una varita mágica que escribe una nueva realidad en tu pantalla.", "Zehn Sprachen, und jede wechselt mit einem Zauberstab, der eine neue Wirklichkeit auf Ihren Bildschirm schreibt!", "Dieci lingue, e ognuna cambia con una bacchetta magica che scrive una nuova realtà sul tuo schermo!", "十种语言，每一种都由魔法棒切换，直接在你的屏幕上写出新的现实！", "10の言語。それぞれが魔法の杖で切り替わり、画面に新しい現実を書き込みます！", "열 가지 언어, 그리고 각각 마법 지팡이로 바뀌어요. 화면에 새로운 현실을 써 내려가요!", "عشر لغات، وكل واحدة تتبدل بعصا سحرية تكتب واقعًا جديدًا على شاشتك!"], "Let’s pick another language. So, Neo, ready to see how deep the rabbit hole goes? 🐇": ["Choisissons une autre langue. Alors Neo, prêt à voir jusqu’où va le terrier du lapin ? 🐇", "Elijamos otro idioma. Bueno, Neo, ¿listo para ver hasta dónde llega la madriguera del conejo? 🐇", "Wählen wir eine andere Sprache. Na, Neo, bereit zu sehen, wie tief der Kaninchenbau reicht? 🐇", "Scegliamo un’altra lingua. Allora, Neo, pronto a vedere quanto è profonda la tana del coniglio? 🐇", "我们换一种语言。那么，尼奥，准备好看看兔子洞有多深了吗？🐇", "別の言語を選びましょう。さあネオ、ウサギの穴がどれだけ深いか見る準備はいい？🐇", "다른 언어를 골라 볼게요. 자, 네오, 토끼굴이 얼마나 깊은지 볼 준비 됐나요? 🐇", "لنختر لغة أخرى. حسنًا يا نيو، هل أنت مستعد لترى كم يبلغ عمق جحر الأرنب؟ 🐇"], "Watch the wand: symbols pour down like in the Matrix, and every letter falls into place!": ["Regardez la baguette : les symboles pleuvent comme dans Matrix, et chaque lettre retombe à sa place !", "Mira la varita: los símbolos caen como en Matrix, ¡y cada letra encaja en su sitio!", "Sehen Sie den Zauberstab: Symbole regnen herab wie in Matrix, und jeder Buchstabe fällt an seinen Platz!", "Guarda la bacchetta: i simboli piovono come in Matrix, e ogni lettera va al suo posto!", "看魔法棒：符号像《黑客帝国》里一样倾泻而下，每个字母都落到自己的位置！", "杖を見てください。マトリックスのように記号が降り注ぎ、一文字ずつ所定の位置に収まります！", "지팡이를 보세요. 매트릭스처럼 기호가 쏟아지고, 글자 하나하나가 제자리를 찾아가요!", "شاهد العصا: الرموز تتساقط كما في ماتريكس، وكل حرف يقع في مكانه!"], "Let’s bring the native language back, with the same flourish.": ["Ramenons la langue d’origine, avec la même élégance.", "Recuperemos el idioma de siempre, con el mismo estilo.", "Holen wir die Muttersprache zurück, mit demselben Schwung.", "Riportiamo la lingua di origine, con lo stesso stile.", "把原来的语言换回来，同样漂亮。", "元の言語に戻しましょう。同じ華やかさで。", "원래 언어로 돌아갈게요. 같은 화려함으로요.", "لنعد اللغة الأصلية بالفخامة نفسها."], "The rest": ["Le reste", "Lo demás", "Der Rest", "Il resto", "其他功能", "その他", "그 밖의 기능", "البقية"], "Quiet background music with volume to taste. Switch it on whenever your soul asks 🎶": ["Une musique de fond discrète, au volume de votre choix. Lancez-la quand votre âme le demande 🎶", "Música de fondo tranquila con el volumen a tu gusto. Actívala cuando el alma te lo pida 🎶", "Leise Hintergrundmusik mit der Lautstärke Ihrer Wahl. Schalten Sie sie ein, wenn die Seele es verlangt 🎶", "Musica di sottofondo tranquilla con il volume che preferisci. Attivala quando l’anima lo chiede 🎶", "安静的背景音乐，音量随你调。灵魂想听的时候就打开 🎶", "静かなBGMと、お好みの音量。心が求めたときにオンにしてください 🎶", "잔잔한 배경 음악과 원하는 만큼의 볼륨. 마음이 원할 때 켜세요 🎶", "موسيقى خلفية هادئة بمستوى الصوت الذي تحب. شغّلها متى طلبت روحك 🎶"], "Full screen: the wheel in all its grandeur for presentations and streams!": ["Plein écran : la roue dans toute sa splendeur pour vos présentations et vos streams !", "Pantalla completa: la ruleta en todo su esplendor para presentaciones y directos.", "Vollbild: das Rad in seiner ganzen Pracht für Präsentationen und Streams!", "Schermo intero: la ruota in tutto il suo splendore per presentazioni e streaming!", "全屏：让转盘以最壮观的样子出现在演示和直播中！", "全画面：プレゼンや配信のために、ホイールを堂々たる姿で！", "전체 화면: 발표와 방송을 위해 룰렛을 웅장하게 보여 줘요!", "ملء الشاشة: العجلة بكل عظمتها للعروض والبثوث!"], "“Soon”: new features are born here. Stop by, we are cooking up something very beautiful 👀": ["« Bientôt » : de nouvelles fonctions naissent ici. Repassez, nous préparons quelque chose de très beau 👀", "«Pronto»: aquí nacen nuevas funciones. Pásate, estamos preparando algo muy bonito 👀", "„Bald“: Hier entstehen neue Funktionen. Schauen Sie vorbei, wir bereiten etwas sehr Schönes vor 👀", "«Presto»: qui nascono nuove funzioni. Passa a trovarci, stiamo preparando qualcosa di molto bello 👀", "“即将推出”：新功能在这里诞生。常来看看，我们正在准备一些非常漂亮的东西 👀", "「近日公開」：ここで新機能が生まれます。ぜひのぞいてください。とても素敵なものを準備中です 👀", "“곧 공개”: 여기서 새로운 기능이 태어나요. 자주 들러 주세요, 아주 예쁜 걸 준비하고 있어요 👀", "«قريبًا»: هنا تولد المزايا الجديدة. مرّ علينا، فنحن نجهز شيئًا جميلًا جدًا 👀"], "Profile: your account, a cloud for your wheels and the “Write to the developers” button. Ideas and questions fly straight to our Telegram. Write to us! 💚": ["Profil : votre compte, un cloud pour vos roues et le bouton « Écrire aux développeurs ». Idées et questions arrivent directement dans notre Telegram. Écrivez-nous ! 💚", "Perfil: tu cuenta, una nube para tus ruletas y el botón «Escribir a los desarrolladores». Ideas y preguntas llegan directas a nuestro Telegram. ¡Escríbenos! 💚", "Profil: Ihr Konto, eine Cloud für Ihre Räder und die Schaltfläche „An die Entwickler schreiben“. Ideen und Fragen landen direkt in unserem Telegram. Schreiben Sie uns! 💚", "Profilo: il tuo account, un cloud per le tue ruote e il pulsante «Scrivi agli sviluppatori». Idee e domande arrivano dritte sul nostro Telegram. Scrivici! 💚", "个人资料：你的账号、转盘云端存储，还有“联系开发者”按钮。想法和问题会直接飞到我们的 Telegram。来找我们吧！💚", "プロフィール：あなたのアカウント、ホイールのクラウド、そして「開発者に連絡」ボタン。アイデアや質問は私たちの Telegram に直接届きます。ぜひ送ってください！💚", "프로필: 내 계정, 룰렛 클라우드, 그리고 “개발자에게 쓰기” 버튼. 아이디어와 질문이 저희 Telegram으로 바로 날아와요. 편하게 써 주세요! 💚", "الملف الشخصي: حسابك وسحابة لعجلاتك وزر «اكتب للمطوّرين». الأفكار والأسئلة تصل مباشرة إلى تيليجرام عندنا. اكتب لنا! 💚"], "That is all! 🎉": ["C’est tout ! 🎉", "¡Eso es todo! 🎉", "Das war’s! 🎉", "È tutto! 🎉", "就这些！🎉", "以上です！🎉", "이게 전부예요! 🎉", "هذا كل شيء! 🎉"], "Finish": ["Terminer", "Terminar", "Beenden", "Termina", "完成", "完了", "마치기", "إنهاء"], "And that is it! Now you know TagunWheel almost like a close friend 🎉": ["Et voilà ! Vous connaissez TagunWheel presque comme un vieil ami 🎉", "¡Y listo! Ahora conoces TagunWheel casi como a un buen amigo 🎉", "Und das war’s! Jetzt kennen Sie TagunWheel fast wie einen guten Freund 🎉", "Ed ecco fatto! Ora conosci TagunWheel quasi come un vecchio amico 🎉", "就这样！现在你对 TagunWheel 几乎像老朋友一样熟悉了 🎉", "これでおしまい！あなたはもう TagunWheel を古い友だちのように知っています 🎉", "이제 끝이에요! 이제 TagunWheel을 오랜 친구처럼 알게 되셨어요 🎉", "وهذا كل شيء! أصبحت تعرف TagunWheel تقريبًا كصديق قديم 🎉"], "Everything we did here will now vanish without a trace, and the tour itself will tuck away: you have completed it. Thank you for being with us! 💚": ["Tout ce que nous avons fait ici va maintenant disparaître sans laisser de trace, et la visite elle-même se rangera : vous l’avez terminée. Merci d’être avec nous ! 💚", "Todo lo que hicimos aquí desaparecerá sin dejar rastro, y el propio recorrido se guardará: ya lo has completado. ¡Gracias por estar con nosotros! 💚", "Alles, was wir hier getan haben, verschwindet jetzt spurlos, und die Tour selbst verschwindet auch: Sie haben sie abgeschlossen. Danke, dass Sie bei uns sind! 💚", "Tutto ciò che abbiamo fatto qui sparirà senza lasciare traccia, e anche il tour si metterà da parte: l’hai completato. Grazie di essere con noi! 💚", "我们在这里做的一切现在都会不留痕迹地消失，导览本身也会收起来：你已经完成了。谢谢你与我们同行！💚", "ここでしたことはすべて跡形もなく消え、ツアー自体もしまわれます。もう完了したからです。ご一緒いただき、ありがとうございます！💚", "여기서 한 모든 일은 이제 흔적 없이 사라지고, 둘러보기 자체도 접힐 거예요. 이미 끝까지 하셨으니까요. 함께해 주셔서 고마워요! 💚", "كل ما فعلناه هنا سيختفي الآن دون أثر، وستختفي الجولة نفسها أيضًا: لقد أتممتها. شكرًا لأنك معنا! 💚"], "Exit": ["Quitter", "Salir", "Verlassen", "Esci", "退出", "終了", "나가기", "خروج"], "The tour is always waiting in your profile": ["La visite vous attend toujours dans votre profil", "El recorrido te espera siempre en tu perfil", "Die Tour wartet immer in Ihrem Profil", "Il tour ti aspetta sempre nel profilo", "导览一直在你的个人资料里等你", "ツアーはいつでもプロフィールで待っています", "둘러보기는 언제나 프로필에서 기다리고 있어요", "الجولة تنتظرك دائمًا في ملفك الشخصي"], "Chapter": ["Chapitre", "Capítulo", "Kapitel", "Capitolo", "章节", "章", "챕터", "فصل"], "Watching…": ["On regarde…", "Mirando…", "Wir schauen zu…", "Guardiamo…", "观看中……", "見ています…", "보는 중…", "نشاهد…"], "Next": ["Suivant", "Siguiente", "Weiter", "Avanti", "下一步", "次へ", "다음", "التالي"]};
+const LI={fr:0,es:1,de:2,it:3,zh:4,ja:5,ko:6,ar:7};
+const curLang=()=>{if(S.on)return S.nl;try{return typeof LANG==='undefined'?'ru':LANG}catch(e){return 'ru'}};
+const L=a=>{if(!Array.isArray(a))return a;const l=curLang();if(l==='ru'||!a[1])return a[0];if(l==='en')return a[1];const t=TX[a[1]];return(t&&t[LI[l]])||a[1]};
 const busyNow=()=>{try{return !!(window.__ghost||SWAP_BUSY||THEME_BUSY||spinning||window.__shuf)}catch(e){return false}};
 const flag=n=>{try{return !!(0,eval)(n)}catch(e){return false}};
 const vis=el=>{if(!el||!el.isConnected)return false;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false;const r=el.getBoundingClientRect();return r.width>1&&r.height>1};
@@ -11133,6 +11139,13 @@ const clickEl=el=>{try{el&&el.click()}catch(e){}};
 const fire=(el,evs)=>{evs.forEach(n=>{try{el.dispatchEvent(new Event(n,{bubbles:true}))}catch(e){}})};
 
 /* ---------- приглашение ---------- */
+const stF=()=>{try{return state}catch(e){return null}};
+const isSeen=()=>{try{if(localStorage.getItem(LS))return true}catch(e){}const s=stF();return !!(s&&s.tourSeen)};
+const isDoneF=()=>{try{if(localStorage.getItem(LSD))return true}catch(e){}const s=stF();return !!(s&&s.tourDone)};
+/* пометки лежат и в данных колёс (state): они уезжают в облако вместе с аккаунтом и приезжают на другие устройства */
+function setFlags(done){try{localStorage.setItem(LS,'1');if(done)localStorage.setItem(LSD,'1')}catch(e){}try{const s=stF();if(s&&!window.__twFreeze){let ch=false;if(!s.tourSeen){s.tourSeen=1;ch=true}if(done&&!s.tourDone){s.tourDone=1;ch=true}if(ch)save()}}catch(e){}}
+function clearFlags(){try{localStorage.removeItem(LS);localStorage.removeItem(LSD)}catch(e){}try{const s=stF();if(s&&(s.tourSeen||s.tourDone)){delete s.tourSeen;delete s.tourDone;save()}}catch(e){}}
+if(isDoneF())H.classList.add('tt-done');
 let offerEl=null;
 function buildOffer(){
  if(offerEl)return offerEl;
@@ -11141,9 +11154,9 @@ function buildOffer(){
  document.body.appendChild(d);offerEl=d;return d;
 }
 function offerText(){
- const d=buildOffer(),q=k=>d.querySelector('[data-o="'+k+'"]');
+ const d=buildOffer(),q=k=>d.querySelector('[data-o="'+k+'"]');d.dir=curLang()==='ar'?'rtl':'ltr';
  q('h').textContent=L(['Хотите познакомиться с TagunWheel?','Want to get to know TagunWheel?']);
- q('p').textContent=L(['Я сам всё покажу: от первого колеса до тонких настроек. Вам останется только смотреть и нажимать «Дальше». Всё, что я покажу, потом вернётся как было.','I will show you everything myself, from your first wheel to the finest settings. All you do is watch and tap “Next”. Whatever I show will be put back as it was.']);
+ q('p').textContent=L(['Сейчас мы всё вам покажем и расскажем, что это вообще такое: от первого колеса до тонких настроек. Вам останется только смотреть и нажимать «Дальше». Всё, что мы покажем, потом вернётся как было.','We will now show you everything and tell you what this is all about, from your first wheel to the finest settings. All you do is watch and tap “Next”. Whatever we show will be put back as it was.']);
  const b=d.querySelectorAll('[data-tt]');b[0].textContent=L(['Не хочу','No, thanks']);b[1].textContent=L(['Давайте!','Let’s go!']);
 }
 function showOffer(){const d=buildOffer();offerText();d.classList.remove('closing');d.hidden=false}
@@ -11158,12 +11171,12 @@ function declined(){
  c.querySelector('[data-o="p"]').textContent=L(['Если захотите, знакомство всегда ждёт вас в профиле: кнопка «Знакомство с TagunWheel». Можно пройти его в любой момент. Приятного пользования!','If you change your mind, the tour is always waiting in your profile: the “Get to know TagunWheel” button. You can take it any time. Enjoy!']);
  const a=c.querySelector('[data-o="a"]');a.innerHTML='<button type="button" class="primary" data-tt="offOk" style="grid-column:1/-1"></button>';a.firstChild.textContent=L(['Хорошо','Okay']);
 }
-function mark(v){try{localStorage.setItem(LS,v)}catch(e){}}
 function ready(){
  try{
   if(H.classList.contains('tw-gate-on')||H.classList.contains('lang-busy')||H.classList.contains('dt-anim')||H.classList.contains('dt-boot'))return false;
   if(window.__dtBusy||flag('LANG_BUSY')||busyNow())return false;
   if(document.hidden)return false;
+  {let hint=false;try{hint=localStorage.getItem('tw_auth_hint')==='1'}catch(e){}if(hint){const A=window.__twAuth&&window.__twAuth.S;if(!A||!A.user||!A.synced)return false}}
   if(['twAuth','twChoice','twConfirm','twCrop','eaDim','exModal','modal','newSector','ask','twAcc','twTourOffer'].some(id=>vis($(id))))return false;
   return true;
  }catch(e){return false}
@@ -11172,7 +11185,7 @@ let okN=0,polling=false;
 function poll(){
  if(polling)return;polling=true;
  const loop=()=>{
-  let seen=null;try{seen=localStorage.getItem(LS)}catch(e){}
+  const seen=isSeen();
   if(seen||S.on){polling=false;return}
   if(ready()){okN++;if(okN>=3){polling=false;showOffer();return}}else okN=0;
   setTimeout(loop,700);
@@ -11185,7 +11198,7 @@ let R=null,CAP=null,RING=null,PROBE=null;
 function build(){
  if(R)return;
  R=document.createElement('div');R.id='twTour';
- R.innerHTML='<div class="tt-blk"></div><div class="tt-ring"></div><div class="tt-cap" role="dialog" aria-live="polite"><div class="tt-top"><span class="tt-prog"><span data-t="prog"></span><span class="tt-dots" data-t="dots"></span></span><button type="button" class="tt-x" data-tt="exit"></button></div><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"></p><div class="tt-foot"><span data-t="st" style="font:700 12px/1.2 Inter,system-ui,sans-serif;color:var(--muted)"></span><button type="button" class="tt-main" data-tt="next" disabled></button></div></div>';
+ R.innerHTML='<div class="tt-blk"></div><div class="tt-ring"></div><div class="tt-cap" role="dialog" aria-live="polite"><div class="tt-top"><span class="tt-prog"><span data-t="prog"></span><span class="tt-dots" data-t="dots"></span></span><button type="button" class="tt-x" data-tt="exit"></button></div><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"><span class="tt-t"></span><span class="tt-r"></span></p><div class="tt-foot"><span data-t="st" style="font:700 12px/1.2 Inter,system-ui,sans-serif;color:var(--muted)"></span><button type="button" class="tt-main" data-tt="next" disabled></button></div></div>';
  document.body.appendChild(R);CAP=R.querySelector('.tt-cap');RING=R.querySelector('.tt-ring');
  PROBE=document.createElement('div');PROBE.style.cssText='position:fixed;left:0;top:0;bottom:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';R.appendChild(PROBE);
 }
@@ -11200,9 +11213,13 @@ function mkHelpers(tok){
  const h={
   w:ms=>new Promise((res,rej)=>setTimeout(()=>{dead()?rej(DEAD):res()},ms)),
   until:async(fn,max,step)=>{const t0=Date.now();while(Date.now()-t0<(max||8000)){chk();let ok=false;try{ok=!!fn()}catch(e){}if(ok)return true;await h.w(step||120)}return false},
-  say:async(a,min)=>{chk();const p=q('p'),txt=L(a);R.classList.add('sw');await h.w(170);p.textContent=txt;R.classList.remove('sw');await h.w(Math.max(min||1500,Math.min(5200,txt.length*38)))},
-  ring:el=>{chk();S.el=el||null;R.classList.toggle('hl',!!el);if(el){try{const sb=el.closest&&el.closest('.sidebar');if(sb)el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}},
+  say:async(a,hold)=>{chk();const txt=L(a),p=q('p'),T=p.firstChild,Rm=p.lastChild,ch=Array.from(txt),n=ch.length;T.textContent='';Rm.textContent=txt;p.classList.add('typing');
+   for(let i=1;i<=n;i++){chk();T.textContent=ch.slice(0,i).join('');Rm.textContent=ch.slice(i).join('');const c=ch[i-1];await h.w(c===' '?14:(/[.!?…]/.test(c)?150:(c===','?90:24)))}
+   p.classList.remove('typing');await h.w(hold===undefined?1000:hold)},
+  dock:m=>{S.force=m||null},
+  ring:el=>{chk();S.el=el||null;if(el)S.force=null;R.classList.toggle('hl',!!el);if(el){try{const sb=el.closest&&el.closest('.sidebar');if(sb)el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}},
   tap:async el=>{chk();if(!el)return;try{const r=el.getBoundingClientRect(),d=document.createElement('i');d.className='tt-tap';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';R.appendChild(d);setTimeout(()=>d.remove(),900)}catch(e){}await h.w(520);clickEl(el)},
+  hit:async el=>{chk();if(!el)return;try{const r=el.getBoundingClientRect(),d=document.createElement('i');d.className='tt-tap';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';R.appendChild(d);setTimeout(()=>d.remove(),900)}catch(e){}clickEl(el)},
   type:async(el,txt,ms)=>{if(!el)return;el.value='';for(const ch of txt){chk();el.value+=ch;fire(el,['input']);await h.w(ms||55)}fire(el,['change'])},
   setVal:(el,v)=>{if(!el)return;el.value=v;fire(el,['input','change'])},
   panel:async open=>{chk();try{if(open&&sideCollapsed){const b=pick('#panelBtn','#dockBtn');if(b){h.ring(b);await h.tap(b);await h.w(250)}if(sideCollapsed)setCollapsed(false);await h.w(900)}else if(!open&&!sideCollapsed){const b=pick('#panelBtn','#dockBtn');if(b){h.ring(b);await h.tap(b);await h.w(250)}if(!sideCollapsed)setCollapsed(true);await h.w(900)}}catch(e){if(e===DEAD)throw e}},
@@ -11223,61 +11240,64 @@ async function closeStuff(){
 /* ---------- главы ---------- */
 const CH=[
  {k:'hi',title:['Знакомство с TagunWheel 🎡','Meet TagunWheel 🎡'],btn:['Поехали!','Let’s go!'],run:async h=>{
-  await h.say(['Привет! Сейчас я сам всё покажу, а вам останется смотреть и наслаждаться 🙂','Hi! I will show you everything myself, and all you have to do is watch and enjoy 🙂'],3200);
-  await h.say(['Нажимайте «Дальше», когда захотите продолжить. А всё, что мы с колесом тут натворим, в конце вернётся как было.','Tap “Next” whenever you are ready. And whatever we do to the wheel here will be put back at the end.'],3200);
+  h.dock('bottom');
+  await h.say(['Добро пожаловать в TagunWheel — место, где обычный выбор превращается в настоящее представление! 🎡✨','Welcome to TagunWheel, where an ordinary choice turns into a real show! 🎡✨'],1200);
+  await h.say(['Устраивайтесь поудобнее: сейчас мы всё покажем и расскажем, что это вообще такое 😎 Вам остаётся смотреть и жать «Дальше». А всё, что мы натворим, потом исчезнет без следа 😉','Make yourself comfortable: we will now show and tell you what this whole thing is about 😎 All you do is watch and tap “Next”. And whatever we do will vanish without a trace 😉'],900);
  }},
  {k:'wheels',title:['Колёса','Wheels'],run:async h=>{
   const pb=pick('#wheelPickBtn');h.ring(pb);
-  await h.say(['Вверху — название колеса. Нажмём на него…','At the top is the wheel name. Let’s tap it…'],1400);
+  await h.say(['Вверху живёт название колеса. Одно касание, и перед нами весь ваш мир колёс…','The wheel name lives at the top. One touch, and your whole world of wheels opens up…'],700);
   await h.tap(pb);await h.until(()=>{const p=$('wheelPop');return p&&!p.hidden},3000);await h.w(500);
   h.ring(pick('#wheelPop'));
-  await h.say(['Вот все ваши колёса. Любимые закрепляются булавкой, а в «Идеях» лежат готовые наборы.','All your wheels live here. Pin your favourites, and find ready-made sets in “Ideas”.'],3800);
-  try{closeWheelPop(true)}catch(e){}h.ring(null);await h.w(500);
+  await h.say(['Вот они, ваши колёса! Любимые цепляются булавкой наверх, а в «Идеях» ждут готовые наборы на все случаи жизни.','There they are, your wheels! Pin favourites to the top, and find ready-made sets for every occasion in “Ideas”.'],1500);
+  try{closeWheelPop(true)}catch(e){}await h.w(400);
   const ab=pick('#wheelAddBtn');h.ring(ab);
-  await h.say(['А это создание нового колеса. Давайте попробуем!','And this creates a new wheel. Let’s try!'],1400);
+  await h.say(['А теперь рождение нового колеса. Плюсик, и понеслась!','And now, the birth of a new wheel. Hit the plus, and off we go!'],700);
   await h.tap(ab);await h.until(()=>{const m=$('modal');return m&&m.classList.contains('open')},3000);await h.w(700);
   h.ring(pick('#modal .modal-card'));
-  await h.say(['Придумываем название…','Thinking of a name…'],300);
-  await h.type($('modalName'),L(['Куда пойдём ужинать?','Where to have dinner?']),60);
+  await h.say(['Даём имя. Имя — это судьба, так что с чувством…','Time for a name. A name is destiny, so let’s do it with feeling…'],300);
+  await h.type($('modalName'),L(['Куда пойдём ужинать?','Where to have dinner?']),65);
   await h.w(500);
   await h.tap($('modalSave'));
-  h.ring(null);
-  await h.say(['Готово! Колесо создано.','Done! The wheel is created.'],300);
+  h.ring(pick('#wheelStage'));
+  await h.say(['Сохраняем, и смотрите: колесо материализуется из ничего. Магия? Нет, просто TagunWheel ✨','Saving, and look: the wheel materialises out of thin air. Magic? No, just TagunWheel ✨'],300);
   await h.settled(9000);
  }},
  {k:'sectors',title:['Варианты и секторы','Options and sectors'],run:async h=>{
-  await h.say(['Все настройки живут в боковой панели. Открываем…','All settings live in the side panel. Opening it…'],300);
+  const pbtn=pick('#panelBtn','#dockBtn');if(pbtn)h.ring(pbtn);
+  await h.say(['Теперь самое главное: панель управления. Открываем врата…','Now the main thing: the control panel. Opening the gates…'],300);
   await h.panel(true);
   h.ring(pick('#wheelBoxSec'));
-  await h.say(['Здесь колесо можно переименовать или удалить целиком, и всегда с подтверждением.','Here you can rename the wheel or delete it entirely, always with a confirmation.'],3800);
+  await h.say(['Здесь колесо можно переименовать или стереть с лица земли (но сначала мы вежливо спросим, не ошиблись ли вы).','Here you can rename the wheel or wipe it off the face of the earth (but first we politely ask if you made a mistake).'],1400);
   h.ring(pick('#namesAddBox'));
-  await h.say(['Варианты вписываем столбиком: каждый с новой строки.','We type options in a column, one per line.'],300);
+  await h.say(['Варианты пишем столбиком, каждый с новой строки. Пицца, суши, бургеры, пельмени. Классика жанра 🍕','Options go in a column, one per line. Pizza, sushi, burgers, dumplings. A classic 🍕'],300);
   await h.type($('entryInput'),L(['Пицца\nСуши\nБургеры\nПельмени','Pizza\nSushi\nBurgers\nDumplings']),45);
   await h.w(500);
-  await h.say(['Добавляем… и смотрим, как сектора вырастают на колесе!','Adding… and watch the sectors grow on the wheel!'],200);
-  await h.tap($('addEntriesBtn'));h.ring(null);
-  await h.settled(12000);
+  h.ring(pick('#addEntriesBtn'));
+  await h.say(['Жмём «Добавить», и колесо оживает: сектора вырастают один за другим, как в матрице, только красивее!','Tapping “Add”, and the wheel comes alive: sectors grow one after another, like in the Matrix, only prettier!'],200);
+  await h.tap($('addEntriesBtn'));
   h.ring(pick('#wheelStage'));
-  await h.say(['Красиво? У каждого варианта свой цвет.','Pretty, right? Every option gets its own colour.'],3000);
-  h.ring(null);
+  await h.settled(12000);
+  await h.say(['Вот это поворот! Каждому варианту досталась своя краска, и всё это крутится, переливается и дышит 💚','What a twist! Every option got its own colour, and it all spins, shimmers and breathes 💚'],1600);
  }},
  {k:'edit',title:['Сектор вблизи','A sector up close'],run:async h=>{
   await h.panel(false);
   const n=Math.max(1,nItems());
-  await h.say(['Нажмите на сектор, и он «выпрыгивает» вперёд, а рядом открывается карточка.','Tap a sector and it pops forward, with its card opening next to it.'],300);
+  h.ring(pick('#wheelStage'));
+  await h.say(['Тап по сектору, и он гордо выпрыгивает вперёд! Это не просто кусочек колеса, а целая карточка с настройками.','Tap a sector and it proudly leaps forward! It is not just a slice of the wheel but a whole settings card.'],200);
   try{openSector(Math.min(1,n-1))}catch(e){}
   await h.until(()=>{const p=$('sectorPop');return p&&!p.hidden},3000);await h.w(900);
   h.ring(pick('#sectorPop'));
-  await h.say(['Здесь меняют название, долю и цвет. Попробуем переименовать…','Change the name, share and colour here. Let’s rename it…'],300);
-  await h.type($('secName'),L(['Суши-бар','Sushi bar']),70);
+  await h.say(['Здесь меняют имя, долю и цвет. Переименуем «Суши» в «Суши-бар»: звучит куда солиднее…','Rename, change the share and colour here. Let’s turn “Sushi” into “Sushi bar”: sounds much classier…'],300);
+  await h.type($('secName'),L(['Суши-бар','Sushi bar']),75);
   await h.w(400);
-  await h.say(['…и перекрасить!','…and recolour it!'],300);
+  await h.say(['А теперь перекрасим в розовый, чтобы весь мир видел, кто тут главный 🌸','And now paint it pink, so the whole world sees who is in charge here 🌸'],200);
   h.setVal($('secColor'),'#ff5c8a');
   await h.w(2200);
-  h.ring(null);
   await h.tap($('secClose'));await h.w(900);
   if(nItems()>2){
-   await h.say(['Лишний сектор можно удалить: подтверждение, и он красиво исчезает.','An extra sector can be deleted: a confirmation, and it fades away nicely.'],300);
+   h.ring(pick('#wheelStage'));
+   await h.say(['Лишний сектор? Не беда! Подтверждение, и он красиво растворяется, будто его и не было.','An extra sector? No problem! A confirmation, and it dissolves beautifully, as if it never existed.'],200);
    try{openSector(2)}catch(e){}
    await h.until(()=>{const p=$('sectorPop');return p&&!p.hidden},3000);await h.w(1200);
    await h.tap($('secDelete'));
@@ -11289,92 +11309,100 @@ const CH=[
  {k:'tune',title:['Тонкие настройки','Fine settings'],run:async h=>{
   await h.panel(true);
   h.ring(pick('.sidebar .settings-grid'));
-  await h.say(['Длительность и число оборотов. Для показа поставим 6 секунд, чтобы не ждать.','Duration and number of turns. For the demo we set 6 seconds so we do not wait.'],300);
+  await h.say(['Тонкие настройки — святая святых. Длительность и обороты: ставим 6 секунд, чтобы не томить вас ожиданием.','Fine settings, the holy of holies. Duration and turns: we set 6 seconds so we do not keep you waiting.'],300);
   h.setVal($('duration'),'6');h.setVal($('turns'),'4');
-  await h.w(2800);
+  await h.w(1600);
   h.ring(pick(()=>$('dirSeg').closest('.field')));
-  await h.say(['Направление: по часовой, против или как повезёт.','Direction: clockwise, counter-clockwise or at random.'],3000);
+  await h.say(['Направление вращения: по часовой, против или на волю случая. Пусть судьба сама решает, куда крутить.','Spin direction: clockwise, counter-clockwise or left to chance. Let fate decide which way to turn.'],1200);
   h.ring(pick(()=>$('removeWinner').closest('div')));
-  await h.say(['Умные переключатели: вес секторов (кому-то выпадать чаще), удаление победителя, режим «только цвета».','Smart toggles: sector weights (some come up more often), removing the winner, “colours only” mode.'],4800);
+  await h.say(['Умные переключатели: вес секторов (у кого-то шансов больше!), выбывание победителя и режим «только цвета» для настоящих минималистов.','Smart toggles: sector weights (some get better odds!), winner elimination and a “colours only” mode for true minimalists.'],1400);
   h.ring(pick(()=>$('soundToggle').closest('section')));
-  await h.say(['Звуки, мелодия результата, музыка, озвучка победителя голосом и вибрация.','Sounds, the result melody, music, a voice announcing the winner and vibration.'],4300);
+  await h.say(['Звуки, мелодия победы, фоновая музыка, озвучка результата живым голосом и вибрация: целый кинотеатр у вас в кармане 🎧','Sounds, a victory melody, background music, a voice announcing the result and vibration: a whole cinema in your pocket 🎧'],1400);
   h.ring(pick(()=>$('confettiToggle').closest('section')));
-  await h.say(['Конфетти при победе и язык интерфейса.','Confetti on a win and the interface language.'],3200);
+  await h.say(['Конфетти при победе и выбор языка. Праздник должен быть праздником!','Confetti for a win and the language choice. A celebration must feel like one!'],1200);
   h.ring(pick(()=>$('historyCount').closest('section')));
-  await h.say(['История результатов сохраняется сама.','The history of results saves itself.'],3000);
+  await h.say(['История ведётся сама: каждый результат навеки остаётся в летописи колеса 📜','History keeps itself: every result stays in the wheel’s chronicle forever 📜'],1200);
   h.ring(pick(()=>$('resetRotationBtn').closest('section')));
-  await h.say(['А тут быстрые сбросы, если захочется начать с чистого листа.','And quick resets here, if you want a clean slate.'],3400);
-  await h.panel(false);h.ring(null);
+  await h.say(['А тут кнопки быстрых сбросов. Вдруг захочется начать с чистого листа?','And here are the quick resets. In case you want to start with a clean slate?'],1200);
+  await h.panel(false);
  }},
  {k:'spin',title:['Крутим!','Spin!'],run:async h=>{
   await h.panel(false);
   const sb=pick('#spinBtn');h.ring(sb);
-  await h.say(['А теперь самое вкусное!','And now the best part!'],1400);
-  await h.tap(sb);h.ring(null);
-  await h.say(['Крутится… держим кулачки 🤞','Spinning… fingers crossed 🤞'],200);
+  await h.say(['Ну всё, момент истины. Весь мир затаил дыхание…','This is it, the moment of truth. The whole world holds its breath…'],700);
+  await h.tap(sb);
+  h.ring(pick('#wheelStage'));
+  await h.say(['Крутится! Чувствуете эту вибрацию судьбы? Держим кулачки 🤞','Spinning! Can you feel the vibration of fate? Fingers crossed 🤞'],0);
   await h.until(()=>flag('spinning'),4000);
   await h.until(()=>!flag('spinning'),40000,150);
   await h.w(900);
   h.ring(pick('#resultCard'));
-  await h.say(['Ну как, красиво? Нам самим тоже нравится 🙃','Pretty, isn’t it? We love it too 🙃'],3800);
-  h.ring(null);
+  await h.say(['И победитель объявлен! Ну как, красиво? Нам самим тоже нравится 🙃 Честное слово, мы пересматриваем это каждый день.','And the winner is announced! Pretty, isn’t it? We love it too 🙃 Honestly, we rewatch this every single day.'],1400);
  }},
  {k:'shuffle',title:['Перемешать','Shuffle'],run:async h=>{
   const b=pick('#shuffleMain');h.ring(b);
-  await h.say(['Эта кнопка рядом с названием перемешивает секторы.','This button next to the name shuffles the sectors.'],1800);
-  await h.tap(b);h.ring(null);
-  await h.say(['Смотрите, как они перетасовываются!','Watch them reshuffle!'],200);
+  await h.say(['Кнопка рядом с названием колеса: настоящий тасовальщик секторов. Нажимаем один раз…','The button next to the wheel name is a true sector shuffler. Let’s tap it once…'],700);
+  await h.tap(b);h.ring(pick('#wheelStage'));
+  await h.say(['Смотрите, как сектора кружатся в вихре и занимают новые места, как цифровой дождь из матрицы 💚','Watch the sectors swirl and take new places, like digital rain from the Matrix 💚'],0);
   await h.settled(14000);
+  h.ring(b);
+  await h.say(['Это один раз. А теперь жмём много-много-много и быстро-быстро-быстро! 🔥','That was a single tap. Now let’s tap lots and lots and lots, fast, fast, fast! 🔥'],500);
+  for(let i=0;i<18;i++){await h.hit(b);await h.w(95+Math.random()*70)}
+  h.ring(pick('#wheelStage'));
+  await h.say(['Видите? Каждое касание подбрасывает вихрю энергии: чем быстрее жмёте, тем безумнее он кружит. Настоящий ураган красоты! 🌪️✨','See? Every tap feeds the vortex more energy: the faster you tap, the wilder it spins. A true hurricane of beauty! 🌪️✨'],0);
+  await h.settled(20000);
  }},
  {k:'theme',title:['Темы оформления','Colour themes'],run:async h=>{
   let id0=null;try{id0=CUR_THEME.id}catch(e){}
   const tb=await h.btn('#themeBtn','#themeBtnTop','#themeBtnSide');h.ring(tb);
-  await h.say(['Одно нажатие, и весь сервис меняет настроение.','One tap and the whole service changes its mood.'],1800);
+  await h.say(['Один тап, и весь сервис меняет настроение: цвета, свет, атмосфера…','One tap, and the whole service changes its mood: colours, light, atmosphere…'],700);
   await h.tap(tb);await h.until(()=>{const p=$('themePop');return p&&!p.hidden},3000);await h.w(700);
   const chips=[...document.querySelectorAll('#themeGrid .tp-chip')];
   const cur=chips.findIndex(c=>c.dataset.theme===id0),to=chips[(Math.max(cur,0)+3)%chips.length];
   h.ring(pick('#themePop'));
-  await h.say(['Вот все темы. Выберем другую…','Here are all the themes. Let’s pick another…'],1800);
-  h.ring(to);await h.tap(to);h.ring(null);
+  await h.say(['Вот все темы на любой вкус. Выберем смелую!','Here are themes for every taste. Let’s pick a bold one!'],900);
+  h.ring(to);await h.tap(to);
+  h.dock('bottom');h.ring(null);S.force='bottom';
+  await h.say(['Держитесь! Сейчас будет красота и величие! ✨','Hold on tight! Beauty and grandeur incoming! ✨'],0);
   await h.until(()=>flag('THEME_BUSY'),3000);
-  await h.say(['Вот это магия! ✨','Now that is magic! ✨'],200);
-  await h.until(()=>!flag('THEME_BUSY'),40000,150);await h.w(2200);
-  await h.say(['А теперь вернём всё как было.','Now let us put it back as it was.'],1200);
-  try{const p=$('themePop');if(p&&p.hidden){const b2=await h.btn('#themeBtn','#themeBtnTop','#themeBtnSide');await h.tap(b2);await h.until(()=>{const p=$('themePop');return p&&!p.hidden},3000);await h.w(600)}}catch(e){if(e===DEAD)throw e}
+  await h.until(()=>!flag('THEME_BUSY'),40000,150);
+  await h.say(['Это не просто смена цвета, это перерождение всего интерфейса: вспышка, зелёный дождь, и мир стал другим!','This is not just a colour swap, it is the rebirth of the whole interface: a flash, green rain, and the world is different!'],1400);
+  await h.say(['А теперь вернём всё как было. Красиво уходить мы тоже умеем.','Now let us put it back as it was. We know how to exit beautifully too.'],500);
+  try{const p=$('themePop');if(p&&p.hidden){const b2=await h.btn('#themeBtn','#themeBtnTop','#themeBtnSide');h.ring(b2);await h.tap(b2);await h.until(()=>{const p=$('themePop');return p&&!p.hidden},3000);await h.w(600)}}catch(e){if(e===DEAD)throw e}
   const back=document.querySelector('#themeGrid .tp-chip[data-theme="'+id0+'"]');
-  if(back){await h.tap(back);await h.until(()=>flag('THEME_BUSY'),3000);await h.until(()=>!flag('THEME_BUSY'),40000,150);await h.w(1200)}
+  if(back){h.ring(back);await h.tap(back);h.dock('bottom');h.ring(null);S.force='bottom';await h.until(()=>flag('THEME_BUSY'),3000);await h.until(()=>!flag('THEME_BUSY'),40000,150);await h.w(1200)}
  }},
  {k:'lang',title:['Языки','Languages'],run:async h=>{
   let l0='ru';try{l0=LANG}catch(e){}
   const to=l0==='ru'?'en':'ru';
   const lb=await h.btn('#langBtnTop','#langBtn');h.ring(lb);
-  await h.say(['Десять языков. И переключаются они красиво: волшебной палочкой.','Ten languages. And switching is pretty: with a magic wand.'],2600);
+  await h.say(['Десять языков, и каждый переключается волшебной палочкой, которая пишет новую реальность прямо на экране!','Ten languages, and each one switches with a magic wand that writes a new reality right on your screen!'],700);
   await h.tap(lb);await h.until(()=>{const p=$('langPop');return p&&!p.hidden},3000);await h.w(700);
   h.ring(pick('#langPop'));
   const it=document.querySelector('#langPop .lang-item[data-lang="'+to+'"]');
-  await h.say(['Выберем другой язык…','Let’s pick another language…'],1500);
-  h.ring(it);await h.tap(it);h.ring(null);
+  await h.say(['Выберем другой язык. Ну что, Нео, готов увидеть, насколько глубока кроличья нора? 🐇','Let’s pick another language. So, Neo, ready to see how deep the rabbit hole goes? 🐇'],700);
+  h.ring(it);await h.tap(it);h.dock('bottom');h.ring(null);S.force='bottom';
+  await h.say(['Смотрите на палочку: символы сыплются, как в матрице, и каждая буква встаёт на своё место!','Watch the wand: symbols pour down like in the Matrix, and every letter falls into place!'],0);
   await h.until(()=>flag('LANG_BUSY'),4000);
-  await h.say(['Смотрите на палочку!','Watch the wand!'],200);
-  await h.until(()=>!flag('LANG_BUSY'),40000,150);await h.w(1800);
-  await h.say(['Вернём прежний язык.','Switching back to the previous language.'],1200);
+  await h.until(()=>!flag('LANG_BUSY'),40000,150);await h.w(1500);
+  await h.say(['Вернём родной язык, и с тем же размахом.','Let’s bring the native language back, with the same flourish.'],500);
   const lb2=await h.btn('#langBtnTop','#langBtn');
-  try{const p=$('langPop');if(p&&p.hidden){await h.tap(lb2);await h.until(()=>{const p=$('langPop');return p&&!p.hidden},3000);await h.w(600)}}catch(e){if(e===DEAD)throw e}
+  try{const p=$('langPop');if(p&&p.hidden){h.ring(lb2);await h.tap(lb2);await h.until(()=>{const p=$('langPop');return p&&!p.hidden},3000);await h.w(600)}}catch(e){if(e===DEAD)throw e}
   const back=document.querySelector('#langPop .lang-item[data-lang="'+l0+'"]');
-  if(back){await h.tap(back);await h.until(()=>flag('LANG_BUSY'),4000);await h.until(()=>!flag('LANG_BUSY'),40000,150);await h.w(1200)}
+  if(back){h.ring(back);await h.tap(back);h.dock('bottom');h.ring(null);S.force='bottom';await h.until(()=>flag('LANG_BUSY'),4000);await h.until(()=>!flag('LANG_BUSY'),40000,150);await h.w(1200)}
  }},
  {k:'more',title:['Остальное','The rest'],run:async h=>{
   await h.panel(false);
-  let b=pick('#musicBtn','#musicBtnSide');if(b){h.ring(b);await h.say(['Тихая фоновая музыка и громкость: включается когда угодно.','Quiet background music and volume: switch it on any time.'],3400)}
-  b=pick('#fullscreenBtn','#fullBtnSide');if(b){h.ring(b);await h.say(['Полный экран для презентаций и стримов.','Full screen for presentations and streams.'],3000)}
-  b=pick('#soonBtn');if(b){h.ring(b);await h.say(['«Скоро»: здесь появляются новые возможности. Заглядывайте!','“Soon”: new features show up here. Stop by!'],3200)}
-  b=pick('#accBtn','#accBtnTop');if(b){h.ring(b);await h.say(['Профиль: аккаунт, облако для ваших колёс и кнопка «Написать разработчикам».','Profile: your account, cloud for your wheels and the “Write to the developers” button.'],3800)}
-  h.ring(null);
+  let b=pick('#musicBtn','#musicBtnSide');if(b){h.ring(b);await h.say(['Тихая фоновая музыка и громкость на любой вкус. Включайте, когда душа попросит 🎶','Quiet background music with volume to taste. Switch it on whenever your soul asks 🎶'],1000)}
+  b=pick('#fullscreenBtn','#fullBtnSide');if(b){h.ring(b);await h.say(['Полный экран: колесо во всём своём величии для презентаций и стримов!','Full screen: the wheel in all its grandeur for presentations and streams!'],1000)}
+  b=pick('#soonBtn');if(b){h.ring(b);await h.say(['«Скоро»: здесь рождаются новые возможности. Заглядывайте, мы готовим кое-что очень красивое 👀','“Soon”: new features are born here. Stop by, we are cooking up something very beautiful 👀'],1000)}
+  b=pick('#accBtn','#accBtnTop');if(b){h.ring(b);await h.say(['Профиль: ваш аккаунт, облако для колёс и кнопка «Написать разработчикам». Идеи и вопросы прилетают прямо нам в Telegram. Пишите! 💚','Profile: your account, a cloud for your wheels and the “Write to the developers” button. Ideas and questions fly straight to our Telegram. Write to us! 💚'],1000)}
  }},
  {k:'end',title:['Вот и всё! 🎉','That is all! 🎉'],btn:['Завершить','Finish'],finale:true,run:async h=>{
+  h.dock('bottom');
   confetti();
-  await h.say(['Теперь вы знаете про TagunWheel почти всё. Сейчас всё, что мы тут делали, вернётся как было.','Now you know almost everything about TagunWheel. All we did here is about to be put back as it was.'],3600);
-  await h.say(['Знакомство всегда ждёт вас в профиле: проходите, когда захочется. Спасибо, что вы с нами 💚','The tour is always waiting in your profile: take it whenever you like. Thank you for being with us 💚'],3600);
+  await h.say(['Вот и всё! Теперь вы знаете TagunWheel почти как родной 🎉','And that is it! Now you know TagunWheel almost like a close friend 🎉'],900);
+  await h.say(['Всё, что мы тут творили, сейчас исчезнет без следа, а само знакомство спрячется: вы его уже прошли. Спасибо, что вы с нами! 💚','Everything we did here will now vanish without a trace, and the tour itself will tuck away: you have completed it. Thank you for being with us! 💚'],900);
  }}
 ];
 
@@ -11398,7 +11426,7 @@ async function start(){
  requestAnimationFrame(tick);
  go(0);
 }
-async function end(){
+async function end(opt){
  if(!S.on||S.ending)return;
  S.ending=true;S.tok++;
  try{R.classList.remove('hl')}catch(e){}
@@ -11416,7 +11444,8 @@ async function end(){
  const rr=R;setTimeout(()=>{try{rr.remove()}catch(e){}H.classList.remove('tt-on')},520);
  R=null;CAP=null;RING=null;
  S.on=false;S.ending=false;
- mark('1');
+ setFlags(!!(opt&&opt.done));
+ if(opt&&opt.done)H.classList.add('tt-done');
  try{toast(L(['Знакомство всегда ждёт вас в профиле','The tour is always waiting in your profile']))}catch(e){}
 }
 function confetti(){
@@ -11427,6 +11456,7 @@ function confetti(){
 /* ---------- ход по главам ---------- */
 function header(i){
  const c=CH[i];
+ CAP.dir=curLang()==='ar'?'rtl':'ltr';
  q('h').textContent=L(c.title);
  q('prog').textContent=L(['Глава','Chapter'])+' '+(i+1)+' / '+CH.length;
  const dots=q('dots');if(dots.childElementCount!==CH.length){dots.innerHTML=CH.map(()=>'<i></i>').join('')}
@@ -11440,7 +11470,7 @@ async function go(i){
  await closeStuff();
  S.el=null;R.classList.remove('hl');
  header(i);
- q('p').textContent='';
+ {const p=q('p');p.firstChild.textContent='';p.lastChild.textContent=''}S.force=null;
  const nx=bt('next');nx.disabled=true;nx.classList.remove('rdy');nx.textContent=L(['Смотрим…','Watching…']);
  q('st').textContent='';
  const h=mkHelpers(tok);
@@ -11457,7 +11487,7 @@ async function go(i){
 function next(){
  if(!S.on||S.ending)return;
  const c=CH[S.i];
- if(c&&c.finale){end();return}
+ if(c&&c.finale){end({done:true});return}
  go(S.i+1);
 }
 function tick(now){
@@ -11471,18 +11501,27 @@ function tick(now){
   if(r){if(!S.hole)S.hole={x:r.x+r.w/2,y:r.y+r.h/2,w:0,h:0};const o=S.hole,k=.26;o.x+=(r.x-o.x)*k;o.y+=(r.y-o.y)*k;o.w+=(r.w-o.w)*k;o.h+=(r.h-o.h)*k;
    RING.style.left=o.x.toFixed(1)+'px';RING.style.top=o.y.toFixed(1)+'px';RING.style.width=Math.max(0,o.w).toFixed(1)+'px';RING.style.height=Math.max(0,o.h).toFixed(1)+'px'}
   else S.hole=null;
-  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,ch=CAP.offsetHeight;
+  const vv=window.visualViewport,vw=innerWidth,vh=vv?vv.height:innerHeight,cw=CAP.offsetWidth,ch=CAP.offsetHeight;
   const pr=getComputedStyle(PROBE),st=parseFloat(pr.paddingTop)||0,sb=parseFloat(pr.paddingBottom)||0;
-  if(r){const cy=r.y+r.h/2;if(cy>vh*.52)S.top=true;else if(cy<vh*.4)S.top=false}
-  const y=S.top?Math.max(10,st+8):Math.max(10,vh-ch-Math.max(10,sb+6));
-  const py=parseFloat(CAP.style.top)||0;if(Math.abs(py-y)>.8)CAP.style.top=y.toFixed(1)+'px';
+  let x=S.cx,y=S.cy;
+  if(r){const gap=12,below=vh-sb-(r.y+r.h)-gap,above=r.y-st-gap;
+   if(below>=ch+4)y=r.y+r.h+gap;else if(above>=ch+4)y=r.y-gap-ch;else y=(below>=above)?vh-sb-ch-8:st+8;
+   x=r.x+r.w/2-cw/2}
+  else if(S.force==='top'){y=st+8;x=(vw-cw)/2}
+  else if(S.force==='bottom'||x==null){y=vh-sb-ch-10;x=(vw-cw)/2}
+  if(x==null||y==null){x=(vw-cw)/2;y=vh-sb-ch-10}
+  S.cx=x;S.cy=y;
+  x=Math.max(8,Math.min(vw-cw-8,x));y=Math.max(st+6,Math.min(vh-ch-sb-6,y));
+  const px=parseFloat(CAP.style.left)||0,py=parseFloat(CAP.style.top)||0;
+  if(Math.abs(px-x)>.8)CAP.style.left=x.toFixed(1)+'px';
+  if(Math.abs(py-y)>.8)CAP.style.top=y.toFixed(1)+'px';
  }catch(e){}
 }
 
 /* ---------- кнопки ---------- */
 function act(a){
- if(a==='offYes'){mark('1');hideOffer(()=>start());return}
- if(a==='offNo'){mark('1');declined();return}
+ if(a==='offYes'){setFlags(false);hideOffer(()=>start());return}
+ if(a==='offNo'){setFlags(false);declined();return}
  if(a==='offOk'){hideOffer();return}
  if(!S.on)return;
  if(a==='next')next();
@@ -11499,8 +11538,9 @@ window.addEventListener('click',e=>{
 },true));
 addEventListener('keydown',e=>{if(S.on&&e.key==='Escape'){e.stopPropagation();e.preventDefault();end()}},true);
 {const tb=$('taTour');if(tb)tb.addEventListener('click',()=>{try{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}catch(e){}setTimeout(()=>start(),800)})}
-window.TWTour={start:()=>start(),end,state:S,chapters:CH,offer:()=>{try{localStorage.removeItem(LS)}catch(e){}showOffer()},reset:()=>{try{localStorage.removeItem(LS)}catch(e){}}};
-if(/[?#&]tour\b/.test(location.href)){try{localStorage.removeItem(LS)}catch(e){}}
+window.TWTour={start:()=>start(),go:i=>go(i),end,state:S,chapters:CH,offer:()=>{showOffer()},reset:()=>{clearFlags();H.classList.remove('tt-done')}};
+if(/[?#&]tour\b/.test(location.href)){clearFlags();H.classList.remove('tt-done')}
+try{if((localStorage.getItem(LS)||localStorage.getItem(LSD))&&stF()&&!(stF().tourSeen&&(stF().tourDone||!localStorage.getItem(LSD))))setFlags(!!localStorage.getItem(LSD))}catch(e){}
 poll();
 })();
 </script>
