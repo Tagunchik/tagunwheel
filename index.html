@@ -1656,7 +1656,7 @@ html.tw-z{--u-vh:calc(1vh / var(--zk));--u-svh:calc(1vh / var(--zk));--u-dvh:cal
 </style>
 <script>function togglePanel(){var lay=document.getElementById('layout');if(!lay)return;lay.classList.toggle('collapsed');try{localStorage.setItem('tagunwheel.panel',JSON.stringify({w:360,c:lay.classList.contains('collapsed')}))}catch(e){}}</script>
 <style>html,body{overscroll-behavior-x:none}</style>
-<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive');try{var _k='tw_auvh_'+Math.round(innerWidth/20),_v=localStorage.getItem(_k),_c=localStorage.getItem('tw_auch_'+Math.round(innerWidth/20));if(_v)d0.style.setProperty('--au-vh',_v);if(_c)d0.style.setProperty('--au-ch',_c)}catch(_e){}if(sessionStorage.getItem('tw_logout')==='1')d0.classList.add('tw-out');if(window.__twApp&&d0.classList.contains('tw-gate-on')&&!d0.classList.contains('tw-arrive')&&!d0.classList.contains('tw-out'))d0.classList.add('tw-pre')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
+<script>try{var d0=document.documentElement;if(localStorage.getItem('tw_auth_hint')!=='1')d0.classList.add('tw-gate-on');if(sessionStorage.getItem('tw_arrive')==='1')d0.classList.add('tw-gate-on','tw-arrive');try{var _k='tw_auvh_'+Math.round(innerWidth/20),_v=localStorage.getItem(_k),_c=localStorage.getItem('tw_auch_'+Math.round(innerWidth/20)),_s=localStorage.getItem('tw_ausub_'+Math.round(innerWidth/20));if(_v)d0.style.setProperty('--au-vh',_v);if(_c)d0.style.setProperty('--au-ch',_c);if(_s)d0.style.setProperty('--au-sub-h',_s)}catch(_e){}if(sessionStorage.getItem('tw_logout')==='1')d0.classList.add('tw-out');if(window.__twApp&&d0.classList.contains('tw-gate-on')&&!d0.classList.contains('tw-arrive')&&!d0.classList.contains('tw-out'))d0.classList.add('tw-pre')}catch(e){document.documentElement.classList.add('tw-gate-on')}</script>
 
 <style id="twAuthCss">
 #twAuth,#twChoice,#twConfirm,#twCrop,#twAcc{pointer-events:auto!important;visibility:visible!important;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
@@ -2190,6 +2190,13 @@ html.spk-on .speak-btn.has{opacity:1;transform:none;pointer-events:auto;visibili
 html.tw-out #twAuth .au-card{animation:none}
 #twAuth .au-emb img.ld{opacity:1}
 html.tw-out #twAuth .au-emb img{transition:none}
+/* ===== 0.47.66: подпись под логотипом занимает высоту самого длинного текста (вкладки не прыгают); анимация глаза пароля ===== */
+#twAuth .au-sub{min-height:var(--au-sub-h,40px)!important}
+#twAuth .au-pwfx{position:absolute;z-index:3;pointer-events:none;display:flex;align-items:center;white-space:pre;overflow:hidden;-webkit-font-smoothing:antialiased}
+#twAuth .au-pwfx i{font-style:normal;display:inline-block;transition:none}
+#twAuth .au-pwfx i.g{color:rgb(var(--c-a9ec5d));text-shadow:0 0 9px rgb(var(--c-a9ec5d) / .85)}
+#twAuth .au-eye.pop svg{animation:auEyePop .38s cubic-bezier(.2,1.4,.3,1)}
+@keyframes auEyePop{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.18)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce) and (min-width:99999px){.speak-btn .spk-eq b,.speak-btn::before,#resultCard.speaking .spk-ring{animation:none!important}#soonRow,#taSoon,#soonRow .soon-dot,#taSoon .soon-dot{animation:none!important}#twRot .tr-phone{animation:none}#wpEx::before,#wpEx b,#soonBtn,#soonBtn .soon-dot,#twAcc .ta-avbox,#twAcc .ta-avbox::before{animation:none!important}}
 </style>
 
@@ -2457,7 +2464,7 @@ html.tw-out #twAuth .au-emb img{transition:none}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.65</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.68</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3735,7 +3742,7 @@ function hapOK(){const v=hapVer();return !(v&&v.ok===false)}
  ['pointerup','touchend','click'].forEach(ev=>addEventListener(ev,()=>setTimeout(probe,0),{capture:true,passive:true}));
 })();
 let _hapSw=null;
-function hapSwitch(){try{if(!_hapSw){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:-99px;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.body.appendChild(l);_hapSw=l}_hapSw.click()}catch(e){}}
+function hapSwitch(){try{const t0=performance.now();if(!_hapSw){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:-99px;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;contain:strict';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);l.addEventListener('click',e=>e.stopPropagation());l.addEventListener('change',e=>e.stopPropagation());document.body.appendChild(l);_hapSw=l}_hapSw.click();_hapCost=_hapCost*.65+(performance.now()-t0)*.35}catch(e){}}
 function hapSend(a){try{if(navigator.vibrate&&HAP_MOTOR){navigator.vibrate(a);return}if(HAP_IOS){const arr=Array.isArray(a)?a:[a];let t=0;arr.forEach((v,i)=>{if(i%2===0){if(t===0)hapSwitch();else setTimeout(hapSwitch,t)}t+=v})}}catch(e){}}
 /* прямые щелчки (долгое нажатие, выбор, перетаскивание) — теперь тоже подчиняются общему переключателю и работают везде, где есть вибро */
 function hapRaw(a){try{const s=state&&state.settings;if((s&&s.haptics===false)||!hapOK())return;if(navigator.vibrate)navigator.vibrate(a);else if(HAP_IOS)hapSend(a)}catch(e){}}
@@ -3757,7 +3764,7 @@ function hapStrong(kind){
  }catch(e){}
 }
 function hapAvail(){return (!!hapTG()||HAP_MOTOR||HAP_IOS)&&hapOK()}
-let _hapBusy=0,_hapPrio=0,_hapLast=0,_hapTickAt=0;
+let _hapBusy=0,_hapPrio=0,_hapLast=0,_hapTickAt=0,_hapCost=0;
 const HP={
  tick:{p:0,a:[8],t:[[0,'s']]},
  tog:{p:1,a:[12],t:[[0,'s']]},
@@ -3797,13 +3804,19 @@ function hap(name){
   const tg=hapTG();
   if(tg){
    if(now-_hapLast<(d.p===0?90:35))return;
+   /* мост Telegram→iOS может занимать десятки миллисекунд на вызов: во время тяжёлых анимаций отклик редеет, а при медленном мосте мелкие щелчки пропускаются совсем */
+   const _an=window.__dtBusy||(typeof LANG_BUSY!=='undefined'&&LANG_BUSY)||(typeof THEME_BUSY!=='undefined'&&THEME_BUSY);
+   if(_an&&d.p<3&&(_hapCost>18||now-_hapLast<Math.max(140,_hapCost*14)))return;
+   if(!_an&&_hapCost>40&&d.p<2&&now-_hapLast<_hapCost*6)return;
    _hapLast=now;_hapBusy=now+d.t[d.t.length-1][0]+70;_hapPrio=d.p;
    const lv=s.hapLevel==null?1:s.hapLevel;
-   d.t.forEach(([dl,ty,st])=>{const f=()=>{try{if(ty==='i')tg.impactOccurred(hapStyle(st,lv));else if(ty==='n')tg.notificationOccurred(st);else tg.selectionChanged()}catch(e){}};dl?setTimeout(f,dl):f()});
+   d.t.forEach(([dl,ty,st])=>{const f=()=>{const t1=performance.now();try{if(ty==='i')tg.impactOccurred(hapStyle(st,lv));else if(ty==='n')tg.notificationOccurred(st);else tg.selectionChanged()}catch(e){}_hapCost=_hapCost*.65+(performance.now()-t1)*.35};dl?setTimeout(f,dl):f()});
    return;
   }
   if(!HAP_MOTOR&&!HAP_IOS)return;
   if(now-_hapLast<(d.p===0?40:20))return;
+  /* iPhone (PWA/Safari): каждый щелчок — это переключение скрытого <input switch>, на тяжёлой странице это десятки миллисекунд; в анимациях язык/тема/вход отклик редеет */
+  if(HAP_IOS){const _an=window.__dtBusy||(typeof LANG_BUSY!=='undefined'&&LANG_BUSY)||(typeof THEME_BUSY!=='undefined'&&THEME_BUSY);if(_an&&d.p<3&&(_hapCost>8||now-_hapLast<130))return}
   _hapLast=now;
   const mul=hapMul(),a=d.a.map((v,i)=>i%2===0?Math.max(8,Math.round(v*mul)):v);
   _hapBusy=now+a.reduce((x,y)=>x+y,0)*.9;_hapPrio=d.p;
@@ -3945,7 +3958,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.65';
+const BUILD='0.47.68';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -8027,7 +8040,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('exModal').classList.conta
   {const h=btn.offsetHeight,w=btn.offsetWidth;if(h!==lastH||w!==lastBW||textChanged){btn.style.display='none';void btn.offsetHeight;btn.style.display='';void btn.offsetHeight;lastH=btn.offsetHeight;lastBW=btn.offsetWidth}}
   busy=0;
  };
- const settle=()=>{sT.forEach(clearTimeout);sT=[60,220,500,1000].map(d=>setTimeout(()=>fit(false),d))};
+ let _wt=0;const _busy=()=>window.__dtBusy||LANG_BUSY||THEME_BUSY;const _wait=()=>{if(_wt)return;let k=0;_wt=setInterval(()=>{if(!_busy()||++k>80){clearInterval(_wt);_wt=0;fit(false)}},250)};
+ const settle=()=>{sT.forEach(clearTimeout);sT=[60,220,500,1000].map(d=>setTimeout(()=>{if(_busy())_wait();else fit(false)},d))};
  try{new MutationObserver(()=>{if(nm.textContent!==lastTxt){fit(true);settle();requestAnimationFrame(()=>{fit(true);requestAnimationFrame(()=>fit(true))})}}).observe(nm,{childList:true,characterData:true,subtree:true})}catch(_){}
  /* высота кнопки задаётся явно по высоте текста: Safari иногда оставляет у flex-строки старую (на 4 строки) высоту, а текст уже в 3 строки — рамка выше текста с одинаковым запасом сверху и снизу */
  const syncH=()=>{try{const cs=getComputedStyle(btn),pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);const add=document.querySelector('.wheel-add-btn'),mn=add?(parseFloat(getComputedStyle(add).minWidth)||0):0;const hh=Math.max(wn.offsetHeight+pad,mn);btn.style.height=hh+'px';if(add){add.style.setProperty('height',hh+'px','important');add.style.setProperty('aspect-ratio','auto','important');add.style.setProperty('align-self','flex-start','important')}}catch(_){}};
@@ -9676,7 +9690,7 @@ function showGate(){
  closeAcc();
  if(!gateVisible()){
   gate.classList.remove('leave','done');gate.classList.add('show');html.classList.add('tw-gate-on');
-  setTimeout(function(){try{if(!matchMedia('(pointer:coarse)').matches){var f=views.querySelector('.au-view.on input');if(f)f.focus()}}catch(e){}},500);
+  
  }
 }
 function leaveGate(cb){
@@ -9715,7 +9729,7 @@ function setView(v,instant){
  syncTabs(v);setSub(v);
  requestAnimationFrame(function(){views.style.height=nw.offsetHeight+'px'});
  setTimeout(function(){views.style.height=''},520);
- setTimeout(function(){try{if(!matchMedia('(pointer:coarse)').matches){var f=nw.querySelector('input');if(f)f.focus()}}catch(e){}},360);
+ 
 }
 function viewEl(){return views.querySelector('.au-view.on')}
 function clearErr(){Array.prototype.forEach.call(gate.querySelectorAll('.au-err,.au-msg'),function(e){e.classList.remove('show')});Array.prototype.forEach.call(gate.querySelectorAll('.au-f.bad'),function(f){f.classList.remove('bad')})}
@@ -9772,7 +9786,7 @@ function bindForms(){
   run(fx.querySelector('.au-btn'),async function(){await ensure();try{await S.m.auth.sendPasswordResetEmail(S.auth,em)}catch(x){if(!(x&&x.code==='auth/user-not-found'))throw x}good(F('Если такой аккаунт есть, письмо уже в пути на {0}. Загляните и в «Спам».',em))});
  });
  Array.prototype.forEach.call(gate.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){setView(b.dataset.go)})});
- Array.prototype.forEach.call(gate.querySelectorAll('.au-eye'),function(b){b.addEventListener('click',function(){var i=$(b.dataset.eye);var on=i.type==='password';i.type=on?'text':'password';i.dataset.pw='1';b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Скрыть пароль':'Показать пароль')})});
+ Array.prototype.forEach.call(gate.querySelectorAll('.au-eye'),function(b){b.addEventListener('click',function(){var i=$(b.dataset.eye);var on=i.type==='password';i.dataset.pw='1';b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Скрыть пароль':'Показать пароль');if(window.twPwFx)twPwFx(i,on);else i.type=on?'text':'password'})});
  Array.prototype.forEach.call(gate.querySelectorAll('input'),function(i){i.addEventListener('input',function(){var f=i.parentNode;if(f.classList.contains('bad')){f.classList.remove('bad');viewEl().querySelector('.au-err').classList.remove('show')}if(i.id==='auRP')strength(i.value)})});
  ['keydown','keyup','keypress'].forEach(function(n){gate.addEventListener(n,function(e){e.stopPropagation()})});
  gate.addEventListener('touchmove',function(e){var sc=gate.querySelector('.au-scroll');if(sc.scrollHeight<=sc.clientHeight+1&&e.cancelable)e.preventDefault()},{passive:false});
@@ -10962,8 +10976,16 @@ window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:''}
  function calc(){
   try{
    if(!card||!vws||(tabs&&tabs.dataset.m==='reset'))return;
+   if(au.style.display==='none'||!(document.documentElement.classList.contains('tw-gate-on')||au.classList.contains('show')))return;
    if(!card.offsetHeight||!vws.offsetHeight||au.offsetHeight<50)return;
    let mx=0;[...vws.children].forEach(v=>{if(v.classList&&v.classList.contains('au-view'))mx=Math.max(mx,v.offsetHeight)});
+   const sb=document.getElementById('auSub');
+   if(sb){const W=sb.getBoundingClientRect().width;if(W>50){
+    const cl=sb.cloneNode(false);cl.removeAttribute('id');cl.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;width:'+W+'px;min-height:0!important;transition:none';sb.parentNode.appendChild(cl);let mh=0;
+    ['С возвращением! Войдите, чтобы ваши колёса всегда были с вами.','Создайте аккаунт: колёса и настройки сохранятся и откроются на любом устройстве.','Укажите почту — мы пришлём письмо со ссылкой для нового пароля.'].forEach(s=>{cl.textContent=(typeof tr==='function')?tr(s):s;mh=Math.max(mh,cl.getBoundingClientRect().height)});cl.remove();
+    if(mh>20){au.style.setProperty('--au-sub-h',Math.ceil(mh)+'px');try{localStorage.setItem('tw_ausub_'+Math.round(innerWidth/20),Math.ceil(mh)+'px')}catch(e){}}
+   }}
+   au.style.setProperty('--au-ch','0px');
    if(mx>60){
     const nt=document.getElementById('auNet'),nh=(nt&&nt.offsetHeight>0)?nt.offsetHeight+parseFloat(getComputedStyle(nt).marginTop||0)+parseFloat(getComputedStyle(nt).marginBottom||0):0;
     const ch=Math.ceil(card.getBoundingClientRect().height-nh-(parseFloat(au.style.getPropertyValue('--au-ch'))>0&&nh===0?0:0));
@@ -10974,10 +10996,47 @@ window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:''}
   }catch(e){}
  }
  window.__auCalc=calc;addEventListener('resize',calc);[200,700,1600,3500].forEach(ms=>setTimeout(calc,ms));
- try{new MutationObserver(()=>setTimeout(calc,60)).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class']})}catch(e){}
+ try{new MutationObserver(()=>setTimeout(calc,60)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}
  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(calc)}catch(e){}
  calc();
 })();
+</script>
+<script>
+/* 0.47.66: пароль «проявляется»: точки по очереди вспыхивают символами матрицы и превращаются в буквы (и обратно) */
+window.twPwFx=function(inp,show){
+ try{
+  const v=inp.value,n=Math.min(v.length,48);
+  const eye=document.querySelector('.au-eye[data-eye="'+inp.id+'"]');
+  if(eye){eye.classList.remove('pop');void eye.offsetWidth;eye.classList.add('pop')}
+  try{hap('tick')}catch(e){}
+  if(!n||inp.__fx){inp.type=show?'text':'password';return}
+  inp.__fx=1;
+  const f=inp.parentNode,cs=getComputedStyle(inp),r=inp.getBoundingClientRect(),fr=f.getBoundingClientRect();
+  const ov=document.createElement('div');ov.className='au-pwfx';
+  ov.style.cssText='left:'+(r.left-fr.left)+'px;top:'+(r.top-fr.top)+'px;width:'+r.width+'px;height:'+r.height+'px;padding:'+cs.padding+';font:'+cs.font+';letter-spacing:'+cs.letterSpacing+';box-sizing:border-box;color:'+cs.color;
+  const sp=[],ch=Array.from(v).slice(0,n),BUL='\u2022';
+  ch.forEach((c,i)=>{const s=document.createElement('i');s.textContent=show?BUL:c;ov.appendChild(s);sp.push(s)});
+  f.appendChild(ov);
+  const oc=inp.style.color,of=inp.style.webkitTextFillColor;
+  inp.style.color='transparent';inp.style.webkitTextFillColor='transparent';
+  inp.type=show?'text':'password';
+  const GL='\uFF71\uFF72\uFF73\uFF74\uFF75\uFF76\uFF77\uFF78\u30A2\u30AB0123456789ABCDEF#$%&*+=<>';
+  const T0=performance.now(),step=Math.min(24,360/n),dur=150;
+  const frame=now=>{
+   let all=true;
+   for(let i=0;i<n;i++){
+    const p=(now-T0-i*step)/dur,s=sp[i];
+    if(p<0){all=false;continue}
+    if(p<1){all=false;s.className='g';if(!s.__t||now-s.__t>38){s.__t=now;s.textContent=GL[Math.random()*GL.length|0]}}
+    else{if(s.className){s.className=''}s.textContent=show?ch[i]:BUL}
+   }
+   if(!all&&inp.__fx)requestAnimationFrame(frame);
+   else{try{ov.remove()}catch(e){}inp.style.color=oc;inp.style.webkitTextFillColor=of;inp.__fx=0}
+  };
+  requestAnimationFrame(frame);
+  setTimeout(()=>{if(inp.__fx){inp.__fx=0;try{ov.remove()}catch(e){}inp.style.color=oc;inp.style.webkitTextFillColor=of}},n*step+dur+400);
+ }catch(e){try{inp.type=show?'text':'password';inp.__fx=0}catch(_){}}
+};
 </script>
 </body>
 </html>
