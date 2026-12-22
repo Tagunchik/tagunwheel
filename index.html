@@ -2464,7 +2464,7 @@ html.tw-out #twAuth .au-emb img{transition:none}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.74</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.75</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3971,7 +3971,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.74';
+const BUILD='0.47.75';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -10944,7 +10944,7 @@ try{Object.assign(TRT,{"Озвучка результата": ["Voice the result
 <script>
 try{Object.assign(TRT,{"Написать разработчикам": ["Contact the developers", "Écrire aux développeurs", "Escribir a los desarrolladores", "Entwickler kontaktieren", "Scrivi agli sviluppatori", "联系开发者", "開発者に連絡", "개발자에게 문의", "مراسلة المطوّرين"], "Чат с ботом — самый быстрый путь": ["Chat with the bot — the fastest way", "Discuter avec le bot — le plus rapide", "Chat con el bot: lo más rápido", "Chat mit dem Bot – am schnellsten", "Chat con il bot: il modo più rapido", "与机器人聊天——最快的方式", "ボットとチャット（最速）", "봇과 채팅 — 가장 빠른 방법", "الدردشة مع البوت — الأسرع"], "Бот скоро появится": ["The bot is coming soon", "Le bot arrive bientôt", "El bot llegará pronto", "Der Bot kommt bald", "Il bot arriverà presto", "机器人即将上线", "ボットは近日公開", "봇이 곧 열려요", "البوت قريبًا"], "Мы готовим бота, чтобы вы могли быстро написать нам идею или вопрос. Пока можно написать на почту!": ["We're preparing a bot so you can quickly send us an idea or question. For now, you can email us!", "Nous préparons un bot pour nous envoyer rapidement une idée ou une question. En attendant, écrivez-nous par e-mail !", "Estamos preparando un bot para que nos escribas rápido una idea o pregunta. ¡Mientras tanto, escríbenos por correo!", "Wir bereiten einen Bot vor, damit du uns schnell eine Idee oder Frage schicken kannst. Bis dahin schreib uns gern per E-Mail!", "Stiamo preparando un bot per inviarci in fretta un'idea o una domanda. Intanto scrivici via email!", "我们正在准备一个机器人，方便你快速发送想法或问题。目前可以先发邮件给我们！", "アイデアや質問をすばやく送れるボットを準備中です。それまではメールでご連絡ください！", "아이디어나 질문을 빠르게 보낼 수 있는 봇을 준비하고 있어요. 지금은 이메일로 보내 주세요!", "نُجهّز بوتًا لترسل لنا فكرة أو سؤالًا بسرعة. حتى ذلك الحين راسلنا عبر البريد!"], "Адрес скопирован": ["Address copied", "Adresse copiée", "Dirección copiada", "Adresse kopiert", "Indirizzo copiato", "地址已复制", "アドレスをコピーしました", "주소를 복사했어요", "تم نسخ العنوان"]})}catch(e){}
 /* 0.47.56: связь с разработчиками. Чтобы включить Telegram-бота, впишите его имя в bot (без @), например 'TagunWheelBot' */
-window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:''};
+window.TW_FEEDBACK=window.TW_FEEDBACK||{mail:'tagun-proposals@yandex.ru',bot:'tw_proposals_bot'};
 (function(){
  const fb=$('taFb'),bx=$('taFbx'),tg=$('taFbTg'),ml=$('taFbMail'),acc=$('twAcc'),F=window.TW_FEEDBACK;
  if(!fb||!bx||!tg||!ml)return;
