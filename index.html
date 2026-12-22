@@ -2465,7 +2465,7 @@ html.tw-out #twAuth .au-emb img{transition:none}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.76</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.77</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3973,7 +3973,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.76';
+const BUILD='0.47.77';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -11072,36 +11072,33 @@ window.twPwFx=function(inp,show){
 })();
 </script>
 <style id="twTourCss">
-/* ===== 0.47.76: знакомство с TagunWheel (интерактивный тур-песочница) ===== */
+/* ===== 0.47.77: знакомство с TagunWheel — «кино»: программа сама всё показывает ===== */
 #twTour{position:fixed;inset:0;z-index:2147483200;pointer-events:none;font-family:inherit;-webkit-tap-highlight-color:transparent}
-#twTour .tt-blk{position:absolute;inset:0;pointer-events:auto;display:none}
-#twTour.blk .tt-blk{display:block}
-#twTour .tt-dim{position:absolute;inset:0;background:rgba(2,7,4,.8);opacity:0;transition:opacity .4s}
-#twTour.nt .tt-dim{opacity:1}
-#twTour .tt-hole{position:fixed;left:0;top:0;width:0;height:0;border-radius:16px;opacity:0;transition:opacity .35s;box-shadow:0 0 0 100vmax rgba(2,7,4,.78),0 0 0 2px rgb(var(--c-a9ec5d) / .95),0 0 30px 5px rgb(var(--c-a9ec5d) / .5);animation:ttPulse 2.2s ease-in-out infinite}
-#twTour.hl .tt-hole{opacity:1}
-@keyframes ttPulse{0%,100%{box-shadow:0 0 0 100vmax rgba(2,7,4,.78),0 0 0 2px rgb(var(--c-a9ec5d) / .95),0 0 22px 3px rgb(var(--c-a9ec5d) / .4)}50%{box-shadow:0 0 0 100vmax rgba(2,7,4,.78),0 0 0 3px rgb(var(--c-d9ff91)),0 0 36px 8px rgb(var(--c-a9ec5d) / .62)}}
-#twTour .tt-bub{position:fixed;left:12px;top:12px;width:min(372px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px 14px;border-radius:20px;background:linear-gradient(155deg,rgb(var(--c-1b2b20)),rgb(var(--c-0b130e)));border:1px solid rgb(var(--c-5b8c49));box-shadow:0 22px 60px #000c,0 0 40px rgb(var(--c-a9ec5d) / .12),inset 0 0 0 1px rgb(var(--c-a9ec5d) / .1);color:var(--text);pointer-events:auto;text-align:left;opacity:0;transform:translateY(8px) scale(.98);transition:left .42s cubic-bezier(.22,1,.36,1),top .42s cubic-bezier(.22,1,.36,1),opacity .28s,transform .38s cubic-bezier(.22,1,.36,1)}
-#twTour.on .tt-bub{opacity:1;transform:none}
-#twTour.sw .tt-bub .tt-in{opacity:0;transform:translateY(6px)}
-#twTour .tt-in{transition:opacity .22s,transform .22s}
-#twTour .tt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 11.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
-#twTour .tt-bar{height:3px;border-radius:3px;background:rgb(var(--c-a9ec5d) / .16);margin:8px 0 10px;overflow:hidden}
-#twTour .tt-bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,rgb(var(--c-76c33c)),rgb(var(--c-d9ff91)));transition:width .5s cubic-bezier(.22,1,.36,1)}
-#twTour .tt-h{margin:0 0 6px;font:900 17.5px/1.25 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--lime2)}
-#twTour .tt-p{margin:0;font:500 14.5px/1.5 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--text)}
-#twTour .tt-hint{margin:10px 0 0;padding:8px 10px;border-radius:12px;background:rgb(var(--c-a9ec5d) / .1);border:1px dashed rgb(var(--c-a9ec5d) / .45);font:700 13px/1.4 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--lime2)}
-#twTour .tt-hint:empty{display:none}
-#twTour .tt-hint.ok{background:rgb(var(--c-a9ec5d) / .22);border-style:solid}
-#twTour .tt-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
-#twTour button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 15px;border-radius:13px;font:850 13.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .15s,filter .2s,opacity .2s}
+#twTour .tt-blk{position:absolute;inset:0;pointer-events:auto;background:transparent}
+#twTour .tt-ring{position:fixed;left:0;top:0;width:0;height:0;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .35s;box-shadow:0 0 0 2px rgb(var(--c-a9ec5d) / .95),0 0 26px 4px rgb(var(--c-a9ec5d) / .5),inset 0 0 18px rgb(var(--c-a9ec5d) / .14);animation:ttPulse 1.9s ease-in-out infinite}
+#twTour.hl .tt-ring{opacity:1}
+@keyframes ttPulse{0%,100%{box-shadow:0 0 0 2px rgb(var(--c-a9ec5d) / .95),0 0 20px 3px rgb(var(--c-a9ec5d) / .4),inset 0 0 14px rgb(var(--c-a9ec5d) / .1)}50%{box-shadow:0 0 0 3px rgb(var(--c-d9ff91)),0 0 34px 8px rgb(var(--c-a9ec5d) / .62),inset 0 0 22px rgb(var(--c-a9ec5d) / .2)}}
+#twTour .tt-cap{position:fixed;left:50%;top:10px;width:min(440px,calc(100vw - 20px));box-sizing:border-box;margin-left:calc(min(440px,calc(100vw - 20px)) / -2);padding:10px 14px 11px;border-radius:18px;background:linear-gradient(155deg,rgb(var(--c-1b2b20) / .94),rgb(var(--c-0b130e) / .94));border:1px solid rgb(var(--c-5b8c49));box-shadow:0 14px 40px #000a,0 0 30px rgb(var(--c-a9ec5d) / .1);color:var(--text);pointer-events:auto;text-align:left;opacity:0;transform:translateY(8px);transition:top .5s cubic-bezier(.22,1,.36,1),opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+#twTour.on .tt-cap{opacity:1;transform:none}
+#twTour .tt-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#twTour .tt-prog{display:flex;align-items:center;gap:5px;font:800 11px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--muted);letter-spacing:.04em}
+#twTour .tt-dots{display:flex;gap:3px}
+#twTour .tt-dots i{width:6px;height:6px;border-radius:50%;background:rgb(var(--c-a9ec5d) / .22);transition:background .3s,transform .3s}
+#twTour .tt-dots i.d{background:rgb(var(--c-a9ec5d) / .75)}
+#twTour .tt-dots i.c{background:rgb(var(--c-d9ff91));transform:scale(1.35)}
+#twTour .tt-h{margin:7px 0 3px;font:900 15.5px/1.25 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--lime2)}
+#twTour .tt-p{margin:0;min-height:2.9em;font:500 13.5px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--text);transition:opacity .22s,transform .22s}
+#twTour.sw .tt-p{opacity:0;transform:translateY(4px)}
+#twTour .tt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+#twTour button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:13px;font:850 13.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .15s,filter .2s,opacity .25s}
 #twTour button:active{transform:scale(.96)}
 #twTour button:focus-visible{outline:2px solid rgb(var(--c-d9ff91));outline-offset:2px}
-#twTour .tt-main{color:rgb(var(--c-14200d));background:linear-gradient(135deg,rgb(var(--c-dcff9b)) 0%,rgb(var(--c-a9ec5d)) 48%,rgb(var(--c-76c33c)) 100%);box-shadow:0 8px 22px rgb(var(--c-a9ec5d) / .22),inset 0 1px 0 rgb(255 255 255 / .3);font-weight:950}
-#twTour .tt-sec{color:rgb(var(--c-d9ff91));border:1px solid rgb(var(--c-a9ec5d) / .55);background:rgb(var(--c-a9ec5d) / .08)}
-#twTour .tt-ghost{color:var(--muted)}
-#twTour .tt-x{height:auto;padding:4px 2px;font:750 11.5px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--muted);letter-spacing:.02em}
-#twTour .tt-x:hover,#twTour .tt-ghost:hover{color:var(--text)}
+#twTour .tt-main{color:rgb(var(--c-14200d));background:linear-gradient(135deg,rgb(var(--c-dcff9b)) 0%,rgb(var(--c-a9ec5d)) 48%,rgb(var(--c-76c33c)) 100%);box-shadow:0 8px 22px rgb(var(--c-a9ec5d) / .22),inset 0 1px 0 rgb(255 255 255 / .3);font-weight:950;min-width:128px}
+#twTour .tt-main[disabled]{opacity:.45;pointer-events:none;filter:saturate(.5)}
+#twTour .tt-main.rdy{animation:ttNudge 1.6s ease-in-out infinite}
+@keyframes ttNudge{0%,100%{transform:none}50%{transform:scale(1.045)}}
+#twTour .tt-x{height:auto;padding:6px 2px;font:750 12px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--muted)}
+#twTour .tt-x:hover{color:var(--text)}
 #twTour .tt-tap{position:fixed;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;border:3px solid rgb(var(--c-d9ff91));background:rgb(var(--c-a9ec5d) / .32);pointer-events:none;animation:ttTap .85s ease-out forwards}
 @keyframes ttTap{0%{transform:scale(.3);opacity:0}25%{opacity:1}100%{transform:scale(1.6);opacity:0}}
 #twTour .tt-cf{position:fixed;top:-30px;font-size:22px;pointer-events:none;animation:ttFall var(--d,2.6s) cubic-bezier(.3,.2,.5,1) forwards}
@@ -11114,28 +11111,26 @@ html.tt-on #toast{z-index:2147483300}
 .tt-offer p{margin:0 0 16px;font:500 14.5px/1.5 Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--text)}
 .tt-offer .ask-actions button{height:42px;font-size:14px}
 #twTourOffer{z-index:2147483100}
-@media (prefers-reduced-motion:reduce){#twTour .tt-hole{animation:none}.tt-offer .tt-em{animation:none}}
-#twTour .tt-bub.cmp .tt-p{display:none}
-#twTour .tt-bub.cmp .tt-bar{margin:6px 0 8px}
+@media (prefers-reduced-motion:reduce){#twTour .tt-ring,#twTour .tt-main.rdy,.tt-offer .tt-em{animation:none}}
 </style>
 <script>
-/* ===== 0.47.76: знакомство с TagunWheel ===== */
+/* ===== 0.47.77: знакомство с TagunWheel («кино») ===== */
 (function(){
 'use strict';
 if(window.TWTour)return;
 const $=id=>document.getElementById(id),H=document.documentElement;
 const LS='tagunwheel.tour.v1',sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const ru=()=>{try{return typeof LANG==='undefined'||LANG==='ru'}catch(e){return true}};
+const S={on:false,tok:0,i:-1,snap:null,fz:undefined,side0:true,rect:null,hole:null,el:null,top:false,nl:'ru',run:false,ending:false};
+const ru=()=>{if(S.on)return S.nl==='ru';try{return typeof LANG==='undefined'||LANG==='ru'}catch(e){return true}};
 const L=a=>Array.isArray(a)?((ru()||!a[1])?a[0]:a[1]):a;
-const g=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
-const spinningNow=()=>{try{return !!spinning}catch(e){return false}};
-const busyNow=()=>{try{return !!(window.__ghost||SWAP_BUSY||THEME_BUSY||spinning)}catch(e){return false}};
+const busyNow=()=>{try{return !!(window.__ghost||SWAP_BUSY||THEME_BUSY||spinning||window.__shuf)}catch(e){return false}};
+const flag=n=>{try{return !!(0,eval)(n)}catch(e){return false}};
 const vis=el=>{if(!el||!el.isConnected)return false;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)return false;const r=el.getBoundingClientRect();return r.width>1&&r.height>1};
 const onScr=el=>{if(!vis(el))return false;const r=el.getBoundingClientRect();return r.right>6&&r.left<innerWidth-6&&r.bottom>6&&r.top<innerHeight-6};
 const pick=(...a)=>{for(const x of a){let el=null;try{el=typeof x==='string'?document.querySelector(x):(typeof x==='function'?x():x)}catch(e){}if(el&&onScr(el))return el}return null};
-const cats=()=>{try{return state.categories.filter(c=>c.id!==NOWHEEL_ID)}catch(e){return[]}};
 const nItems=()=>{try{const c=activeCat();return c&&c.items?c.items.length:0}catch(e){return 0}};
-const clickEl=el=>{try{el.click()}catch(e){}};
+const clickEl=el=>{try{el&&el.click()}catch(e){}};
+const fire=(el,evs)=>{evs.forEach(n=>{try{el.dispatchEvent(new Event(n,{bubbles:true}))}catch(e){}})};
 
 /* ---------- приглашение ---------- */
 let offerEl=null;
@@ -11148,12 +11143,10 @@ function buildOffer(){
 function offerText(){
  const d=buildOffer(),q=k=>d.querySelector('[data-o="'+k+'"]');
  q('h').textContent=L(['Хотите познакомиться с TagunWheel?','Want to get to know TagunWheel?']);
- q('p').textContent=L(['Покажу всё, что здесь есть: от первого колеса до тонких настроек. Это займёт пару минут и будет по-настоящему интерактивно. Всё, что вы попробуете, потом вернётся как было.','I will show you everything here, from your first wheel to the finest settings. It takes a couple of minutes and is fully interactive. Whatever you try will be put back as it was.']);
+ q('p').textContent=L(['Я сам всё покажу: от первого колеса до тонких настроек. Вам останется только смотреть и нажимать «Дальше». Всё, что я покажу, потом вернётся как было.','I will show you everything myself, from your first wheel to the finest settings. All you do is watch and tap “Next”. Whatever I show will be put back as it was.']);
  const b=d.querySelectorAll('[data-tt]');b[0].textContent=L(['Не хочу','No, thanks']);b[1].textContent=L(['Давайте!','Let’s go!']);
 }
-function showOffer(){
- const d=buildOffer();offerText();d.classList.remove('closing');d.hidden=false;
-}
+function showOffer(){const d=buildOffer();offerText();d.classList.remove('closing');d.hidden=false}
 function hideOffer(cb){
  const d=offerEl;if(!d||d.hidden){if(cb)cb();return}
  d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');d.hidden=true;if(cb)cb()},520);
@@ -11169,7 +11162,7 @@ function mark(v){try{localStorage.setItem(LS,v)}catch(e){}}
 function ready(){
  try{
   if(H.classList.contains('tw-gate-on')||H.classList.contains('lang-busy')||H.classList.contains('dt-anim')||H.classList.contains('dt-boot'))return false;
-  if(window.__dtBusy||window.LANG_BUSY||busyNow())return false;
+  if(window.__dtBusy||flag('LANG_BUSY')||busyNow())return false;
   if(document.hidden)return false;
   if(['twAuth','twChoice','twConfirm','twCrop','eaDim','exModal','modal','newSector','ask','twAcc','twTourOffer'].some(id=>vis($(id))))return false;
   return true;
@@ -11187,220 +11180,312 @@ function poll(){
  setTimeout(loop,2500);
 }
 
-/* ---------- песочница ---------- */
-const S={on:false,tok:0,i:0,cur:null,snap:null,fz:undefined,side0:true,rect:null,hole:null,last:0};
-let R=null,B=null,HOLE=null;
-
+/* ---------- оболочка ---------- */
+let R=null,CAP=null,RING=null,PROBE=null;
 function build(){
  if(R)return;
  R=document.createElement('div');R.id='twTour';
- R.innerHTML='<div class="tt-blk"></div><div class="tt-dim"></div><div class="tt-hole"></div><div class="tt-bub" role="dialog" aria-live="polite"><div class="tt-top"><span data-t="prog"></span><button type="button" class="tt-x" data-tt="exit"></button></div><div class="tt-bar"><i></i></div><div class="tt-in"><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"></p><div class="tt-hint" data-t="hint"></div><div class="tt-act"><button type="button" class="tt-ghost" data-tt="skip"></button><button type="button" class="tt-sec" data-tt="auto"></button><button type="button" class="tt-main" data-tt="next"></button></div></div></div>';
- document.body.appendChild(R);B=R.querySelector('.tt-bub');HOLE=R.querySelector('.tt-hole');
+ R.innerHTML='<div class="tt-blk"></div><div class="tt-ring"></div><div class="tt-cap" role="dialog" aria-live="polite"><div class="tt-top"><span class="tt-prog"><span data-t="prog"></span><span class="tt-dots" data-t="dots"></span></span><button type="button" class="tt-x" data-tt="exit"></button></div><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"></p><div class="tt-foot"><span data-t="st" style="font:700 12px/1.2 Inter,system-ui,sans-serif;color:var(--muted)"></span><button type="button" class="tt-main" data-tt="next" disabled></button></div></div>';
+ document.body.appendChild(R);CAP=R.querySelector('.tt-cap');RING=R.querySelector('.tt-ring');
+ PROBE=document.createElement('div');PROBE.style.cssText='position:fixed;left:0;top:0;bottom:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';R.appendChild(PROBE);
 }
 const q=k=>R.querySelector('[data-t="'+k+'"]');
 const bt=k=>R.querySelector('[data-tt="'+k+'"]');
 
-async function tap(el){
- if(!el)return;
- try{const r=el.getBoundingClientRect(),d=document.createElement('i');d.className='tt-tap';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';R.appendChild(d);setTimeout(()=>d.remove(),900)}catch(e){}
- await sleep(520);clickEl(el);
+/* ---------- помощники главы ---------- */
+const DEAD={};
+function mkHelpers(tok){
+ const dead=()=>S.tok!==tok||!S.on;
+ const chk=()=>{if(dead())throw DEAD};
+ const h={
+  w:ms=>new Promise((res,rej)=>setTimeout(()=>{dead()?rej(DEAD):res()},ms)),
+  until:async(fn,max,step)=>{const t0=Date.now();while(Date.now()-t0<(max||8000)){chk();let ok=false;try{ok=!!fn()}catch(e){}if(ok)return true;await h.w(step||120)}return false},
+  say:async(a,min)=>{chk();const p=q('p'),txt=L(a);R.classList.add('sw');await h.w(170);p.textContent=txt;R.classList.remove('sw');await h.w(Math.max(min||1500,Math.min(5200,txt.length*38)))},
+  ring:el=>{chk();S.el=el||null;R.classList.toggle('hl',!!el);if(el){try{const sb=el.closest&&el.closest('.sidebar');if(sb)el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}},
+  tap:async el=>{chk();if(!el)return;try{const r=el.getBoundingClientRect(),d=document.createElement('i');d.className='tt-tap';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';R.appendChild(d);setTimeout(()=>d.remove(),900)}catch(e){}await h.w(520);clickEl(el)},
+  type:async(el,txt,ms)=>{if(!el)return;el.value='';for(const ch of txt){chk();el.value+=ch;fire(el,['input']);await h.w(ms||55)}fire(el,['change'])},
+  setVal:(el,v)=>{if(!el)return;el.value=v;fire(el,['input','change'])},
+  panel:async open=>{chk();try{if(open&&sideCollapsed){const b=pick('#panelBtn','#dockBtn');if(b){h.ring(b);await h.tap(b);await h.w(250)}if(sideCollapsed)setCollapsed(false);await h.w(900)}else if(!open&&!sideCollapsed){const b=pick('#panelBtn','#dockBtn');if(b){h.ring(b);await h.tap(b);await h.w(250)}if(!sideCollapsed)setCollapsed(true);await h.w(900)}}catch(e){if(e===DEAD)throw e}},
+  btn:async(...ids)=>{let b=pick(...ids);if(!b){await h.panel(true);b=pick(...ids)}return b},
+  settled:async max=>{await h.w(300);await h.until(()=>!busyNow(),max||8000,150);await h.w(300)},
+  dead
+ };
+ return h;
 }
-async function typeInto(el,txt,ms){
- if(!el)return;el.value='';
- for(const ch of txt){el.value+=ch;el.dispatchEvent(new Event('input',{bubbles:true}));await sleep(ms||55)}
+async function closeStuff(){
+ try{closeWheelPop(true)}catch(e){}
+ try{if($('sectorPop')&&!$('sectorPop').hidden)closeSector()}catch(e){}
+ try{closeModal()}catch(e){}
+ try{langPopClose(true)}catch(e){}
+ try{const tp=$('themePop');if(tp&&!tp.hidden){tp.hidden=true}}catch(e){}
 }
-async function panel(want){
- if(want===undefined||want===null)return;
- try{
-  if(want&&sideCollapsed){setCollapsed(false);await sleep(760)}
-  else if(!want&&!sideCollapsed){setCollapsed(true);await sleep(760)}
- }catch(e){}
-}
-const settled=async(max)=>{const t0=Date.now();while(busyNow()&&Date.now()-t0<(max||6000))await sleep(150);await sleep(250)};
-const hdr=(...ids)=>()=>pick(...ids);
 
-/* ---------- шаги ---------- */
-const ST=[
- {k:'hello',panel:false,title:['Добро пожаловать в TagunWheel! 🎡','Welcome to TagunWheel! 🎡'],text:['Сейчас я покажу вам всё: от первого колеса до самых тонких настроек. Это песочница: крутите, жмите, пробуйте. Когда мы закончим, всё вернётся ровно как было. Ничего не сохранится и не потеряется.','I will show you everything: from your first wheel to the finest settings. This is a sandbox: spin, tap, experiment. When we are done, everything goes back exactly as it was. Nothing is saved or lost.'],btn:['Поехали!','Let’s go!']},
- {k:'wheel',panel:false,t:()=>pick('#wheelStage'),title:['Это колесо','This is the wheel'],text:['Каждый цвет — один вариант (сектор). Что выпадет, решит случай. А вот шансами можно управлять, и об этом мы ещё поговорим.','Each colour is one option (a sector). Chance decides what comes up, but you can tune the odds, and we will get to that.']},
- {k:'pick',panel:false,act:true,t:()=>pick('#wheelPickBtn'),title:['Ваши колёса','Your wheels'],text:['У вас может быть сколько угодно колёс: на каждый случай своё.','You can have as many wheels as you like: one for every occasion.'],hint:['👉 Нажмите на название колеса вверху.','👉 Tap the wheel name at the top.'],cond:()=>{const p=$('wheelPop');return !!p&&!p.hidden},auto:()=>tap($('wheelPickBtn')),done:['Вот они! 👇','There they are! 👇']},
- {k:'poplist',panel:false,pre:async()=>{const p=$('wheelPop');if(p&&p.hidden){try{openWheelPop()}catch(e){}await sleep(500)}},post:()=>{try{closeWheelPop(true)}catch(e){}},t:()=>pick('#wheelPop'),title:['Список колёс','The wheel list'],text:['Нажмите на любое колесо, чтобы переключиться. Булавка закрепляет любимые вверху списка, а ✦ «Идея» — готовые наборы от нас. Внизу кнопки «Создать колесо» и «Идеи».','Tap any wheel to switch to it. The pin keeps favourites on top, and ✦ “Idea” marks ready-made sets from us. At the bottom: “Create wheel” and “Ideas”.']},
- {k:'add',panel:false,skip:()=>cats().length>=(g('MAX_WHEELS')||99),pre:async()=>{S.c0=cats().length;try{closeWheelPop(true)}catch(e){}await sleep(450)},act:true,t:()=>pick('#wheelAddBtn'),title:['Новое колесо','A new wheel'],text:['Давайте создадим своё.','Let’s create your own.'],hint:['👉 Нажмите «＋» рядом с названием.','👉 Tap “＋” next to the name.'],cond:()=>{const m=$('modal');return !!m&&m.classList.contains('open')},auto:()=>tap($('wheelAddBtn')),done:['Отлично! ✨','Great! ✨']},
- {k:'name',panel:false,skip:()=>cats().length>=(g('MAX_WHEELS')||99),pre:async()=>{const m=$('modal');if(m&&!m.classList.contains('open')){clickEl($('wheelAddBtn'));await sleep(700)}},post:()=>{try{if(cats().length<=S.c0)closeModal()}catch(e){}},act:true,t:()=>pick('#modal .modal-card'),title:['Как назовём?','What shall we call it?'],text:['Придумайте название: например, «Куда пойдём ужинать?».','Think of a name, for example “Where to have dinner?”.'],hint:['👉 Впишите название и нажмите «Сохранить».','👉 Type a name and tap “Save”.'],cond:()=>cats().length>S.c0,auto:async()=>{await typeInto($('modalName'),L(['Куда пойдём ужинать?','Where to have dinner?']),50);await sleep(350);await tap($('modalSave'))},done:['Колесо создано! 🎉','Wheel created! 🎉'],after:()=>settled(7000)},
- {k:'openpanel',panel:false,act:true,t:()=>pick('#panelBtn','#dockBtn'),title:['Панель настроек','The settings panel'],text:['Всё остальное живёт в боковой панели: секторы, параметры, звук, история.','Everything else lives in the side panel: sectors, settings, sound, history.'],hint:['👉 Откройте панель: кнопка ☰ (или «Панель»).','👉 Open the panel with the ☰ (or “Panel”) button.'],cond:()=>{try{return !sideCollapsed}catch(e){return false}},auto:async()=>{await tap(pick('#panelBtn','#dockBtn'));await sleep(300);try{if(sideCollapsed)setCollapsed(false)}catch(e){}},done:['Открыли! 🚪','Opened! 🚪'],after:()=>sleep(700)},
- {k:'wheelbox',panel:true,t:()=>pick('#wheelBoxSec'),title:['Текущее колесо','The current wheel'],text:['Здесь можно переименовать колесо (✎) или удалить его целиком. Перед удалением мы всегда спросим подтверждение.','Rename the wheel here (✎) or delete it entirely. We always ask for confirmation before deleting.']},
- {k:'entries',panel:true,pre:async()=>{S.n0=nItems()},act:true,t:()=>pick('#namesAddBox'),title:['Добавляем варианты','Adding options'],text:['Впишите несколько вариантов, каждый с новой строки, и добавьте их разом.','Type several options, one per line, and add them all at once.'],hint:['👉 Впишите варианты и нажмите «＋ Добавить варианты».','👉 Type options and tap “＋ Add options”.'],cond:()=>nItems()>S.n0,auto:async()=>{await typeInto($('entryInput'),L(['Пицца\nСуши\nБургеры\nПельмени','Pizza\nSushi\nBurgers\nDumplings']),38);await sleep(300);await tap($('addEntriesBtn'))},done:['Секторы выросли на колесе! 🎡','Sectors grew on the wheel! 🎡'],after:()=>settled(7000)},
- {k:'list',panel:true,t:()=>pick('#itemsList'),title:['Список секторов','The sector list'],text:['Нажмите на название, чтобы поменять имя, цвет и долю. Число справа — вес сектора, крестик удаляет его (с подтверждением).','Tap a name to change its name, colour and share. The number on the right is the sector weight, and the cross deletes it (with confirmation).']},
- {k:'color',panel:true,t:()=>pick('#colorAddBox'),title:['Сектор-цвет','A colour sector'],text:['Нужен просто цветной сектор без названия? Укажите, сколько их добавить, и нажмите кнопку.','Need a plain coloured sector? Say how many to add and tap the button.']},
- {k:'weight',panel:true,t:()=>pick(()=>$('weightedToggle').closest('label')),title:['Шансы','The odds'],text:['«Учитывать вес секторов»: сектор с долей 3 выпадает втрое чаще сектора с долей 1. Выключите, и шансы снова будут поровну.','“Use sector weights”: a sector with share 3 comes up three times as often as one with share 1. Turn it off and the odds are equal again.']},
- {k:'shuffle',panel:true,t:()=>pick(()=>$('shuffleBtn').parentElement),title:['Перемешать и очистить','Shuffle and clear'],text:['«Перемешать» красиво тасует секторы (то же делает кнопка рядом с названием колеса). «Удалить все» очищает колесо целиком.','“Shuffle” reshuffles the sectors with a nice animation (the button next to the wheel name does the same). “Delete all” clears the whole wheel.']},
- {k:'params',panel:true,t:()=>pick('.sidebar .settings-grid'),title:['Длительность и обороты','Duration and turns'],text:['Хотите долгую интригу? Поставьте 30 секунд и 40 оборотов. Колесо замедлится так, что сердце замрёт.','Want a long suspense? Set 30 seconds and 40 turns. The wheel will slow down until your heart skips.']},
- {k:'dir',panel:true,t:()=>pick(()=>$('dirSeg').closest('.field')),title:['Направление','Direction'],text:['По часовой, против или как повезёт: пусть решает случай.','Clockwise, counter-clockwise or at random: let chance decide.']},
- {k:'toggles',panel:true,t:()=>pick(()=>$('removeWinner').closest('div')),title:['Умные переключатели','Smart toggles'],text:['«Удалять выпавший сектор»: победитель выбывает, удобно для очередей и розыгрышей. «Без названий» оставляет на колесе только цвета.','“Remove the winning sector”: the winner drops out, great for queues and raffles. “No sector names” leaves only colours on the wheel.']},
- {k:'sound',panel:true,t:()=>pick(()=>$('soundToggle').closest('section')),title:['Звук и вибрация','Sound and vibration'],text:['Звуки интерфейса, мелодия результата, фоновая музыка, озвучка победителя голосом и вибрация на телефоне: всё включается и выключается здесь.','Interface sounds, the result melody, background music, voice announcement of the winner and phone vibration: all switched here.']},
- {k:'ui',panel:true,t:()=>pick(()=>$('confettiToggle').closest('section')),title:['Интерфейс и язык','Interface and language'],text:['Конфетти при победе и выбор языка. Язык меняется красивой волшебной палочкой.','Confetti on a win and the language choice. The language changes with a pretty magic wand.']},
- {k:'hist',panel:true,t:()=>pick(()=>$('historyCount').closest('section')),title:['История','History'],text:['Все результаты сохраняются сами. При желании историю можно очистить одной кнопкой.','Every result is saved automatically. You can clear the history with one button if you like.']},
- {k:'quick',panel:true,t:()=>pick(()=>$('resetRotationBtn').closest('section')),title:['Быстрые действия','Quick actions'],text:['«Сбросить положение» возвращает колесо в исходную позицию. «Сбросить всё» возвращает заводские настройки (спросим подтверждение).','“Reset position” puts the wheel back to its start. “Reset all” restores factory settings (we ask first).']},
- {k:'closepanel',panel:true,act:true,t:()=>pick('#panelBtn','#dockBtn'),title:['Крутим!','Time to spin!'],text:['Панель мы изучили, теперь её можно закрыть.','We have seen the panel, now you can close it.'],hint:['👉 Закройте панель той же кнопкой.','👉 Close the panel with the same button.'],cond:()=>{try{return sideCollapsed}catch(e){return true}},auto:async()=>{await tap(pick('#panelBtn','#dockBtn'));await sleep(300);try{if(!sideCollapsed)setCollapsed(true)}catch(e){}},done:['Чисто! ✨','Clean! ✨'],after:()=>sleep(800)},
- {k:'spin',panel:false,act:true,pre:async()=>{S.saw=false},t:()=>pick('#spinBtn'),title:['Момент истины','The moment of truth'],text:['Теперь самое вкусное.','Now for the best part.'],hint:['👉 Нажмите «КРУТИТЬ КОЛЕСО» (на компьютере сработает и пробел).','👉 Tap “SPIN THE WHEEL” (on a computer the space bar works too).'],during:['Крутится… держим кулачки 🤞','Spinning… fingers crossed 🤞'],cond:()=>{if(spinningNow())S.saw=true;return S.saw&&!spinningNow()},auto:()=>tap($('spinBtn')),done:['Ну как, красиво? Нам самим тоже нравится 🙃','Pretty, isn’t it? We love it too 🙃'],delay:2800},
- {k:'result',panel:false,t:()=>pick('#resultCard'),title:['Результат','The result'],text:['Победитель остаётся здесь до следующего прокрута. Если включить озвучку, колесо ещё и объявит его вслух.','The winner stays here until the next spin. With voice enabled, the wheel will also announce it out loud.']},
- {k:'below',panel:false,t:()=>pick('.below-grid','#historyList'),title:['Недавнее и статистика','Recent and statistics'],text:['Последние выпадения и статистика колеса считаются сами: кто сколько раз побеждал.','Recent results and wheel statistics are counted for you: who won how many times.']},
- {k:'sector',panel:false,act:true,t:()=>pick('#wheelStage'),title:['Сектор вблизи','A sector up close'],text:['Любой сектор можно открыть прямо на колесе.','Any sector can be opened right on the wheel.'],hint:['👉 Нажмите на любой сектор колеса.','👉 Tap any sector of the wheel.'],cond:()=>{const p=$('sectorPop');return !!p&&!p.hidden},done:['Открылось! 🔎','Opened! 🔎']},
- {k:'secpop',panel:false,pre:async()=>{const p=$('sectorPop');if(p&&p.hidden){await sleep(200)}},post:()=>{try{const p=$('sectorPop');if(p&&!p.hidden)clickEl($('secClose'))}catch(e){}},t:()=>pick('#sectorPop','#wheelStage'),title:['Карточка сектора','The sector card'],text:['Здесь меняют название, долю и цвет, листают соседей стрелками ← → и удаляют лишнее.','Change the name, share and colour here, flip through neighbours with ← → and delete what you do not need.']},
- {k:'theme',panel:'auto',t:hdr('#themeBtn','#themeBtnTop','#themeBtnSide'),title:['Темы оформления','Colour themes'],text:['Одно нажатие, и весь сервис меняет настроение: цвета, фон и ощущения.','One tap and the whole service changes its mood: colours, background and feel.']},
- {k:'music',panel:'auto',t:hdr('#musicBtn','#musicBtnSide'),title:['Музыка','Music'],text:['Тихая фоновая музыка и ползунок громкости. Включается и выключается когда угодно.','Quiet background music with a volume slider. Switch it on or off any time.']},
- {k:'full',panel:'auto',t:hdr('#fullscreenBtn','#fullBtnSide'),title:['Полный экран','Full screen'],text:['Для презентаций и стримов: колесо на весь экран.','For presentations and streams: the wheel across the whole screen.']},
- {k:'lang',panel:'auto',t:hdr('#langBtnTop','#langBtn'),title:['Языки','Languages'],text:['Десять языков, и переключаются они красиво: волшебной палочкой.','Ten languages, and switching is pretty: with a magic wand.']},
- {k:'soon',panel:'auto',t:hdr('#soonBtn'),title:['Скоро…','Coming soon…'],text:['Здесь появляются новые возможности. Заглядывайте: мы готовим кое-что интересное.','New features appear here. Stop by: we are preparing something interesting.']},
- {k:'acc',panel:'auto',t:hdr('#accBtn','#accBtnTop'),title:['Профиль','Your profile'],text:['Аккаунт, облачное хранение колёс, фото, смена почты и пароля. А ещё кнопка «Написать разработчикам»: идеи и вопросы приходят прямо нам в Telegram. Пишите!','Account, cloud storage for your wheels, photo, email and password changes. Plus “Write to the developers”: ideas and questions reach us right in Telegram. Write to us!']},
- {k:'end',panel:false,title:['Вот и всё! 🎉','That is all! 🎉'],text:['Теперь вы знаете про TagunWheel почти всё. Сейчас всё, что вы делали в песочнице, вернётся как было. Знакомство всегда ждёт вас в профиле: проходите, когда захочется.','Now you know almost everything about TagunWheel. Everything you did in the sandbox is about to be put back. The tour is always waiting in your profile: take it whenever you like.'],btn:['Завершить','Finish'],finale:true}
+/* ---------- главы ---------- */
+const CH=[
+ {k:'hi',title:['Знакомство с TagunWheel 🎡','Meet TagunWheel 🎡'],btn:['Поехали!','Let’s go!'],run:async h=>{
+  await h.say(['Привет! Сейчас я сам всё покажу, а вам останется смотреть и наслаждаться 🙂','Hi! I will show you everything myself, and all you have to do is watch and enjoy 🙂'],3200);
+  await h.say(['Нажимайте «Дальше», когда захотите продолжить. А всё, что мы с колесом тут натворим, в конце вернётся как было.','Tap “Next” whenever you are ready. And whatever we do to the wheel here will be put back at the end.'],3200);
+ }},
+ {k:'wheels',title:['Колёса','Wheels'],run:async h=>{
+  const pb=pick('#wheelPickBtn');h.ring(pb);
+  await h.say(['Вверху — название колеса. Нажмём на него…','At the top is the wheel name. Let’s tap it…'],1400);
+  await h.tap(pb);await h.until(()=>{const p=$('wheelPop');return p&&!p.hidden},3000);await h.w(500);
+  h.ring(pick('#wheelPop'));
+  await h.say(['Вот все ваши колёса. Любимые закрепляются булавкой, а в «Идеях» лежат готовые наборы.','All your wheels live here. Pin your favourites, and find ready-made sets in “Ideas”.'],3800);
+  try{closeWheelPop(true)}catch(e){}h.ring(null);await h.w(500);
+  const ab=pick('#wheelAddBtn');h.ring(ab);
+  await h.say(['А это создание нового колеса. Давайте попробуем!','And this creates a new wheel. Let’s try!'],1400);
+  await h.tap(ab);await h.until(()=>{const m=$('modal');return m&&m.classList.contains('open')},3000);await h.w(700);
+  h.ring(pick('#modal .modal-card'));
+  await h.say(['Придумываем название…','Thinking of a name…'],300);
+  await h.type($('modalName'),L(['Куда пойдём ужинать?','Where to have dinner?']),60);
+  await h.w(500);
+  await h.tap($('modalSave'));
+  h.ring(null);
+  await h.say(['Готово! Колесо создано.','Done! The wheel is created.'],300);
+  await h.settled(9000);
+ }},
+ {k:'sectors',title:['Варианты и секторы','Options and sectors'],run:async h=>{
+  await h.say(['Все настройки живут в боковой панели. Открываем…','All settings live in the side panel. Opening it…'],300);
+  await h.panel(true);
+  h.ring(pick('#wheelBoxSec'));
+  await h.say(['Здесь колесо можно переименовать или удалить целиком, и всегда с подтверждением.','Here you can rename the wheel or delete it entirely, always with a confirmation.'],3800);
+  h.ring(pick('#namesAddBox'));
+  await h.say(['Варианты вписываем столбиком: каждый с новой строки.','We type options in a column, one per line.'],300);
+  await h.type($('entryInput'),L(['Пицца\nСуши\nБургеры\nПельмени','Pizza\nSushi\nBurgers\nDumplings']),45);
+  await h.w(500);
+  await h.say(['Добавляем… и смотрим, как сектора вырастают на колесе!','Adding… and watch the sectors grow on the wheel!'],200);
+  await h.tap($('addEntriesBtn'));h.ring(null);
+  await h.settled(12000);
+  h.ring(pick('#wheelStage'));
+  await h.say(['Красиво? У каждого варианта свой цвет.','Pretty, right? Every option gets its own colour.'],3000);
+  h.ring(null);
+ }},
+ {k:'edit',title:['Сектор вблизи','A sector up close'],run:async h=>{
+  await h.panel(false);
+  const n=Math.max(1,nItems());
+  await h.say(['Нажмите на сектор, и он «выпрыгивает» вперёд, а рядом открывается карточка.','Tap a sector and it pops forward, with its card opening next to it.'],300);
+  try{openSector(Math.min(1,n-1))}catch(e){}
+  await h.until(()=>{const p=$('sectorPop');return p&&!p.hidden},3000);await h.w(900);
+  h.ring(pick('#sectorPop'));
+  await h.say(['Здесь меняют название, долю и цвет. Попробуем переименовать…','Change the name, share and colour here. Let’s rename it…'],300);
+  await h.type($('secName'),L(['Суши-бар','Sushi bar']),70);
+  await h.w(400);
+  await h.say(['…и перекрасить!','…and recolour it!'],300);
+  h.setVal($('secColor'),'#ff5c8a');
+  await h.w(2200);
+  h.ring(null);
+  await h.tap($('secClose'));await h.w(900);
+  if(nItems()>2){
+   await h.say(['Лишний сектор можно удалить: подтверждение, и он красиво исчезает.','An extra sector can be deleted: a confirmation, and it fades away nicely.'],300);
+   try{openSector(2)}catch(e){}
+   await h.until(()=>{const p=$('sectorPop');return p&&!p.hidden},3000);await h.w(1200);
+   await h.tap($('secDelete'));
+   await h.until(()=>vis($('ask')),3000);await h.w(1500);
+   await h.tap($('askYes'));
+   await h.settled(9000);
+  }
+ }},
+ {k:'tune',title:['Тонкие настройки','Fine settings'],run:async h=>{
+  await h.panel(true);
+  h.ring(pick('.sidebar .settings-grid'));
+  await h.say(['Длительность и число оборотов. Для показа поставим 6 секунд, чтобы не ждать.','Duration and number of turns. For the demo we set 6 seconds so we do not wait.'],300);
+  h.setVal($('duration'),'6');h.setVal($('turns'),'4');
+  await h.w(2800);
+  h.ring(pick(()=>$('dirSeg').closest('.field')));
+  await h.say(['Направление: по часовой, против или как повезёт.','Direction: clockwise, counter-clockwise or at random.'],3000);
+  h.ring(pick(()=>$('removeWinner').closest('div')));
+  await h.say(['Умные переключатели: вес секторов (кому-то выпадать чаще), удаление победителя, режим «только цвета».','Smart toggles: sector weights (some come up more often), removing the winner, “colours only” mode.'],4800);
+  h.ring(pick(()=>$('soundToggle').closest('section')));
+  await h.say(['Звуки, мелодия результата, музыка, озвучка победителя голосом и вибрация.','Sounds, the result melody, music, a voice announcing the winner and vibration.'],4300);
+  h.ring(pick(()=>$('confettiToggle').closest('section')));
+  await h.say(['Конфетти при победе и язык интерфейса.','Confetti on a win and the interface language.'],3200);
+  h.ring(pick(()=>$('historyCount').closest('section')));
+  await h.say(['История результатов сохраняется сама.','The history of results saves itself.'],3000);
+  h.ring(pick(()=>$('resetRotationBtn').closest('section')));
+  await h.say(['А тут быстрые сбросы, если захочется начать с чистого листа.','And quick resets here, if you want a clean slate.'],3400);
+  await h.panel(false);h.ring(null);
+ }},
+ {k:'spin',title:['Крутим!','Spin!'],run:async h=>{
+  await h.panel(false);
+  const sb=pick('#spinBtn');h.ring(sb);
+  await h.say(['А теперь самое вкусное!','And now the best part!'],1400);
+  await h.tap(sb);h.ring(null);
+  await h.say(['Крутится… держим кулачки 🤞','Spinning… fingers crossed 🤞'],200);
+  await h.until(()=>flag('spinning'),4000);
+  await h.until(()=>!flag('spinning'),40000,150);
+  await h.w(900);
+  h.ring(pick('#resultCard'));
+  await h.say(['Ну как, красиво? Нам самим тоже нравится 🙃','Pretty, isn’t it? We love it too 🙃'],3800);
+  h.ring(null);
+ }},
+ {k:'shuffle',title:['Перемешать','Shuffle'],run:async h=>{
+  const b=pick('#shuffleMain');h.ring(b);
+  await h.say(['Эта кнопка рядом с названием перемешивает секторы.','This button next to the name shuffles the sectors.'],1800);
+  await h.tap(b);h.ring(null);
+  await h.say(['Смотрите, как они перетасовываются!','Watch them reshuffle!'],200);
+  await h.settled(14000);
+ }},
+ {k:'theme',title:['Темы оформления','Colour themes'],run:async h=>{
+  let id0=null;try{id0=CUR_THEME.id}catch(e){}
+  const tb=await h.btn('#themeBtn','#themeBtnTop','#themeBtnSide');h.ring(tb);
+  await h.say(['Одно нажатие, и весь сервис меняет настроение.','One tap and the whole service changes its mood.'],1800);
+  await h.tap(tb);await h.until(()=>{const p=$('themePop');return p&&!p.hidden},3000);await h.w(700);
+  const chips=[...document.querySelectorAll('#themeGrid .tp-chip')];
+  const cur=chips.findIndex(c=>c.dataset.theme===id0),to=chips[(Math.max(cur,0)+3)%chips.length];
+  h.ring(pick('#themePop'));
+  await h.say(['Вот все темы. Выберем другую…','Here are all the themes. Let’s pick another…'],1800);
+  h.ring(to);await h.tap(to);h.ring(null);
+  await h.until(()=>flag('THEME_BUSY'),3000);
+  await h.say(['Вот это магия! ✨','Now that is magic! ✨'],200);
+  await h.until(()=>!flag('THEME_BUSY'),40000,150);await h.w(2200);
+  await h.say(['А теперь вернём всё как было.','Now let us put it back as it was.'],1200);
+  try{const p=$('themePop');if(p&&p.hidden){const b2=await h.btn('#themeBtn','#themeBtnTop','#themeBtnSide');await h.tap(b2);await h.until(()=>{const p=$('themePop');return p&&!p.hidden},3000);await h.w(600)}}catch(e){if(e===DEAD)throw e}
+  const back=document.querySelector('#themeGrid .tp-chip[data-theme="'+id0+'"]');
+  if(back){await h.tap(back);await h.until(()=>flag('THEME_BUSY'),3000);await h.until(()=>!flag('THEME_BUSY'),40000,150);await h.w(1200)}
+ }},
+ {k:'lang',title:['Языки','Languages'],run:async h=>{
+  let l0='ru';try{l0=LANG}catch(e){}
+  const to=l0==='ru'?'en':'ru';
+  const lb=await h.btn('#langBtnTop','#langBtn');h.ring(lb);
+  await h.say(['Десять языков. И переключаются они красиво: волшебной палочкой.','Ten languages. And switching is pretty: with a magic wand.'],2600);
+  await h.tap(lb);await h.until(()=>{const p=$('langPop');return p&&!p.hidden},3000);await h.w(700);
+  h.ring(pick('#langPop'));
+  const it=document.querySelector('#langPop .lang-item[data-lang="'+to+'"]');
+  await h.say(['Выберем другой язык…','Let’s pick another language…'],1500);
+  h.ring(it);await h.tap(it);h.ring(null);
+  await h.until(()=>flag('LANG_BUSY'),4000);
+  await h.say(['Смотрите на палочку!','Watch the wand!'],200);
+  await h.until(()=>!flag('LANG_BUSY'),40000,150);await h.w(1800);
+  await h.say(['Вернём прежний язык.','Switching back to the previous language.'],1200);
+  const lb2=await h.btn('#langBtnTop','#langBtn');
+  try{const p=$('langPop');if(p&&p.hidden){await h.tap(lb2);await h.until(()=>{const p=$('langPop');return p&&!p.hidden},3000);await h.w(600)}}catch(e){if(e===DEAD)throw e}
+  const back=document.querySelector('#langPop .lang-item[data-lang="'+l0+'"]');
+  if(back){await h.tap(back);await h.until(()=>flag('LANG_BUSY'),4000);await h.until(()=>!flag('LANG_BUSY'),40000,150);await h.w(1200)}
+ }},
+ {k:'more',title:['Остальное','The rest'],run:async h=>{
+  await h.panel(false);
+  let b=pick('#musicBtn','#musicBtnSide');if(b){h.ring(b);await h.say(['Тихая фоновая музыка и громкость: включается когда угодно.','Quiet background music and volume: switch it on any time.'],3400)}
+  b=pick('#fullscreenBtn','#fullBtnSide');if(b){h.ring(b);await h.say(['Полный экран для презентаций и стримов.','Full screen for presentations and streams.'],3000)}
+  b=pick('#soonBtn');if(b){h.ring(b);await h.say(['«Скоро»: здесь появляются новые возможности. Заглядывайте!','“Soon”: new features show up here. Stop by!'],3200)}
+  b=pick('#accBtn','#accBtnTop');if(b){h.ring(b);await h.say(['Профиль: аккаунт, облако для ваших колёс и кнопка «Написать разработчикам».','Profile: your account, cloud for your wheels and the “Write to the developers” button.'],3800)}
+  h.ring(null);
+ }},
+ {k:'end',title:['Вот и всё! 🎉','That is all! 🎉'],btn:['Завершить','Finish'],finale:true,run:async h=>{
+  confetti();
+  await h.say(['Теперь вы знаете про TagunWheel почти всё. Сейчас всё, что мы тут делали, вернётся как было.','Now you know almost everything about TagunWheel. All we did here is about to be put back as it was.'],3600);
+  await h.say(['Знакомство всегда ждёт вас в профиле: проходите, когда захочется. Спасибо, что вы с нами 💚','The tour is always waiting in your profile: take it whenever you like. Thank you for being with us 💚'],3600);
+ }}
 ];
-const stepVisible=s=>{if(s.skip&&s.skip())return false;return true};
 
 /* ---------- запуск и завершение ---------- */
-async function start(opt){
+async function start(){
  if(S.on)return;
  hideOffer();
- S.on=true;S.tok++;S.i=-1;
- await idleAll();
+ S.on=true;S.ending=false;S.tok++;S.i=-1;
+ try{S.nl=(typeof LANG==='undefined')?'ru':LANG}catch(e){S.nl='ru'}
+ let n=0;while(busyNow()&&n++<60)await sleep(150);
  build();
  try{S.snap=JSON.stringify(state)}catch(e){S.snap=null}
  S.fz=window.__twFreeze;window.__twFreeze=true;
  try{S.side0=!!sideCollapsed}catch(e){S.side0=true}
- S.rect=null;S.hole=null;
- try{['langPop','themePop','volPop'].forEach(id=>{const p=$(id);if(p&&!p.hidden&&p.classList){p.classList.add('closing')}})}catch(e){}
- try{closeWheelPop(true)}catch(e){}
+ try{S.th0=CUR_THEME.id}catch(e){S.th0=null}
+ S.rect=null;S.hole=null;S.el=null;
+ await closeStuff();
  H.classList.add('tt-on');
- R.classList.remove('sw');R.classList.add('on');
  bt('exit').textContent=L(['Выйти','Exit']);
+ R.classList.add('on');
  requestAnimationFrame(tick);
  go(0);
 }
-async function idleAll(){let n=0;while(busyNow()&&n++<60)await sleep(150)}
 async function end(){
  if(!S.on||S.ending)return;
- S.ending=true;
- const my=++S.tok;
- try{const st=ST[S.i];if(st&&st.post)await st.post()}catch(e){}
- try{closeModal()}catch(e){}
- await idleAll();
+ S.ending=true;S.tok++;
+ try{R.classList.remove('hl')}catch(e){}
+ let n=0;while(busyNow()&&n++<80)await sleep(150);
+ await closeStuff();
+ try{if(S.th0&&CUR_THEME.id!==S.th0){changeTheme(S.th0);await sleep(400);n=0;while(flag('THEME_BUSY')&&n++<200)await sleep(150)}}catch(e){}
+ try{if(typeof LANG!=='undefined'&&LANG!==S.nl){changeLang(S.nl);await sleep(400);n=0;while(flag('LANG_BUSY')&&n++<200)await sleep(150)}}catch(e){}
  try{const o=JSON.parse(S.snap);Object.keys(state).forEach(k=>{delete state[k]});Object.assign(state,o)}catch(e){}
  window.__twFreeze=S.fz;
  try{rotation=rotOf(activeCat())}catch(e){}
  try{render()}catch(e){}
  try{$('resultCaption').textContent='ПОСЛЕДНЕЕ ВЫПАДЕНИЕ';$('resultText').textContent='ОЖИДАЕМ ВЫБОРА…';$('resultMeta').textContent='TAGUNWHEEL · ТВОЁ КОЛЕСО. ТВОИ ПРАВИЛА.'}catch(e){}
  try{if(sideCollapsed!==S.side0)setCollapsed(S.side0)}catch(e){}
- try{const p=$('sectorPop');if(p&&!p.hidden)clickEl($('secClose'))}catch(e){}
- R.classList.remove('on','hl','nt','blk');
- setTimeout(()=>{try{R.remove()}catch(e){}R=null;B=null;HOLE=null;H.classList.remove('tt-on')},500);
+ R.classList.remove('on','hl');
+ const rr=R;setTimeout(()=>{try{rr.remove()}catch(e){}H.classList.remove('tt-on')},520);
+ R=null;CAP=null;RING=null;
  S.on=false;S.ending=false;
- try{mark('1')}catch(e){}
+ mark('1');
+ try{toast(L(['Знакомство всегда ждёт вас в профиле','The tour is always waiting in your profile']))}catch(e){}
 }
 function confetti(){
- if(!R)return;const em=['🎉','✨','🎡','💚','⭐'],n=34;
- for(let i=0;i<n;i++){const s=document.createElement('i');s.className='tt-cf';s.textContent=em[i%em.length];s.style.left=(Math.random()*100)+'vw';s.style.setProperty('--x',((Math.random()-.5)*160)+'px');s.style.setProperty('--r',((Math.random()-.5)*720)+'deg');s.style.setProperty('--d',(2+Math.random()*1.8)+'s');s.style.animationDelay=(Math.random()*.6)+'s';R.appendChild(s);setTimeout(()=>s.remove(),4800)}
+ if(!R)return;const em=['🎉','✨','🎡','💚','⭐'];
+ for(let i=0;i<34;i++){const s=document.createElement('i');s.className='tt-cf';s.textContent=em[i%em.length];s.style.left=(Math.random()*100)+'vw';s.style.setProperty('--x',((Math.random()-.5)*160)+'px');s.style.setProperty('--r',((Math.random()-.5)*720)+'deg');s.style.setProperty('--d',(2+Math.random()*1.8)+'s');s.style.animationDelay=(Math.random()*.6)+'s';R.appendChild(s);setTimeout(()=>s.remove(),4800)}
 }
 
-/* ---------- ход по шагам ---------- */
-function setText(s,state2){
- q('h').textContent=L(s.title);q('p').textContent=L(s.text);
- const hint=q('hint');hint.classList.remove('ok');
- hint.textContent=state2==='done'?('✅ '+L(s.done)):(state2==='during'?L(s.during):(s.act?L(s.hint||''):''));
- if(state2==='done')hint.classList.add('ok');
-}
-function buttons(s,mode){
- const nx=bt('next'),sk=bt('skip'),au=bt('auto');
- nx.style.display=(s.act||mode==='wait')?'none':'';
- sk.style.display=(s.act&&mode!=='done')?'':'none';
- au.style.display=(s.act&&s.auto&&mode!=='done')?'':'none';
- nx.textContent=s.btn?L(s.btn):L(['Дальше','Next']);
- sk.textContent=L(['Пропустить шаг','Skip step']);
- au.textContent=L(['Показать как','Show me how']);
+/* ---------- ход по главам ---------- */
+function header(i){
+ const c=CH[i];
+ q('h').textContent=L(c.title);
+ q('prog').textContent=L(['Глава','Chapter'])+' '+(i+1)+' / '+CH.length;
+ const dots=q('dots');if(dots.childElementCount!==CH.length){dots.innerHTML=CH.map(()=>'<i></i>').join('')}
+ [...dots.children].forEach((d,k)=>{d.className=k<i?'d':(k===i?'c':'')});
 }
 async function go(i){
- const my=++S.tok;
- let prev=ST[S.i];
- if(prev&&prev.post){try{await prev.post()}catch(e){}}
- if(my!==S.tok)return;
- while(i<ST.length&&!stepVisible(ST[i]))i++;
- if(i>=ST.length){end();return}
- S.i=i;const s=ST[i];S.cur=s;S.done=false;S.fh=0;B.classList.remove('cmp');
- R.classList.add('sw');
- R.classList.toggle('blk',!s.act);
- let want=s.panel;
- if(want==='auto'){want=undefined}
- await panel(want);if(my!==S.tok)return;
- if(s.pre){try{await s.pre()}catch(e){}if(my!==S.tok)return}
- let el=null;if(s.t){el=s.t();if(!el&&s.panel==='auto'){await panel(true);if(my!==S.tok)return;el=s.t()}if(el){try{const inSide=el.closest&&el.closest('.sidebar');el.scrollIntoView({block:inSide?'center':'nearest',inline:'nearest',behavior:'smooth'})}catch(e){}await sleep(420);if(my!==S.tok)return;el=s.t()}}
- S.el=el;
- if(el)R.classList.add('hl');else R.classList.remove('hl');
- R.classList.toggle('nt',!el);
- const total=ST.filter(x=>!(x.skip&&x.skip())).length,pos=ST.slice(0,i+1).filter(x=>!(x.skip&&x.skip())).length;
- q('prog').textContent=(L(['Шаг','Step'])+' '+pos+' '+L(['из','of'])+' '+total);
- B.querySelector('.tt-bar i').style.width=Math.round(pos/total*100)+'%';
- setText(s,'');buttons(s,'');
- await sleep(60);R.classList.remove('sw');
- if(s.finale)confetti();
- S.t0=Date.now();
+ if(!S.on||S.ending)return;
+ const tok=++S.tok;
+ if(i>=CH.length){end();return}
+ S.i=i;const c=CH[i];
+ await closeStuff();
+ S.el=null;R.classList.remove('hl');
+ header(i);
+ q('p').textContent='';
+ const nx=bt('next');nx.disabled=true;nx.classList.remove('rdy');nx.textContent=L(['Смотрим…','Watching…']);
+ q('st').textContent='';
+ const h=mkHelpers(tok);
+ try{
+  await c.run(h);
+  if(h.dead())return;
+  nx.disabled=false;nx.classList.add('rdy');nx.textContent=L(c.btn||['Дальше','Next']);
+ }catch(e){
+  if(e===DEAD)return;
+  console.warn('tour',c.k,e);
+  if(S.tok===tok&&S.on){nx.disabled=false;nx.classList.add('rdy');nx.textContent=L(c.btn||['Дальше','Next'])}
+ }
 }
-async function next(){
- if(!S.on||S.busy)return;
- S.busy=true;
- try{const s=S.cur;if(s&&s.finale){await end();return}go(S.i+1)}finally{S.busy=false}
-}
-async function onDone(my){
- const s=S.cur;if(!s||S.done)return;S.done=true;
- setText(s,'done');buttons(s,'done');
- try{if(s.after)await s.after()}catch(e){}
- await sleep(s.delay||1100);
- if(my===S.tok)go(S.i+1);
+function next(){
+ if(!S.on||S.ending)return;
+ const c=CH[S.i];
+ if(c&&c.finale){end();return}
+ go(S.i+1);
 }
 function tick(now){
  if(!S.on||!R)return;
  requestAnimationFrame(tick);
  try{
   if(H.classList.contains('tw-gate-on')){end();return}
-  const s=S.cur;
-  /* прицел */
   let r=null;
   if(S.el&&S.el.isConnected){const b=S.el.getBoundingClientRect();if(b.width>1&&b.height>1){const x0=Math.max(4,b.left-6),y0=Math.max(4,b.top-6),x1=Math.min(innerWidth-4,b.right+6),y1=Math.min(innerHeight-4,b.bottom+6);if(x1>x0&&y1>y0)r={x:x0,y:y0,w:x1-x0,h:y1-y0}}}
   S.rect=r;
-  if(r){if(!S.hole)S.hole={x:r.x+r.w/2,y:r.y+r.h/2,w:0,h:0};const h=S.hole,k=.24;h.x+=(r.x-h.x)*k;h.y+=(r.y-h.y)*k;h.w+=(r.w-h.w)*k;h.h+=(r.h-h.h)*k;
-   HOLE.style.left=h.x.toFixed(1)+'px';HOLE.style.top=h.y.toFixed(1)+'px';HOLE.style.width=Math.max(0,h.w).toFixed(1)+'px';HOLE.style.height=Math.max(0,h.h).toFixed(1)+'px'}
+  if(r){if(!S.hole)S.hole={x:r.x+r.w/2,y:r.y+r.h/2,w:0,h:0};const o=S.hole,k=.26;o.x+=(r.x-o.x)*k;o.y+=(r.y-o.y)*k;o.w+=(r.w-o.w)*k;o.h+=(r.h-o.h)*k;
+   RING.style.left=o.x.toFixed(1)+'px';RING.style.top=o.y.toFixed(1)+'px';RING.style.width=Math.max(0,o.w).toFixed(1)+'px';RING.style.height=Math.max(0,o.h).toFixed(1)+'px'}
   else S.hole=null;
-  /* карточка */
-  const vv=window.visualViewport,vw=innerWidth,vh=vv?vv.height:innerHeight,bw=B.offsetWidth,bh=B.offsetHeight;
-  let x,y;
-  if(!B.classList.contains('cmp')&&bh>(S.fh||0))S.fh=bh;
-  if(r&&s&&s.act){const gp=14,nd=(S.fh||bh)+6,bl=vh-(r.y+r.h)-gp,ab=r.y-gp;const want=!(bl>=nd||ab>=nd);if(want!==B.classList.contains('cmp'))B.classList.toggle('cmp',want)}else if(B.classList.contains('cmp'))B.classList.remove('cmp');
-  if(!r){x=(vw-bw)/2;y=(vh-bh)/2}
-  else{const gap=14,below=vh-(r.y+r.h)-gap,above=r.y-gap;
-   x=r.x+r.w/2-bw/2;
-   if(below>=bh+6)y=r.y+r.h+gap;else if(above>=bh+6)y=r.y-gap-bh;
-   else{ y=(below>=above)?vh-bh-10:10 }}
-  x=Math.max(10,Math.min(vw-bw-10,x));y=Math.max(10,Math.min(vh-bh-10,y));
-  const px=parseFloat(B.style.left)||0,py=parseFloat(B.style.top)||0;
-  if(Math.abs(px-x)>.8)B.style.left=x.toFixed(1)+'px';
-  if(Math.abs(py-y)>.8)B.style.top=y.toFixed(1)+'px';
-  /* ожидание действия */
-  if(s&&s.act&&!S.done&&!R.classList.contains('sw')&&now-S.last>140){
-   S.last=now;
-   let ok=false;try{ok=!!s.cond()}catch(e){}
-   if(ok)onDone(S.tok);
-   else if(s.during&&spinningNow()){const hnt=q('hint');const t2=L(s.during);if(hnt.textContent!==t2){hnt.textContent=t2}}
-  }
+  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,ch=CAP.offsetHeight;
+  const pr=getComputedStyle(PROBE),st=parseFloat(pr.paddingTop)||0,sb=parseFloat(pr.paddingBottom)||0;
+  if(r){const cy=r.y+r.h/2;if(cy>vh*.52)S.top=true;else if(cy<vh*.4)S.top=false}
+  const y=S.top?Math.max(10,st+8):Math.max(10,vh-ch-Math.max(10,sb+6));
+  const py=parseFloat(CAP.style.top)||0;if(Math.abs(py-y)>.8)CAP.style.top=y.toFixed(1)+'px';
  }catch(e){}
 }
 
 /* ---------- кнопки ---------- */
 function act(a){
- if(a==='offYes'){mark('1');hideOffer(()=>start('offer'));return}
+ if(a==='offYes'){mark('1');hideOffer(()=>start());return}
  if(a==='offNo'){mark('1');declined();return}
  if(a==='offOk'){hideOffer();return}
  if(!S.on)return;
  if(a==='next')next();
- else if(a==='skip'){if(S.cur&&S.cur.act)go(S.i+1)}
- else if(a==='auto'){const s=S.cur;if(s&&s.auto&&!S.autoRun){S.autoRun=true;bt('auto').style.opacity='.4';Promise.resolve().then(()=>s.auto()).catch(()=>{}).then(()=>{S.autoRun=false;if(R)bt('auto').style.opacity=''})}}
  else if(a==='exit')end();
 }
 window.addEventListener('click',e=>{
@@ -11413,9 +11498,8 @@ window.addEventListener('click',e=>{
  if((R&&R.contains(tg))||(offerEl&&offerEl.contains(tg)))e.stopPropagation();
 },true));
 addEventListener('keydown',e=>{if(S.on&&e.key==='Escape'){e.stopPropagation();e.preventDefault();end()}},true);
-
-{const tb=$('taTour');if(tb)tb.addEventListener('click',()=>{try{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}catch(e){}setTimeout(()=>start('profile'),800)})}
-window.TWTour={start:()=>start('manual'),end,state:S,steps:ST,offer:()=>{try{localStorage.removeItem(LS)}catch(e){}showOffer()},reset:()=>{try{localStorage.removeItem(LS)}catch(e){}}};
+{const tb=$('taTour');if(tb)tb.addEventListener('click',()=>{try{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))}catch(e){}setTimeout(()=>start(),800)})}
+window.TWTour={start:()=>start(),end,state:S,chapters:CH,offer:()=>{try{localStorage.removeItem(LS)}catch(e){}showOffer()},reset:()=>{try{localStorage.removeItem(LS)}catch(e){}}};
 if(/[?#&]tour\b/.test(location.href)){try{localStorage.removeItem(LS)}catch(e){}}
 poll();
 })();
