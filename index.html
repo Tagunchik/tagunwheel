@@ -16,6 +16,8 @@
     [21]–[31]  дополнения: заглушка музыки, смена имени, правка сектора, переводы, вход
     [32]–[33]  знакомство с TagunWheel (интерактивный тур)
 
+  Слои наложения (z-index) собраны в одну шкалу в блоке <style id="twLayers"> (переменные --z-*).
+
   Форматирование (отступы, переносы строк) наведено автоматически: логика кода не менялась,
   синтаксические деревья скриптов до и после совпадают.
 -->
@@ -345,6 +347,36 @@ try {
 <meta name="format-detection" content="telephone=no">
 <meta name="google" content="notranslate">
 <meta name="google-translate-customization" content="none">
+<!-- СЛОИ НАЛОЖЕНИЯ (z-index): единая шкала снизу вверх.
+     Новое окно ставьте по смыслу в эту шкалу, а не «ещё выше» по всему файлу.
+     Порядок слоёв здесь точно такой же, как был раньше: меняются только числа, не очерёдность. -->
+<style id="twLayers">
+:root {
+  --z-row-editor:        3000; /* компактное окно правки сектора */
+  --z-desktop-close:     9500; /* кнопка закрытия ПК-программы */
+  --z-theme-old:         9990; /* «старый вид» при смене темы */
+  --z-scroll-lock:       9998; /* блокировка прокрутки */
+  --z-theme-wand:        9999; /* палочка смены темы */
+  --z-theme-card:       10000; /* карточка смены темы */
+  --z-lang-fx:          10010; /* эффект смены языка */
+  --z-wand:             10011; /* палочка эффектов */
+  --z-theme-card-top:   10020; /* карточка темы поверх всего этого */
+  --z-gate:             20000; /* экран-заставка входа */
+  --z-scrollbar:        20010; /* своя полоса прокрутки */
+  --z-scroll-line:      20020; /* линия-индикатор прокрутки */
+  --z-scroll-dot:       20030; /* точка-индикатор прокрутки */
+  --z-hud:              20040; /* индикатор прокрутки и счётчик кадров */
+  --z-tour-offer:       20050; /* предложение пройти знакомство */
+  --z-gate-canvas:      20060; /* анимация заставки */
+  --z-popover:          20070; /* карточка профиля и всплывающие сообщения */
+  --z-auth:             20080; /* экран входа и эффект смены имени */
+  --z-lang-wand:        20090; /* палочка смены языка */
+  --z-dialog:           20100; /* диалоги: выбор, подтверждение, меню колеса */
+  --z-crop:             20110; /* окно обрезки аватарки */
+  --z-fx-lock:          20120; /* блок ввода на время эффектов */
+  --z-top:              20130; /* самый верх: подсказка поворота экрана и знакомство */
+}
+</style>
 <!-- [6] Стили предварительной темы (тёмный фон до применения темы) -->
 <style id="preTheme">
 html {
@@ -444,7 +476,7 @@ html.theme-pending *::after {
   width: 64px;
   height: 64px;
   margin: -32px 0 0 -32px;
-  z-index: 2147483000;
+  z-index: var(--z-hud);
   pointer-events: none;
   opacity: 0;
   transform: scale(.4);
@@ -615,7 +647,7 @@ html.theme-pending *::after {
   width: 18px;
   height: 18px;
   margin: -9px 0 0 -9px;
-  z-index: 2147482999;
+  z-index: var(--z-scroll-dot);
   pointer-events: none;
   opacity: 0;
   border-radius: 50%;
@@ -648,7 +680,7 @@ html.theme-pending *::after {
   height: 0;
   border-top: 2px dashed rgb(var(--c-a9ec5d) / 0.550);
   transform-origin: 0 0;
-  z-index: 2147482998;
+  z-index: var(--z-scroll-line);
   pointer-events: none;
   opacity: 0;
   transition: opacity .15s;
@@ -1315,7 +1347,7 @@ body.nonames #sectorPop .f-name {
   inset: 0;
   width: calc(100 * var(--u-vw));
   height: calc(100 * var(--u-vh));
-  z-index: 10010;
+  z-index: var(--z-lang-fx);
   pointer-events: auto;
   touch-action: none;
   cursor: inherit;
@@ -4020,7 +4052,7 @@ input[type=range]:focus:not(:focus-visible) {
 .theme-old {
   position: fixed;
   inset: 0;
-  z-index: 9990;
+  z-index: var(--z-theme-old);
   overflow: hidden;
   pointer-events: none;
   will-change: transform;
@@ -4048,7 +4080,7 @@ input[type=range]:focus:not(:focus-visible) {
   bottom: 0;
   left: 0;
   width: 0;
-  z-index: 9999;
+  z-index: var(--z-theme-wand);
   pointer-events: none;
   will-change: transform;
 }
@@ -4357,7 +4389,7 @@ input[type=color]::-moz-color-swatch {
 
 .theme-card {
   position: fixed;
-  z-index: 10000;
+  z-index: var(--z-theme-card);
   left: 50%;
   top: 50%;
   width: min(calc(92 * var(--u-vw)),520px);
@@ -5286,7 +5318,7 @@ img {
 .scroll-lock {
   position: fixed;
   inset: 0;
-  z-index: 9998;
+  z-index: var(--z-scroll-lock);
   background: transparent;
   touch-action: none;
   overscroll-behavior: none;
@@ -5658,7 +5690,7 @@ html.is-desktop #dtClose {
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 9500;
+  z-index: var(--z-desktop-close);
   width: 40px;
   height: 26px;
   padding: 0;
@@ -5729,7 +5761,7 @@ html.dt-boot #dtClose {
 }
 
 .theme-card {
-  z-index: 10020!important;
+  z-index: var(--z-theme-card-top)!important;
 }
 
 .theme-card.out {
@@ -5755,7 +5787,7 @@ html.tw-sb-on ::-webkit-scrollbar {
 
 .tw-sb {
   position: fixed;
-  z-index: 2147482000;
+  z-index: var(--z-scrollbar);
   width: 12px;
   pointer-events: auto;
   opacity: 0;
@@ -5833,7 +5865,7 @@ html.tw-as * {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 10011;
+  z-index: var(--z-wand);
   pointer-events: none;
   will-change: transform;
   contain: layout style;
@@ -9191,7 +9223,7 @@ try {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 2147483600;
+  z-index: var(--z-auth);
   background: rgb(var(--c-070c09));
   color: rgb(var(--c-f1f8ed));
   overflow: hidden;
@@ -10104,7 +10136,7 @@ header .header-actions>#accBtn .acc-av {
 #twChoice {
   position: fixed;
   inset: 0;
-  z-index: 2147483640;
+  z-index: var(--z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10189,7 +10221,7 @@ header .header-actions>#accBtn .acc-av {
 #twConfirm {
   position: fixed;
   inset: 0;
-  z-index: 2147483640;
+  z-index: var(--z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10469,7 +10501,7 @@ html.tw-arrive #twAuth .au-wl-emb {
 #twCrop {
   position: fixed;
   inset: 0;
-  z-index: 2147483641;
+  z-index: var(--z-crop);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10616,7 +10648,7 @@ html.tw-arrive #twAuth .au-wl-emb {
 
 #twAcc {
   position: fixed;
-  z-index: 2147483300;
+  z-index: var(--z-popover);
   width: min(330px,calc(100vw - 24px));
   max-height: calc(100vh - 20px);
   overflow-y: auto;
@@ -11446,7 +11478,7 @@ body {
 #twWheelMenu {
   position: fixed;
   inset: 0;
-  z-index: 2147483640;
+  z-index: var(--z-dialog);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11920,7 +11952,7 @@ html.tw-tg #fullBtnSide {
 #twFxLock {
   position: fixed;
   inset: 0;
-  z-index: 2147483646;
+  z-index: var(--z-fx-lock);
   display: none;
   background: transparent;
   touch-action: none;
@@ -12203,7 +12235,7 @@ body.shuffling #wheelCanvas {
 #twRot {
   position: fixed;
   inset: 0;
-  z-index: 2147483647;
+  z-index: var(--z-top);
   display: none;
   align-items: center;
   justify-content: center;
@@ -12300,7 +12332,7 @@ body.shuffling #wheelCanvas {
 
 #twRowEd {
   position: fixed;
-  z-index: 3000;
+  z-index: var(--z-row-editor);
   width: min(320px,calc(100vw - 20px));
   box-sizing: border-box;
   padding: 12px;
@@ -13241,7 +13273,7 @@ try {
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.87</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.88</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -15175,7 +15207,6 @@ function langFromTop(c) {
  * ==================================================================== */
 const MX_ALL = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789012345678901234567890123456789#$%&*+=<>?!@/\\|{}[]:;~^_-()' + 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯабвгдежзиклмнопрстуфхцчшщэюя' + 'ΑΒΓΔΕΖΗΘΛΜΞΠΣΦΨΩαβγδεζηθλμξπσφψω' + 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ' + 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん' + 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン' + '日月火水木金土語言本一二三四五六七八九十百千万人大小中上下東西南北光電神龍夢愛力道心空風雲花山川海星魔法円世界' + '的是不了在有我他这中大来上国个到说们为子和你地出道也时年得就那要下以生会自着去之过家学对可她里后小么心多天而能好都然没日于起还发成事只作当想看文无开手十用主行方又如前所本见经头面公同三已老从动两长知民样现分将外但身些与高意进把法此实回二理美点月明其种声全工已话儿者向情部正名定女问力机给等几很业最间新什打便位因重被走电四第门相次东政海口使教西再平真听世气信北少关并内加化由却代军产入先山无' + '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후기니디리미비시이지치키티피히한글언어' + 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي' + 'אבגדהוזחטיכלמנסעפצקרשת' + 'กขคงจฉชซฎดตทนบปผฝพฟภมยรลวศษสหอฮ' + 'अआइईउऊएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह' + '∑∂∆∞≈≠±√∫←↑→↓⇄⇅⌘⌥⏎▲▼◆●◎★☆♪♫♯♭§¶©®™€£¥¢°µ¿¡«»‹›•·…†‡']
 const MX_GLYPHS = [...'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghkmnrstuxyz$#%&*+=<>日月火水木金土語言本一二三四五六한글언어АБВГДЖЗИЛПФЦЩЭЮЯабвгджзилпфцщэюяαβγδλμπσφψωäöüßçéèàñ¿¡ôêîûœæøåشعبيةلمنهوركتسصقفدذظغ0123456789'];
-const mxg = () => MX_GLYPHS[Math.random() * MX_GLYPHS.length | 0];
 function mxRGB() {
   let v = getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#a9ec5d';
   try {
@@ -17903,7 +17934,6 @@ function changeTheme(id) {
 /* ====================================================================
  *  Палитра секторов и случайные цвета
  * ==================================================================== */
-const EASE_K = 2.35;
 const PALETTE = THEMES[0].palette.slice();
 const _labC = new Map();
 function _lab(hex) {
@@ -18669,8 +18699,7 @@ if (IN_TG) {
 /* ====================================================================
  *  Версия, настройки по умолчанию и состояние приложения (state)
  * ==================================================================== */
-const BUILD = '0.47.87';
-const reduceMotion = false;
+const BUILD = '0.47.88';
 function paintBuild() {
   const el = $('buildTag');
   if (el) el.textContent = tf('TAGUNWHEEL · сборка {0}', BUILD)
@@ -18885,11 +18914,6 @@ function wheelLimit() {
   return false
 }
 
-function defaultItems() {
-  const cs = randColors(6);
-  return [1, 2, 3, 4, 5, 6].map(i => tf('Вариант {0}', i)).map((name, i) => ({ id: uid(), name, weight: 1, color:
-      cs[i] }))
-}
 
 function load() {
   try {
@@ -22916,16 +22940,7 @@ document.addEventListener('keydown', e => {
 /* ====================================================================
  *  Фоновая музыка
  * ==================================================================== */
-let musicGain = null, musicTimer = 0, musicStep = 0, nextNoteAt = 0, musicLive = false, padNodes = [];
-const MUSIC_STEP = 60 / 63;
-const MUSIC_BPM = 63;
-const JAZZ = [
-{ bass: 130.81, chord: [261.63, 329.63, 392.00, 493.88], lead: [523.25, 493.88, 440.00] },
-{ bass: 110.00, chord: [220.00, 261.63, 329.63, 392.00], lead: [440.00, 392.00, 349.23] },
-{ bass: 146.83, chord: [293.66, 349.23, 440.00, 523.25], lead: [587.33, 523.25, 440.00] },
-{ bass: 98.00, chord: [196.00, 246.94, 293.66, 349.23], lead: [392.00, 349.23, 293.66] }
-
-];
+let musicLive = false;
 function musicContext() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
@@ -22967,7 +22982,7 @@ function musicVol() {
   return Math.max(0, Math.min(1, (state.settings.musicVol == null ? 34 : state.settings.musicVol) / 100))
 }
 
-let _mBuf = null, _mSrc = null, _mGain = null, _mLoading = false, _mElem = false;
+let _mSrc = null, _mGain = null;
 const MUSIC_K = 1.45;
 let _hushOn = false, _hushT = 0;
 function musicSetLevel(v) {
@@ -27025,7 +27040,6 @@ canvas.addEventListener('contextmenu', e => {
 });
 let hover = -1, lastHoverAt = 0;
 const multi = new Set();
-let flying = null;
 canvas.addEventListener('pointermove', e => {
   if (spinning || e.pointerType === 'touch') return;
   const i = sectorAtEvent(e);
@@ -31819,7 +31833,7 @@ function dtExit() {
   ov.style.clipPath = 'inset(0 0 100% 0)';
   document.body.appendChild(ov);
   const X = dtMkCanvas(), { cv, ctx, W, H, mid, light, rgba, fs, cw, gi, putG, streams } = X;
-  if (window.__gateEl) cv.style.zIndex = '2147483200';
+  if (window.__gateEl) cv.style.zIndex = 'var(--z-gate-canvas)';
   let snd = null;
   try {
     snd = mxSound()
@@ -32040,7 +32054,7 @@ function dtGate() {
       const st = document.createElement('style');
       st.id = 'twGateCss';
       st.textContent = `
-#twGate{position:fixed;inset:0;z-index:2147480000;display:grid;place-items:center;overflow:hidden;color:rgb(var(--c-d9ff91));background:radial-gradient(ellipse at 50% 42%,rgb(var(--c-0b130e)) 0,rgb(var(--c-080d0a)) 58%,#020403 100%);opacity:0;animation:tgIn 1.5s cubic-bezier(.4,0,.2,1) forwards;-webkit-user-select:none;user-select:none;touch-action:none;--p:0;font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,Arial,sans-serif}
+#twGate{position:fixed;inset:0;z-index:var(--z-gate);display:grid;place-items:center;overflow:hidden;color:rgb(var(--c-d9ff91));background:radial-gradient(ellipse at 50% 42%,rgb(var(--c-0b130e)) 0,rgb(var(--c-080d0a)) 58%,#020403 100%);opacity:0;animation:tgIn 1.5s cubic-bezier(.4,0,.2,1) forwards;-webkit-user-select:none;user-select:none;touch-action:none;--p:0;font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,Arial,sans-serif}
 #twGate *{box-sizing:border-box}
 #twGate .tg-rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
 #twGate::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(0,0,0,.62) 100%)}
@@ -32667,7 +32681,7 @@ function twAuthReveal() {
       w.className = 'tw-wand wy';
       w.style.setProperty('--wm', R + ',' + G + ',' + B);
       w.style.setProperty('--wl', L.join(','));
-      w.style.zIndex = '2147483601';
+      w.style.zIndex = 'var(--z-lang-wand)';
       w.style.visibility = 'visible';
       document.body.appendChild(w);
       g.style.clipPath = 'inset(0 0 100% 0)';
@@ -32748,7 +32762,7 @@ function twAuthCover() {
     w.className = 'tw-wand wy';
     w.style.setProperty('--wm', R + ',' + G + ',' + B);
     w.style.setProperty('--wl', L.join(','));
-    w.style.zIndex = '2147483601';
+    w.style.zIndex = 'var(--z-lang-wand)';
     w.style.visibility = 'visible';
     document.body.appendChild(w);
     g.style.clipPath = 'inset(0 0 100% 0)';
@@ -33333,7 +33347,7 @@ try {
     on = true;
     hud = document.createElement('div');
     hud.id = 'perfHud';
-    hud.style.cssText = 'position:fixed;left:8px;top:8px;z-index:2147483000;background:#000d;color:#b6ff6a;font:11px/1.4 ui-monospace,Consolas,monospace;padding:8px 10px;border:1px solid #a9ec5d88;border-radius:10px;max-width:290px;white-space:pre-wrap;pointer-events:auto;backdrop-filter:none';
+    hud.style.cssText = 'position:fixed;left:8px;top:8px;z-index:var(--z-hud);background:#000d;color:#b6ff6a;font:11px/1.4 ui-monospace,Consolas,monospace;padding:8px 10px;border:1px solid #a9ec5d88;border-radius:10px;max-width:290px;white-space:pre-wrap;pointer-events:auto;backdrop-filter:none';
     const tx = document.createElement('div');
     hud.appendChild(tx);
     const b = document.createElement('button');
@@ -35791,7 +35805,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         });
         var _nf = null;
         try {
-          _nf = twNameFxBegin(n, [{ sel: '#taName', z: 2147483600 }])
+          _nf = twNameFxBegin(n, [{ sel: '#taName', z: 'var(--z-auth)' }])
         } catch (e) {
           _nf = null
         }
@@ -37518,7 +37532,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       }
       var _nf = null;
       try {
-        var _sp = [{ sel: '.wp-item[data-id="' + cat.id + '"] .wp-n', z: 2147483600 }];
+        var _sp = [{ sel: '.wp-item[data-id="' + cat.id + '"] .wp-n', z: 'var(--z-auth)' }];
         if (cat.id === state.active) _sp.unshift({ sel: '.wheel-head-btn .wheel-name' });
         _nf = twNameFxBegin(n, _sp)
       } catch (e) {
@@ -38956,7 +38970,7 @@ window.twPwFx = function(inp, show) {
 #twTour {
   position: fixed;
   inset: 0;
-  z-index: 2147483647;
+  z-index: var(--z-top);
   pointer-events: none;
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
@@ -39215,7 +39229,7 @@ html.tt-done #taTour {
 }
 
 html.tt-on #toast {
-  z-index: 2147483300;
+  z-index: var(--z-popover);
 }
 
 #twTour.q .tt-cap {
@@ -39364,7 +39378,7 @@ html.tt-on #toast {
 }
 
 #twTourOffer {
-  z-index: 2147483100;
+  z-index: var(--z-tour-offer);
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -40712,7 +40726,7 @@ html.tt-on #toast {
         await new Promise(res => au.cardTop(res));
         let nf = null;
         try {
-          nf = twNameFxBegin(to, [{ sel: '#taName', z: 2147483600 }])
+          nf = twNameFxBegin(to, [{ sel: '#taName', z: 'var(--z-auth)' }])
         } catch (e) {}
         $('taName').textContent = to;
         if (nf) {
