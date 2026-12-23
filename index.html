@@ -2465,7 +2465,7 @@ html.tw-out #twAuth .au-emb img{transition:none}
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.85</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.86</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -3973,7 +3973,7 @@ if(IN_TG){
  if(window.Telegram&&Telegram.WebApp)go();
  else{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js?65';s.onload=go;s.onerror=()=>{};document.head.appendChild(s)}
 }
-const BUILD='0.47.85';
+const BUILD='0.47.86';
 const reduceMotion=false;
 function paintBuild(){const el=$('buildTag');if(el)el.textContent=tf('TAGUNWHEEL · сборка {0}',BUILD)}
 function defaultSettings(){return{duration:10,turns:10,removeWinner:false,sound:true,confetti:true,weighted:true,finaleOn:true,music:false,musicVol:34,haptics:true,hapLevel:1,theme:'lime',finale:'jackpot',direction:'cw',noNames:false}}
@@ -9998,7 +9998,7 @@ function bindAcc(){
  $('taNameOk').addEventListener('click',async function(){
   var n=$('taNameIn').value.trim();
   if(!NAMERE.test(n)){say('Введите имя — любое, до 24 символов.');return}
-  try{var _nf=null;try{_nf=twNameFxBegin(n,[{sel:'#taName',z:2147483600}])}catch(e){_nf=null}await S.m.auth.updateProfile(S.user,{displayName:n});renderAcc();closePanel();if(_nf){try{twNameFxArm(_nf,typeof mxKbDone==='function'?mxKbDone():null)}catch(e){}}say('Имя обновлено');push(true)}catch(e){say(errText(e))}
+  try{await new Promise(function(r){cardTop(r)});var _nf=null;try{_nf=twNameFxBegin(n,[{sel:'#taName',z:2147483600}])}catch(e){_nf=null}await S.m.auth.updateProfile(S.user,{displayName:n});renderAcc();closePanel();if(_nf){try{twNameFxArm(_nf,typeof mxKbDone==='function'?mxKbDone():null)}catch(e){}}say('Имя обновлено');push(true)}catch(e){say(errText(e))}
  });
  $('taNameIn').addEventListener('keydown',function(e){if(e.key==='Enter')$('taNameOk').click()});
  $('taMailGo').addEventListener('click',async function(){
@@ -10258,7 +10258,16 @@ function fxLock(on){
  L.style.display=on?'block':'none';
  if(on)S.lkT=setTimeout(function(){fxLock(false)},14000);
 }
-function fxAvatar(mode,url,swap,done){
+/* перед анимацией имени и аватарки карточка уезжает в самый верх: аватар виден целиком, а не обрезан прокруткой */
+function cardTop(cb){
+ var need=false;try{need=menu.scrollTop>2||!!AP.m}catch(e){}
+ if(!need){if(cb)cb();return}
+ try{closePanel()}catch(e){}
+ try{menu.scrollTo({top:0,behavior:'smooth'})}catch(e){try{menu.scrollTop=0}catch(_){}}
+ setTimeout(function(){try{menu.scrollTop=0}catch(e){}if(cb)cb()},480);
+}
+function fxAvatar(mode,url,swap,done){cardTop(function(){fxAvatar0(mode,url,swap,done)})}
+function fxAvatar0(mode,url,swap,done){
  var box=document.querySelector('#twAcc .ta-avbox'),av=$('taAv');
  var fin=function(){av.style.transition='opacity .3s';av.style.opacity='';setTimeout(function(){av.style.transition=''},360);if(done)done()};
  if(!box||!av||RM||!url||!menu.classList.contains('show')){fxLock(false);if(swap)swap();return}
@@ -10586,7 +10595,7 @@ if(html.classList.contains('tw-arrive')){
 if(!navigator.onLine&&ls(HINT)!=='1')netBanner(true,'Нет интернета. Для входа нужна сеть.');
 try{if(typeof LANG!=='undefined'&&LANG!=='ru'&&typeof i18nAll==='function')i18nAll()}catch(e){}
 boot();
-window.__twAuth={S:S,show:showGate,CR:CR,setZoom:setZoom,cropDraw:cropDraw,getAvo:getAvo,
+window.__twAuth={S:S,show:showGate,CR:CR,setZoom:setZoom,cropDraw:cropDraw,getAvo:getAvo,cardTop:cardTop,
  /* показ анимации аватарки для знакомства: ничего не сохраняется, настоящая картинка возвращается */
  demoAv:function(d,cb){var old=AVMEM||ls(AV);window.__twAuth._av0=okAv(old)?old:null;var swapIn=function(){AVMEM=d;renderAcc()};fxLock(true);
   if(okAv(old)&&menu.classList.contains('show')){fxAvatar('out',avUrl(old),function(){var a=$('taAv');a.style.transition='none';a.style.opacity='0'},function(){fxLock(true);fxAvatar('in',d,swapIn,cb)})}else fxAvatar('in',d,swapIn,cb)},
@@ -11359,7 +11368,7 @@ const CH=[
   h.ring($('taName'));
   await h.say(['Начнём с имени. Смотрите на него!','Let’s start with the name. Watch it!'],1200);
   const orig=$('taName').textContent,test=L(['Нео 🐬','Neo 🐬']);
-  const nameFx=async to=>{await openAccCard();let nf=null;try{nf=twNameFxBegin(to,[{sel:'#taName',z:2147483600}])}catch(e){}$('taName').textContent=to;if(nf){try{twNameFxArm(nf,Promise.resolve())}catch(e){}}await h.w(4800)};
+  const nameFx=async to=>{await openAccCard();await new Promise(res=>au.cardTop(res));let nf=null;try{nf=twNameFxBegin(to,[{sel:'#taName',z:2147483600}])}catch(e){}$('taName').textContent=to;if(nf){try{twNameFxArm(nf,Promise.resolve())}catch(e){}}await h.w(4800)};
   await h.act(async()=>{await nameFx(test)});
   h.ring($('taName'));
   await h.say(['Вот так имя превращается в другое: буква за буквой, как в матрице!','That is how a name turns into another: letter by letter, like in the Matrix!']);
