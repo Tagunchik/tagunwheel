@@ -8940,7 +8940,6 @@ html.tw-pre #twAuth * {
 #twAuth .au-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(60px);
   opacity: .5;
   will-change: transform;
 }
@@ -9010,11 +9009,9 @@ html.tw-pre #twAuth * {
   position: relative;
   padding: 30px 28px 24px;
   border-radius: 30px;
-  background: linear-gradient(180deg,rgb(var(--c-18261c) / .78),rgb(var(--c-0e1811) / .82));
+  background: linear-gradient(180deg,rgb(var(--c-18261c) / .9),rgb(var(--c-0e1811) / .93));
   border: 1px solid rgb(var(--c-a9ec5d) / .22);
   box-shadow: 0 30px 80px -20px #000d,0 0 0 1px rgba(255,255,255,.03) inset,0 1px 0 rgba(255,255,255,.07) inset,0 0 70px -24px rgb(var(--c-a9ec5d) / .35);
-  -webkit-backdrop-filter: blur(22px) saturate(1.3);
-  backdrop-filter: blur(22px) saturate(1.3);
   animation: auIn .8s cubic-bezier(.2,.9,.22,1) both;
   transition: opacity .45s,transform .55s cubic-bezier(.2,.9,.22,1),filter .45s;
 }
@@ -10784,9 +10781,7 @@ html.tw-arrive #twAuth .au-wl-emb {
   margin: 0;
   border-radius: 99px;
   border: 1px solid rgb(var(--c-a9ec5d) / .3);
-  background: rgb(var(--c-0e1811) / .72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgb(var(--c-0e1811) / .86);
   color: rgb(var(--c-e4f5d0));
   font: 800 12px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;
   letter-spacing: .06em;
@@ -12999,7 +12994,7 @@ try {
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.94</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.98</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -16787,6 +16782,9 @@ function applyTheme(id, init) {
   });
   root.style.setProperty('--lh', (th.h == null ? 0 : th.h - 92) + 'deg');
   root.style.setProperty('--ls', th.h == null ? 1 : (th.id === 'graphite' ? .14 : Math.max(.55, th.sm + .12)));
+  try {
+    if (TW.cometRefresh) requestAnimationFrame(() => requestAnimationFrame(TW.cometRefresh))
+  } catch (e) { TW.swallow(e, '05-themes') }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', T('#0a100c'));
   FAV_LINKS.forEach(([l, href]) => {
@@ -18464,7 +18462,7 @@ if (IN_TG) {
 /* ====================================================================
  *  Версия, настройки по умолчанию и состояние приложения (state)
  * ==================================================================== */
-const BUILD = '0.47.94';
+const BUILD = '0.47.98';
 function paintBuild() {
   const el = $('buildTag');
   if (el) el.textContent = tf('TAGUNWHEEL · сборка {0}', BUILD)
@@ -29666,17 +29664,26 @@ addEventListener('keydown', e => {
   /* смена колеса идёт под завесой: пока html.theme-busy / body.wheelswap, держим размер актуальным, а на выходе пересчитываем сразу */
   let bT = 0;
   const busyNow = () => document.documentElement.classList.contains('theme-busy') || document.body.classList.contains('wheelswap');
+  /* под завесой пересчитываем название только если изменились текст или ширины (раньше каждые 120 мс шёл полный пересчёт с десятками принудительных раскладок, и смена темы лагала) */
+  let bSig = '';
   const bTick = () => {
     bT = 0;
     if (busyNow()) {
-      fit(true);
-      bT = setTimeout(bTick, 120)
+      const s = nm.textContent + '|' + innerWidth + '|' + sig();
+      if (s !== bSig) {
+        bSig = s;
+        fit(true)
+      }
+      bT = setTimeout(bTick, 200)
     }
   };
   try {
     const mo = new MutationObserver(() => {
       if (busyNow()) {
-        if (!bT) bT = setTimeout(bTick, 0)
+        if (!bT) {
+          bSig = '';
+          bT = setTimeout(bTick, 0)
+        }
       } else {
         clearTimeout(bT);
         bT = 0;
@@ -29784,11 +29791,27 @@ function fitWinWord() {
     ring.style.visibility = '';
   };
   start();
+  /* после смены темы Safari иногда оставляет у кометы старый цвет: сбрасываем свечение и цвет её звеньев и запускаем заново */
+  TW.cometRefresh = () => {
+    try {
+      ring.style.filter = 'none';
+      segs.forEach(b => {
+        b.style.backgroundColor = 'transparent'
+      });
+      void ring.offsetWidth;
+      ring.style.filter = '';
+      segs.forEach(b => {
+        b.style.backgroundColor = ''
+      });
+      start()
+    } catch (_) { TW.swallow(_, '27-comet') }
+  };
   const check = () => {
+    if (TW.idle || TW.gatePaused) return;
     if (an.length !== segs.length || an.some(a => a.playState !== 'running')) start()
   };
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
+    if (!document.hidden && !TW.idle) {
       start();
       setTimeout(check, 400)
     }
@@ -33945,6 +33968,107 @@ try {
   })
 } catch (e) { TW.swallow(e, '34-perf-autotest') }
 
+/* ===== экономия батареи: когда с сайтом давно ничего не делают, бесконечные украшения (комета, блики, мигание) замирают, а при первом касании тут же оживают ===== */
+(function() {
+  TW.idleMs = TW.idleMs || 30000;
+  TW.idle = false;
+  let timer = 0, paused = [];
+  const busy = () => {
+    try {
+      if (spinning || THEME_BUSY || (typeof LANG_BUSY !== 'undefined' && LANG_BUSY)) return true;
+      if (window.TWTour && TWTour.state && TWTour.state.on) return true;
+      if (document.documentElement.classList.contains('tw-gate-on')) return true;
+      if (document.body.classList.contains('showlock') || document.body.classList.contains('wheelswap')) return true;
+      if (TW.ghost || TW.shuf) return true
+    } catch (e) { TW.swallow(e, '35-idle-saver') }
+    return false
+  };
+  const sleep = () => {
+    if (TW.idle || document.hidden === undefined) return;
+    if (busy()) {
+      arm();
+      return
+    }
+    TW.idle = true;
+    paused = [];
+    try {
+      document.getAnimations().forEach(a => {
+        try {
+          const t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming();
+          if (a.playState === 'running' && t && t.iterations === Infinity) {
+            a.pause();
+            paused.push(a)
+          }
+        } catch (e) { TW.swallow(e, '35-idle-saver') }
+      })
+    } catch (e) { TW.swallow(e, '35-idle-saver') }
+    document.documentElement.classList.add('tw-idle')
+  };
+  const wake = () => {
+    if (TW.idle) {
+      TW.idle = false;
+      document.documentElement.classList.remove('tw-idle');
+      paused.forEach(a => {
+        try {
+          if (a.playState === 'paused') a.play()
+        } catch (e) { TW.swallow(e, '35-idle-saver') }
+      });
+      paused = [];
+      try {
+        TW.cometRefresh && TW.cometRefresh()
+      } catch (e) { TW.swallow(e, '35-idle-saver') }
+    }
+    arm()
+  };
+  const arm = () => {
+    clearTimeout(timer);
+    timer = setTimeout(sleep, TW.idleMs)
+  };
+  ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'click'].forEach(ev => addEventListener(ev, wake, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(timer);
+      sleep()
+    } else wake()
+  });
+  /* пока открыт экран входа, всё приложение за ним не видно: его бесконечные анимации стоят на паузе */
+  let behind = [];
+  const gateSync = () => {
+    const on = document.documentElement.classList.contains('tw-gate-on');
+    if (on && !behind.length) {
+      try {
+        document.getAnimations().forEach(a => {
+          try {
+            const t = a.effect && a.effect.target, c = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming();
+            if (a.playState === 'running' && c && c.iterations === Infinity && t && t.closest && !t.closest('#twAuth')) {
+              a.pause();
+              behind.push(a)
+            }
+          } catch (e) { TW.swallow(e, '35-idle-saver') }
+        })
+      } catch (e) { TW.swallow(e, '35-idle-saver') }
+      TW.gatePaused = behind.length > 0
+    } else if (!on && behind.length) {
+      TW.gatePaused = false;
+      behind.forEach(a => {
+        try {
+          if (a.playState === 'paused') a.play()
+        } catch (e) { TW.swallow(e, '35-idle-saver') }
+      });
+      behind = [];
+      try {
+        TW.cometRefresh && TW.cometRefresh()
+      } catch (e) { TW.swallow(e, '35-idle-saver') }
+    }
+  };
+  try {
+    new MutationObserver(gateSync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  } catch (e) { TW.swallow(e, '35-idle-saver') }
+  setTimeout(gateSync, 600);
+  arm();
+  TW.idleWake = wake;
+  TW.idleSleep = sleep;
+})();
 </script>
 <!-- [17] Регистрация service worker (работа офлайн) -->
 <script>
@@ -35303,7 +35427,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function startMatrix() {
     var cv = $('auMx');
     if (!cv || RM) return;
-    var dpr = Math.min(2, window.devicePixelRatio || 1), w = gate.clientWidth || innerWidth, h = gate.clientHeight ||
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1), w = gate.clientWidth || innerWidth, h = gate.clientHeight ||
         innerHeight;
     cv.width = Math.round(w * dpr);
     cv.height = Math.round(h * dpr);
@@ -39665,6 +39789,71 @@ html.tt-on #toast {
   transition: opacity .5s;
 }
 
+/* подтверждение выхода из знакомства */
+#twTour .tt-ask {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: auto;
+}
+
+#twTour .tt-ask[hidden] {
+  display: none;
+}
+
+#twTour .tt-ask.on {
+  opacity: 1;
+}
+
+#twTour .tt-ask-b {
+  width: min(360px,100%);
+  box-sizing: border-box;
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  background: linear-gradient(155deg,rgb(var(--c-1b2b20) / .98),rgb(var(--c-0b130e) / .98));
+  border: 1px solid rgb(var(--c-5b8c49));
+  box-shadow: 0 18px 50px #000b;
+  color: var(--text);
+}
+
+#twTour .tt-ask-b h4 {
+  margin: 0 0 6px;
+  font: 900 17px/1.25 Inter,"Segoe UI",system-ui,Arial,sans-serif;
+  color: var(--lime2);
+}
+
+#twTour .tt-ask-b p {
+  margin: 0 0 14px;
+  font: 500 14px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;
+}
+
+#twTour .tt-ask-r {
+  display: flex;
+  gap: 10px;
+}
+
+#twTour .tt-ask-r button {
+  flex: 1;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgb(var(--c-5b8c49));
+  background: rgb(var(--c-a9ec5d) / .12);
+  color: var(--text);
+  font: 800 14px/1 Inter,"Segoe UI",system-ui,Arial,sans-serif;
+  cursor: pointer;
+}
+
+#twTour .tt-ask-r .tt-ask-n {
+  background: rgb(var(--c-a9ec5d));
+  color: rgb(var(--c-14200d));
+  border-color: transparent;
+}
+
 </style>
 <!-- [33] ЗНАКОМСТВО С TAGUNWHEEL (интерактивный тур) -->
 <script>
@@ -40005,6 +40194,20 @@ html.tt-on #toast {
         ["On va tourner ! Mais d’abord, on active vite « Élimination du gagnant » : le secteur gagnant disparaîtra joliment de la roue. Regardez !", "¡Vamos a girar! Pero primero activamos rápido «Eliminar al ganador»: el sector ganador desaparecerá con elegancia de la ruleta. ¡Mira!", "Gleich drehen wir! Aber zuerst schalten wir kurz „Gewinner ausscheiden“ ein: Der Gewinnersektor verschwindet schön vom Rad. Schauen Sie!", "Stiamo per girare! Ma prima attiviamo al volo «Eliminazione del vincitore»: il settore vincente scomparirà con eleganza dalla ruota. Guarda!", "马上开转！不过先快速打开“淘汰获胜者”：中奖的扇区会漂亮地从转盘上消失。请看！", "もうすぐ回します！その前に「当選者を除外」をさっとオンにします。当たったセクターがホイールからきれいに消えますよ。見ていてください！", "곧 돌릴게요! 그 전에 ‘당첨자 제외’를 얼른 켤게요. 당첨된 섹터가 룰렛에서 예쁘게 사라져요. 지켜보세요!", "سندير العجلة الآن! لكن أولًا نفعّل بسرعة «إقصاء الفائز»: سيختفي القطاع الفائز بجمال من العجلة. شاهد!"],
     "And the winner is announced! See, the sector dissolved and left the wheel: you can play by elimination until only one remains. Pretty, isn’t it? 🙃":
         ["Et le gagnant est annoncé ! Voyez, le secteur s’est dissous et a quitté la roue : on peut jouer par élimination jusqu’à ce qu’il n’en reste qu’un. Joli, non ? 🙃", "¡Y el ganador está anunciado! Mira, el sector se disolvió y salió de la ruleta: puedes jugar por eliminación hasta que quede uno. ¿Bonito, verdad? 🙃", "Und der Gewinner steht fest! Sehen Sie, der Sektor hat sich aufgelöst und das Rad verlassen: So kann man bis zum letzten übrigen Eintrag ausscheiden lassen. Schön, oder? 🙃", "Ed ecco il vincitore! Vedi, il settore si è dissolto ed è uscito dalla ruota: puoi giocare per eliminazione finché ne resta uno. Bello, vero? 🙃", "获胜者揭晓！看，那个扇区溶解并离开了转盘：你可以一直淘汰，直到只剩一个。漂亮吧？🙃", "当選者が決まりました！ほら、セクターが溶けてホイールから消えましたね。最後の一つになるまで除外していく遊び方もできます。きれいでしょう？🙃", "당첨자가 발표됐어요! 보세요, 섹터가 녹아서 룰렛에서 사라졌죠. 하나만 남을 때까지 제외하며 즐길 수도 있어요. 예쁘죠? 🙃", "وأُعلن الفائز! انظر، ذاب القطاع وغادر العجلة: يمكنك اللعب بالإقصاء حتى يبقى واحد فقط. جميل، أليس كذلك؟ 🙃"],
+    "A wheel that is not selected does not just vanish: it rolls past us beautifully, while everything else stays in place 🎡":
+        ["Une roue non sélectionnée ne disparaît pas simplement : elle défile joliment devant nous, tandis que tout le reste reste en place 🎡", "Una ruleta no seleccionada no desaparece sin más: pasa rodando ante nosotros con elegancia, mientras todo lo demás sigue en su sitio 🎡", "Ein nicht ausgewähltes Rad verschwindet nicht einfach: Es rollt schön an uns vorbei, während alles andere an seinem Platz bleibt 🎡", "Una ruota non selezionata non sparisce e basta: ci rotola davanti con eleganza, mentre tutto il resto resta al suo posto 🎡", "没被选中的转盘不会直接消失：它会漂亮地从我们面前滚过，其余的都留在原处 🎡", "選ばれていないホイールはただ消えるのではなく、私たちの目の前をきれいに転がっていきます。ほかはそのままです 🎡", "선택되지 않은 룰렛은 그냥 사라지는 게 아니라 우리 앞을 예쁘게 굴러 지나가요. 나머지는 그대로예요 🎡", "العجلة غير المحددة لا تختفي ببساطة: بل تتدحرج أمامنا بجمال، بينما يبقى كل شيء آخر في مكانه 🎡"],
+    "And one important thing: settings are saved separately for each wheel. “Dinner” can have one set, “Movie night” a completely different one 🎯":
+        ["Et une chose importante : les réglages sont enregistrés séparément pour chaque roue. « Dîner » peut en avoir un jeu, « Soirée ciné » un tout autre 🎯", "Y algo importante: los ajustes se guardan por separado para cada ruleta. «Cena» puede tener unos y «Noche de cine» otros muy distintos 🎯", "Und etwas Wichtiges: Die Einstellungen werden für jedes Rad separat gespeichert. „Abendessen“ kann die einen haben, „Filmabend“ ganz andere 🎯", "E una cosa importante: le impostazioni si salvano separatamente per ogni ruota. «Cena» può averne alcune, «Serata film» tutt’altre 🎯", "还有重要的一点：设置是按每个转盘分别保存的。“晚餐”可以一套，“电影之夜”可以完全另一套 🎯", "大事なポイント：設定はホイールごとに別々に保存されます。「夕食」と「映画の夜」で、まったく違う設定にできます 🎯", "중요한 점이 하나 있어요. 설정은 룰렛마다 따로 저장돼요. ‘저녁 메뉴’와 ‘영화의 밤’이 완전히 다른 설정을 가질 수 있어요 🎯", "وأمر مهم: تُحفظ الإعدادات بشكل منفصل لكل عجلة. فقد يكون لـ«العشاء» إعدادات، ولـ«ليلة الأفلام» إعدادات مختلفة تمامًا 🎯"],
+    "Done! The name and avatar are back in place 💚":
+        ["Terminé ! Le nom et l’avatar sont revenus à leur place 💚", "¡Listo! El nombre y el avatar volvieron a su sitio 💚", "Fertig! Name und Avatar sind wieder an ihrem Platz 💚", "Fatto! Nome e avatar sono tornati al loro posto 💚", "好了！名字和头像都回到原位了 💚", "完了！名前とアバターが元に戻りました 💚", "완료! 이름과 아바타가 제자리로 돌아왔어요 💚", "تم! عاد الاسم والصورة إلى مكانهما 💚"],
+    "Done! If it is all clear, tap “Next”.":
+        ["C’est fait ! Si tout est clair, appuyez sur « Suivant ».", "¡Listo! Si todo está claro, pulsa «Siguiente».", "Fertig! Wenn alles klar ist, tippen Sie auf „Weiter“.", "Fatto! Se è tutto chiaro, premi «Avanti».", "好了！如果都明白了，请点“下一步”。", "完了！わかったら「次へ」を押してください。", "완료! 이해하셨다면 ‘다음’을 눌러 주세요.", "تم! إذا كان كل شيء واضحًا فاضغط «التالي»."],
+    "Leave the tour?":
+        ["Quitter la visite ?", "¿Salir del recorrido?", "Die Tour verlassen?", "Uscire dal tour?", "退出导览吗？", "ツアーを終了しますか？", "둘러보기를 끝낼까요?", "الخروج من الجولة؟"],
+    "Everything we showed will go back as it was. You can take the tour again from your profile.":
+        ["Tout ce que nous avons montré reviendra comme avant. Vous pourrez refaire la visite depuis votre profil.", "Todo lo que mostramos volverá a como estaba. Podrás repetir el recorrido desde tu perfil.", "Alles, was wir gezeigt haben, wird wieder wie vorher. Die Tour lässt sich im Profil wiederholen.", "Tutto ciò che abbiamo mostrato tornerà com’era. Potrai rifare il tour dal tuo profilo.", "我们演示的内容都会恢复原样。你可以随时在个人资料里重新开始导览。", "お見せした内容は元に戻ります。ツアーはプロフィールからもう一度見られます。", "보여 드린 내용은 원래대로 돌아가요. 프로필에서 다시 둘러볼 수 있어요.", "سيعود كل ما عرضناه كما كان. يمكنك إعادة الجولة من ملفك الشخصي."],
+    "Stay":
+        ["Rester", "Quedarme", "Bleiben", "Resta", "留下", "続ける", "계속하기", "البقاء"],
     "Let’s start with the name. Watch it!": ["Commençons par le nom. Regardez-le bien !", "Empecemos por el nombre. ¡Míralo bien!",
         "Beginnen wir mit dem Namen. Schauen Sie genau hin!", "Cominciamo dal nome. Guardalo bene!", "先从名字开始。请盯紧它！",
         "まずは名前から。よく見ていてください！", "이름부터 시작해요. 잘 보세요!", "نبدأ بالاسم. راقبه جيدًا!"],
@@ -40443,7 +40646,7 @@ html.tt-on #toast {
     if (R) return;
     R = document.createElement('div');
     R.id = 'twTour';
-    R.innerHTML = '<div class="tt-blk"></div><div class="tt-ring"></div><div class="tt-ptr"><i class="f"></i><svg class="c" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 2l15 9-6.5 1.6L9 19z" fill="#fff" stroke="#14200d" stroke-width="1.4" stroke-linejoin="round"/></svg></div><div class="tt-cap" role="dialog" aria-live="polite"><div class="tt-top"><span class="tt-prog"><span data-t="prog"></span><span class="tt-dots" data-t="dots"></span></span><button type="button" class="tt-x" data-tt="exit"></button></div><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"><span class="tt-t"></span><span class="tt-r"></span></p><div class="tt-foot"><span data-t="st" style="font:700 12px/1.2 Inter,system-ui,sans-serif;color:var(--muted)"></span><button type="button" class="tt-main" data-tt="next" disabled></button></div></div><button type="button" class="tt-xx" data-tt="exit" aria-label="Exit">✕</button>';
+    R.innerHTML = '<div class="tt-blk"></div><div class="tt-ring"></div><div class="tt-ptr"><i class="f"></i><svg class="c" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 2l15 9-6.5 1.6L9 19z" fill="#fff" stroke="#14200d" stroke-width="1.4" stroke-linejoin="round"/></svg></div><div class="tt-cap" role="dialog" aria-live="polite"><div class="tt-top"><span class="tt-prog"><span data-t="prog"></span><span class="tt-dots" data-t="dots"></span></span><button type="button" class="tt-x" data-tt="exit"></button></div><h3 class="tt-h" data-t="h"></h3><p class="tt-p" data-t="p"><span class="tt-t"></span><span class="tt-r"></span></p><div class="tt-foot"><span data-t="st" style="font:700 12px/1.2 Inter,system-ui,sans-serif;color:var(--muted)"></span><button type="button" class="tt-main" data-tt="next" disabled></button></div></div><div class="tt-ask" hidden><div class="tt-ask-b" role="alertdialog"><h4 data-t="at"></h4><p data-t="ap"></p><div class="tt-ask-r"><button type="button" class="tt-ask-n" data-tt="exitNo"></button><button type="button" class="tt-ask-y" data-tt="exitYes"></button></div></div></div>';
     document.body.appendChild(R);
     CAP = R.querySelector('.tt-cap');
     RING = R.querySelector('.tt-ring');
@@ -40587,8 +40790,19 @@ html.tt-on #toast {
         R.classList.toggle('q', !!on);
         await h.raw(on ? 380 : 120)
       },
-      act: async fn => {
+      act: async(fn, opt) => {
         chk();
+        if (opt && opt.keep) {
+          /* небольшое действие без исчезновения окна: текст остаётся на месте и не повторяется */
+          try {
+            await fn();
+            chk();
+            await h.raw(300)
+          } finally {
+            if (!dead()) R.classList.remove('ptr', 'pd', 'hd')
+          }
+          return
+        }
         S.el = null;
         R.classList.remove('hl');
         await h.quiet(true);
@@ -40609,28 +40823,52 @@ html.tt-on #toast {
         }
         chk()
       },
+      /* курсор не висит на экране и не закрывает анимации: после жеста он тает */
+      hidePtr: ms => {
+        clearTimeout(S.ptrT);
+        S.ptrT = setTimeout(() => {
+          try {
+            if (R && !S.ending) R.classList.remove('ptr', 'pd', 'hd')
+          } catch (e) { TW.swallow(e, '34-tour') }
+        }, ms || 700)
+      },
       /* если страница прокручена и нужная кнопка уехала под шапку или за экран, сначала возвращаем её на виду */
       seen: async el => {
         chk();
         if (!el || !el.getBoundingClientRect) return;
+        {
+          /* элемент в боковой панели: сначала прокручиваем панель так, чтобы он был на виду целиком */
+          const sb = el.closest && el.closest('.sidebar');
+          if (sb) {
+            const sr = sb.getBoundingClientRect(), er = el.getBoundingClientRect();
+            if (sr.width > 0 && (er.top < sr.top + 4 || er.bottom > sr.bottom - 4)) await h.scrollTo(el);
+            return
+          }
+        }
         if (el.closest && (el.closest('header') || el.closest('#twAcc,.modal,#modal,#sectorPop,#wheelPop,#themePop,#exModal,#ask,#twWheelMenu'))) return;
         if (!(window.scrollY > 1)) return;
         const hd = document.querySelector('header'), hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, c = ctr(el), vh = innerHeight;
         if (c.y > hb + 8 && c.y < vh - 8) return;
         const want = Math.max(0, Math.round(window.scrollY + c.y - Math.max(hb + 90, vh * .3)));
+        S.seenBusy = true;
         try {
           window.scrollTo({ top: want, behavior: 'smooth' })
         } catch (e) {
           window.scrollTo(0, want)
         }
-        await h.until(() => Math.abs(window.scrollY - want) < 2, 1400, 60);
-        await h.raw(160)
+        try {
+          await h.until(() => Math.abs(window.scrollY - want) < 2, 1400, 60);
+          await h.raw(160)
+        } finally {
+          S.seenBusy = false
+        }
       },
       moveTo: async(t, ms) => {
         chk();
         if (t && t.nodeType) await h.seen(t);
         const p = (t && t.nodeType) ? ctr(t) : t;
         if (!p) return;
+        clearTimeout(S.ptrT);
         const pe = R.querySelector('.tt-ptr');
         pe.classList.toggle('fing', TOUCH);
         pe.classList.toggle('mse', !TOUCH);
@@ -40690,7 +40928,8 @@ html.tt-on #toast {
         await h.raw(160);
         R.classList.remove('pd');
         clickEl(el);
-        await h.raw(220)
+        await h.raw(220);
+        h.hidePtr()
       },
       hit: async el => {
         chk();
@@ -40711,7 +40950,8 @@ html.tt-on #toast {
         try {
           el.focus({ preventScroll: true })
         } catch (e) { TW.swallow(e, '34-tour') }
-        await h.type(el, txt, ms)
+        await h.type(el, txt, ms);
+        h.hidePtr()
       },
       /* настоящий жест по сектору: на телефоне удержание (заполнение и вибрация), на ПК клик */
       sectorPress: async idx => {
@@ -40939,7 +41179,7 @@ html.tt-on #toast {
       const nb = pick('#namesAddBox');
       await h.act(async() => {
         await h.scrollTo(nb)
-      });
+      }, { keep: true });
       h.ring(nb);
       await h.say(['Сюда пишем варианты столбиком, каждый с новой строки: пицца, суши, бургеры, пельмени 🍕', 'Options go in a column, one per line: pizza, sushi, burgers, dumplings 🍕'],
           900);
@@ -40948,7 +41188,7 @@ html.tt-on #toast {
             50);
         await h.raw(700);
         await h.tap($('addEntriesBtn'));
-        await h.raw(600);
+        await h.raw(350);
         await h.panel(false);
         await h.settled(12000);
         await h.raw(600)
@@ -41058,7 +41298,7 @@ html.tt-on #toast {
           const p = $('wheelPop');
           return !p || p.hidden
         }, 3000)
-      });
+      }, { keep: true });
     }
   },
   {
@@ -41164,6 +41404,7 @@ html.tt-on #toast {
         await closeAccCard();
         await h.w(1200)
       });
+      await h.say(['Готово! Имя и аватарка вернулись на место 💚', 'Done! The name and avatar are back in place 💚'], 600);
     }
   },
   {
@@ -41183,6 +41424,8 @@ html.tt-on #toast {
       await h.say(['Тонкие настройки — святая святых. Длительность и обороты: поставили 6 секунд и 4 оборота, чтобы не томить вас ожиданием.',
           'Fine settings, the holy of holies. Duration and turns: we set 6 seconds and 4 turns so we do not keep you waiting.'],
           1000);
+      await h.say(['И важное: настройки сохраняются отдельно для каждого колеса. У «Ужина» могут быть одни, у «Кино» совсем другие 🎯',
+          'And one important thing: settings are saved separately for each wheel. “Dinner” can have one set, “Movie night” a completely different one 🎯']);
       const dir = pick(() => $('dirSeg').closest('.field'));
       await h.act(async() => {
         await h.scrollTo(dir);
@@ -41226,19 +41469,19 @@ html.tt-on #toast {
       const cf = () => pick(() => $('confettiToggle').closest('section'));
       await h.act(async() => {
         await h.scrollTo(cf())
-      });
+      }, { keep: true });
       h.ring(cf());
       await h.say(['Конфетти при победе и выбор языка. Праздник должен быть праздником!', 'Confetti for a win and the language choice. A celebration must feel like one!']);
       const hs = () => pick(() => $('historyCount').closest('section'));
       await h.act(async() => {
         await h.scrollTo(hs())
-      });
+      }, { keep: true });
       h.ring(hs());
       await h.say(['История ведётся сама: каждый результат навеки остаётся в летописи колеса 📜', 'History keeps itself: every result stays in the wheel’s chronicle forever 📜']);
       const rs = () => pick(() => $('resetRotationBtn').closest('section'));
       await h.act(async() => {
         await h.scrollTo(rs())
-      });
+      }, { keep: true });
       h.ring(rs());
       await h.say(['А тут кнопки быстрых сбросов. Вдруг захочется начать с чистого листа?', 'And here are the quick resets. In case you want to start with a clean slate?']);
       await h.act(async() => {
@@ -41260,7 +41503,7 @@ html.tt-on #toast {
           })
         }
         await h.panel(false)
-      });
+      }, { keep: true });
     }
   },
   {
@@ -41498,7 +41741,7 @@ html.tt-on #toast {
           await delVia(other)
         });
         h.ring(pb);
-        await h.say(['Невыбранное колесо просто красиво уходит из списка, а всё остальное остаётся на месте.', 'A wheel that is not selected simply leaves the list beautifully, and everything else stays in place.']);
+        await h.say(['Невыбранное колесо не просто исчезает: оно красиво прокатывается мимо нас, а всё остальное остаётся на месте 🎡', 'A wheel that is not selected does not just vanish: it rolls past us beautifully, while everything else stays in place 🎡']);
       }
       if (mine.includes(state.active)) {
         h.ring(pb);
@@ -41521,7 +41764,7 @@ html.tt-on #toast {
             return !p || p.hidden
           }, 3000)
         }
-      });
+      }, { keep: true });
     }
   },
   {
@@ -41967,8 +42210,12 @@ html.tt-on #toast {
       await c.run(h);
       if (h.dead()) return;
       {
+        /* глава закончилась действием, и окно пустое: даём короткую новую фразу, а не повторяем уже сказанное */
         const p = q('p');
-        if (!p.firstChild.textContent && !p.lastChild.textContent && S.lastTxt) p.firstChild.textContent = S.lastTxt
+        if (!p.firstChild.textContent && !p.lastChild.textContent) {
+          await h.say(['Готово! Если всё понятно, жмите «Дальше».', 'Done! If it is all clear, tap “Next”.'], 600);
+          if (h.dead()) return
+        }
       }
       R.classList.remove('q', 'ptr', 'pd', 'hd');
       nx.disabled = false;
@@ -42004,6 +42251,15 @@ html.tt-on #toast {
       if (H.classList.contains('tw-gate-on')) {
         end();
         return
+      }
+      /* руками страницу не двигают, поэтому любая прокрутка во время показа (например после возврата из фона или в момент вращения) сразу возвращается наверх */
+      if (!S.seenBusy && window.scrollY > 1 && !(S.scT && now - S.scT < 700)) {
+        S.scT = now;
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        } catch (e) {
+          window.scrollTo(0, 0)
+        }
       }
       let r = null;
       if (S.el && S.el.isConnected) {
@@ -42072,6 +42328,25 @@ html.tt-on #toast {
     } catch (e) { TW.swallow(e, '34-tour') }
   }
 
+  /* выход из знакомства только по кнопке «Выйти» и только после подтверждения */
+  function askExit(on) {
+    if (!R) return;
+    const box = R.querySelector('.tt-ask');
+    if (!box) return;
+    if (on) {
+      q('at').textContent = L(['Выйти из знакомства?', 'Leave the tour?']);
+      q('ap').textContent = L(['Всё, что мы показали, вернётся как было. Знакомство можно пройти заново в профиле.', 'Everything we showed will go back as it was. You can take the tour again from your profile.']);
+      bt('exitNo').textContent = L(['Остаться', 'Stay']);
+      bt('exitYes').textContent = L(['Выйти', 'Exit']);
+      box.hidden = false;
+      void box.offsetWidth;
+      box.classList.add('on')
+    } else {
+      box.classList.remove('on');
+      box.hidden = true
+    }
+  }
+
   /* ---------- кнопки ---------- */
   function act(a) {
     if (a === 'offYes') {
@@ -42090,7 +42365,12 @@ html.tt-on #toast {
     }
     if (!S.on) return;
     if (a === 'next') next();
-    else if (a === 'exit') end();
+    else if (a === 'exit') askExit(true);
+    else if (a === 'exitNo') askExit(false);
+    else if (a === 'exitYes') {
+      askExit(false);
+      end()
+    }
   }
 
   window.addEventListener('click', e => {
@@ -42127,7 +42407,7 @@ html.tt-on #toast {
     if (e.key === 'Escape') {
       e.stopPropagation();
       e.preventDefault();
-      end();
+      askExit(true);
       return
     }
     if (!inTour(e.target)) {
@@ -42138,6 +42418,13 @@ html.tt-on #toast {
   ['wheel', 'touchmove'].forEach(ev => window.addEventListener(ev, e => {
     if (S.on) e.preventDefault()
   }, { passive: false, capture: true }));
+  /* и всё остальное, чем можно помешать: щипок-масштаб, перетаскивание, вставка и копирование, фокус по клавише */
+  ['gesturestart', 'gesturechange', 'gestureend', 'dragstart', 'drop', 'paste', 'cut', 'copy', 'selectstart', 'beforeinput', 'compositionstart'].forEach(ev => window.addEventListener(ev, e => {
+    if (S.on && (e.isTrusted || ev.indexOf('gesture') === 0) && !inTour(e.target)) {
+      e.stopPropagation();
+      e.preventDefault()
+    }
+  }, { capture: true, passive: false }));
   {
     const tb = $('taTour');
     if (tb) tb.addEventListener('click', () => {
