@@ -13000,7 +13000,7 @@ try {
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.100</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.101</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -15130,7 +15130,9 @@ function mxScr(text, resolved) {
 const PERF_TIER = (() => {
   let t = LITE ? 1 : 0;
   try {
-    if (/Telegram-Android[^)]*;\s*LOW\)/.test(navigator.userAgent) || (navigator.hardwareConcurrency || 8) <= 2 ||
+    /* iPhone/iPad часто сообщают 2 ядра при любой мощности, поэтому по числу ядер на Apple-устройствах слабость НЕ определяем */
+    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (/Telegram-Android[^)]*;\s*LOW\)/.test(navigator.userAgent) || (!apple && (navigator.hardwareConcurrency || 8) <= 2) ||
         (navigator.deviceMemory || 8) <= 2) t = 2
   } catch (e) { TW.swallow(e, '03-performance-governor') }
   return t
@@ -15167,7 +15169,8 @@ const PG = (() => {
       for (let i = 0; i < 4; i++) c.remove('fx-' + i);
       c.add('fx-' + P.lvl);
       TW.fxLvl = P.lvl;
-      TW.rafMin = P.lvl >= 2 ? 29 : (coarse ? 14 : 0);
+      /* частоту кадров больше не режем до 30: слабые уровни облегчают эффекты, но анимации остаются на ~60 кадров/с */
+      TW.rafMin = coarse ? 14 : 0;
       if (coarse || P.lvl >= 2) localStorage.setItem('tw_fx', String(P.lvl));
       if (TW.cometLevel) TW.cometLevel()
     } catch (e) { TW.swallow(e, '03-performance-governor') }
@@ -18524,7 +18527,7 @@ if (IN_TG) {
 /* ====================================================================
  *  Версия, настройки по умолчанию и состояние приложения (state)
  * ==================================================================== */
-const BUILD = '0.47.100';
+const BUILD = '0.47.101';
 function paintBuild() {
   const el = $('buildTag');
   if (el) el.textContent = tf('TAGUNWHEEL · сборка {0}', BUILD)
