@@ -4851,6 +4851,14 @@ html.theme-busy .wheel-stage {
   z-index: 2;
 }
 
+.tc-rv {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+  text-decoration: none;
+}
+
 .tc-frame i {
   position: absolute;
   inset: 0;
@@ -12637,6 +12645,61 @@ html.tw-out #twAuth .au-emb img {
     animation: none!important;
   }
 }
+
+/* слепок маленькой аватарки на время анимации смены фото */
+.acc-btn .acc-gh {
+  position: absolute;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-weight: 900;
+  line-height: 1;
+  z-index: 3;
+  will-change: opacity,transform;
+}
+
+/* экран «подтвердите почту» */
+.au-ver {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 4px auto 12px;
+  border-radius: 50%;
+  color: rgb(var(--c-d9ff91));
+  background: rgb(var(--c-a9ec5d) / .1);
+  box-shadow: 0 0 0 1px rgb(var(--c-a9ec5d) / .3),0 0 28px rgb(var(--c-a9ec5d) / .18);
+  animation: auVerPulse 2.4s ease-in-out infinite;
+}
+
+.au-ver svg {
+  width: 32px;
+  height: 32px;
+}
+
+.au-vt {
+  margin: 0 0 16px;
+  text-align: center;
+  color: var(--muted);
+  font: 500 14px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;
+}
+
+@keyframes auVerPulse {
+  0%,100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .au-ver {
+    animation: none;
+  }
+}
+
 </style>
 
 </head>
@@ -12672,6 +12735,13 @@ html.tw-out #twAuth .au-emb img {
     <div class="au-err" role="alert"></div><div class="au-msg" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></svg><span></span></div>
     <div class="au-f"><span class="au-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 8 8 5.5L20 8"/></svg></span><input id="auXE" type="email" placeholder=" " autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><span class="au-l">Почта</span></div>
     <button type="submit" class="au-btn"><span class="sp"></span><span class="bt">Отправить письмо</span></button>
+   </form>
+   <form class="au-view" data-v="verify" novalidate>
+    <div class="au-err" role="alert"></div><div class="au-msg" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/></svg><span></span></div>
+    <div class="au-ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 8 8 5.5L20 8"/></svg></div>
+    <p class="au-vt" id="auVT"></p>
+    <button type="button" class="au-btn" id="auVOk"><span class="sp"></span><span class="bt">Я подтвердил(а) почту</span></button>
+    <div class="au-links"><button type="button" class="au-link" id="auVRe">Отправить письмо ещё раз</button><button type="button" class="au-link alt" id="auVOut">Указали не ту почту? Выйти</button></div>
    </form>
   </div>
   <div class="au-net" id="auNet"><span id="auNetT">Не удаётся связаться с сервером входа. Проверьте интернет.</span>
@@ -12929,7 +12999,7 @@ try {
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.93</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.94</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -17166,7 +17236,7 @@ function changeTheme(id) {
             if (!ov) root.classList.add('theme-fade');
             /* карточка новой темы — выше колеса, чтобы был виден прыгающий логотип */
             let card = null, cardFrame = null, cardSub = null, cardL = 0, cardW = 1, cardLit = false, cardOut = false,
-                cardP = -1, cardOutT = 0;
+                cardP = -1, cardOutT = 0, cardRv = null, cardRvA = null;
             try {
               card = buildThemeCard(th);
               cardEl = card;
@@ -17185,7 +17255,24 @@ function changeTheme(id) {
               card.style.setProperty('--tc-s', s.toFixed(3));
               cardW = card.offsetWidth * s;
               cardL = (vw - cardW) / 2;
-              cardFrame.style.clipPath = 'inset(0 100% 0 0)';
+              /* заливка рамки едет по тем же ключевым кадрам, что и палочка (WAAPI на композиторе), а не по кадрам скрипта:
+                 окно-«шторка» сдвигается вправо, а рамка внутри неё едет навстречу и остаётся на месте */
+              try {
+                const fi = cardFrame.querySelector('i');
+                if (fi && Element.prototype.animate) {
+                  cardRv = document.createElement('u');
+                  cardRv.className = 'tc-rv';
+                  fi.style.borderRadius = getComputedStyle(card).borderRadius;
+                  cardRv.appendChild(fi);
+                  cardFrame.appendChild(cardRv);
+                  cardRv.style.transform = 'translate3d(-100%,0,0)';
+                  fi.style.transform = 'translate3d(100%,0,0)'
+                }
+              } catch (e) {
+                cardRv = null;
+                TW.swallow(e, '06-theme-switch')
+              }
+              if (!cardRv) cardFrame.style.clipPath = 'inset(0 100% 0 0)';
               requestAnimationFrame(() => requestAnimationFrame(() => {
                 try {
                   card.classList.add('in')
@@ -17473,8 +17560,30 @@ function changeTheme(id) {
                 }
                 /* карточка: рамка окрашивается там, где прошла палочка; индикатор загорается в конце прохода */
                 if (card) {
+                  if (cardRv && !cardRvA) {
+                    try {
+                      const N = Math.max(70, Math.min(170, Math.round(SW / 32))), kr = [], ki = [];
+                      for (let i = 0; i <= N; i++) {
+                        const p = i / N, w = -30 + (.3 * p + .7 * sine(p)) * (W + 90), q = Math.max(0, Math.min(1, (w - cardL) / cardW));
+                        kr.push({ transform: `translate3d(${((q-1)*100).toFixed(3)}%,0,0)` });
+                        ki.push({ transform: `translate3d(${((1-q)*100).toFixed(3)}%,0,0)` })
+                      }
+                      const o = { duration: SW, easing: 'linear', fill: 'both' };
+                      cardRvA = [cardRv.animate(kr, o), cardRv.firstChild.animate(ki, o)];
+                      cardRvA.forEach(a => {
+                        try {
+                          a.startTime = t0
+                        } catch (e) { TW.swallow(e, '06-theme-switch') }
+                      })
+                    } catch (e) {
+                      cardRvA = null;
+                      cardRv = null;
+                      cardFrame.style.clipPath = 'inset(0 100% 0 0)';
+                      TW.swallow(e, '06-theme-switch')
+                    }
+                  }
                   const pr = Math.max(0, Math.min(1, (wx - cardL) / cardW));
-                  if (Math.abs(pr - cardP) > .004 || (pr >= 1 && cardP < 1)) {
+                  if (!cardRv && (Math.abs(pr - cardP) > .004 || (pr >= 1 && cardP < 1))) {
                     cardP = pr;
                     cardFrame.style.clipPath = pr >= .999 ? 'none' : `inset(0 ${((1-pr)*100).toFixed(2)}% 0 0)`
                   }
@@ -18355,7 +18464,7 @@ if (IN_TG) {
 /* ====================================================================
  *  Версия, настройки по умолчанию и состояние приложения (state)
  * ==================================================================== */
-const BUILD = '0.47.93';
+const BUILD = '0.47.94';
 function paintBuild() {
   const el = $('buildTag');
   if (el) el.textContent = tf('TAGUNWHEEL · сборка {0}', BUILD)
@@ -34129,6 +34238,21 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             "Mostra password", "显示密码", "パスワードを表示", "비밀번호 표시", "إظهار كلمة المرور"],
         "Скрыть пароль": ["Hide password", "Masquer le mot de passe", "Ocultar contraseña", "Passwort verbergen",
             "Nascondi password", "隐藏密码", "パスワードを隠す", "비밀번호 숨기기", "إخفاء كلمة المرور"],
+        "Слишком простой — такие пароли подбирают первыми": ["Too simple — passwords like this are guessed first", "Trop simple : ces mots de passe sont devinés en premier", "Demasiado simple: estas contraseñas se adivinan primero", "Zu einfach – solche Passwörter werden zuerst erraten", "Troppo semplice: password così si indovinano per primi", "太简单了——这类密码最先被猜到", "単純すぎます。こうしたパスワードは真っ先に破られます", "너무 단순해요. 이런 비밀번호는 가장 먼저 뚫려요", "بسيطة جدًا — مثل هذه الكلمات تُخمَّن أولًا"],
+        "Не используйте в пароле своё имя или почту": ["Don’t use your name or email in the password", "N’utilisez pas votre nom ou e-mail dans le mot de passe", "No uses tu nombre ni tu correo en la contraseña", "Verwenden Sie weder Namen noch E-Mail im Passwort", "Non usare il tuo nome o la tua email nella password", "不要在密码中使用你的名字或邮箱", "名前やメールアドレスをパスワードに使わないでください", "비밀번호에 이름이나 이메일을 쓰지 마세요", "لا تستخدم اسمك أو بريدك في كلمة المرور"],
+        "Слабый пароль — нужно минимум 8 символов": ["Weak password — at least 8 characters needed", "Mot de passe faible : 8 caractères minimum", "Contraseña débil: mínimo 8 caracteres", "Schwaches Passwort – mindestens 8 Zeichen", "Password debole: minimo 8 caratteri", "密码较弱——至少需要8个字符", "弱いパスワード：8文字以上が必要です", "약한 비밀번호예요. 8자 이상 필요해요", "كلمة مرور ضعيفة — يلزم 8 أحرف على الأقل"],
+        "есть русские буквы, проверьте раскладку": ["there are Russian letters, check your keyboard layout", "lettres russes détectées, vérifiez la disposition du clavier", "hay letras rusas, revisa la distribución del teclado", "russische Buchstaben, Tastaturlayout prüfen", "ci sono lettere russe, controlla il layout della tastiera", "含有俄文字母，请检查键盘布局", "ロシア語の文字があります。キーボード配列を確認してください", "러시아 문자가 있어요. 키보드 배열을 확인하세요", "توجد أحرف روسية، تحقق من تخطيط لوحة المفاتيح"],
+        "Этот пароль слишком простой — его подбирают первым. Придумайте другой.": ["This password is too simple — it gets guessed first. Please choose another.", "Ce mot de passe est trop simple : il est deviné en premier. Choisissez-en un autre.", "Esta contraseña es demasiado simple: se adivina primero. Elige otra.", "Dieses Passwort ist zu einfach – es wird zuerst erraten. Bitte wählen Sie ein anderes.", "Questa password è troppo semplice: viene indovinata per prima. Scegline un’altra.", "这个密码太简单，最先会被猜到。请换一个。", "このパスワードは単純すぎて真っ先に破られます。別のものにしてください。", "이 비밀번호는 너무 단순해서 가장 먼저 뚫려요. 다른 걸 정해 주세요.", "كلمة المرور هذه بسيطة جدًا وتُخمَّن أولًا. اختر غيرها."],
+        "Временные почты не принимаем. Укажите свой настоящий адрес.": ["We don’t accept disposable email addresses. Please use your real one.", "Les adresses e-mail jetables ne sont pas acceptées. Indiquez votre vraie adresse.", "No aceptamos correos temporales. Indica tu dirección real.", "Wegwerf-E-Mail-Adressen werden nicht akzeptiert. Bitte geben Sie Ihre echte Adresse an.", "Non accettiamo email temporanee. Indica il tuo indirizzo reale.", "我们不接受一次性邮箱，请填写你的真实邮箱。", "使い捨てメールアドレスは使用できません。本物のアドレスを入力してください。", "일회용 이메일은 받지 않아요. 실제 주소를 입력해 주세요.", "لا نقبل البريد المؤقت. يرجى إدخال بريدك الحقيقي."],
+        "Возможно, вы имели в виду {0}? Если адрес верный — нажмите кнопку ещё раз.": ["Did you mean {0}? If the address is correct, press the button again.", "Vouliez-vous dire {0} ? Si l’adresse est correcte, appuyez de nouveau sur le bouton.", "¿Quisiste decir {0}? Si la dirección es correcta, pulsa el botón otra vez.", "Meinten Sie {0}? Wenn die Adresse stimmt, tippen Sie die Schaltfläche noch einmal.", "Intendevi {0}? Se l’indirizzo è corretto, premi di nuovo il pulsante.", "你是想输入 {0} 吗？如果地址没错，请再点一次按钮。", "{0} ではありませんか？アドレスが正しければ、もう一度ボタンを押してください。", "{0} 아닌가요? 주소가 맞다면 버튼을 한 번 더 눌러 주세요.", "هل تقصد {0}؟ إذا كان العنوان صحيحًا فاضغط الزر مرة أخرى."],
+        "Такого почтового домена не существует. Проверьте адрес — вдруг в нём опечатка.": ["This email domain doesn’t exist. Please check the address for a typo.", "Ce domaine e-mail n’existe pas. Vérifiez l’adresse, il y a peut-être une faute de frappe.", "Ese dominio de correo no existe. Revisa la dirección: quizá haya un error.", "Diese E-Mail-Domain existiert nicht. Bitte prüfen Sie die Adresse auf Tippfehler.", "Questo dominio email non esiste. Controlla l’indirizzo: forse c’è un errore.", "该邮箱域名不存在，请检查地址是否有拼写错误。", "このメールドメインは存在しません。アドレスに入力ミスがないか確認してください。", "존재하지 않는 이메일 도메인이에요. 오타가 없는지 확인해 주세요.", "نطاق البريد هذا غير موجود. تحقق من العنوان فقد يكون به خطأ."],
+        "Остался один шаг: подтвердите почту, и сервис откроется.": ["One step left: confirm your email and the service will open.", "Plus qu’une étape : confirmez votre e-mail et le service s’ouvrira.", "Un paso más: confirma tu correo y el servicio se abrirá.", "Noch ein Schritt: Bestätigen Sie Ihre E-Mail, dann öffnet sich der Dienst.", "Manca un passo: conferma la tua email e il servizio si aprirà.", "还差一步：确认邮箱后即可使用服务。", "あと一歩です。メールを確認すると、サービスが開きます。", "한 단계만 남았어요. 이메일을 인증하면 서비스가 열려요.", "بقيت خطوة واحدة: أكّد بريدك الإلكتروني وسيُفتح التطبيق."],
+        "Мы отправили письмо на {0}. Откройте его и перейдите по ссылке — сервис откроется сразу после подтверждения. Загляните и в «Спам».": ["We sent an email to {0}. Open it and follow the link — the service opens right after confirmation. Check “Spam” too.", "Nous avons envoyé un e-mail à {0}. Ouvrez-le et suivez le lien : le service s’ouvre dès la confirmation. Vérifiez aussi les indésirables.", "Enviamos un correo a {0}. Ábrelo y sigue el enlace: el servicio se abrirá al confirmar. Revisa también el spam.", "Wir haben eine E-Mail an {0} gesendet. Öffnen Sie sie und folgen Sie dem Link – der Dienst öffnet sich sofort nach der Bestätigung. Prüfen Sie auch den Spam-Ordner.", "Abbiamo inviato un’email a {0}. Aprila e segui il link: il servizio si apre subito dopo la conferma. Controlla anche lo spam.", "我们已向 {0} 发送了邮件。请打开邮件并点击链接，确认后服务会立即开启。也请查看垃圾邮件。", "{0} にメールを送りました。開いてリンクをタップすると、確認後すぐにサービスが開きます。迷惑メールもご確認ください。", "{0}(으)로 메일을 보냈어요. 열어서 링크를 누르면 인증 직후 서비스가 열려요. 스팸함도 확인해 보세요.", "أرسلنا رسالة إلى {0}. افتحها واتبع الرابط، وسيُفتح التطبيق فور التأكيد. تحقق من البريد العشوائي أيضًا."],
+        "Я подтвердил(а) почту": ["I’ve confirmed my email", "J’ai confirmé mon e-mail", "Ya confirmé mi correo", "Ich habe meine E-Mail bestätigt", "Ho confermato la mia email", "我已确认邮箱", "メールを確認しました", "이메일을 인증했어요", "لقد أكدت بريدي"],
+        "Отправить письмо ещё раз": ["Send the email again", "Renvoyer l’e-mail", "Enviar el correo otra vez", "E-Mail erneut senden", "Invia di nuovo l’email", "重新发送邮件", "メールを再送する", "메일 다시 보내기", "إعادة إرسال الرسالة"],
+        "Повторно через {0} с": ["Again in {0} s", "Réessayer dans {0} s", "De nuevo en {0} s", "Erneut in {0} s", "Riprova tra {0} s", "{0} 秒后可重发", "{0} 秒後に再送できます", "{0}초 후 다시 가능", "مرة أخرى بعد {0} ث"],
+        "Указали не ту почту? Выйти": ["Wrong email? Sign out", "Mauvais e-mail ? Se déconnecter", "¿Correo equivocado? Cerrar sesión", "Falsche E-Mail? Abmelden", "Email sbagliata? Esci", "邮箱填错了？退出", "メールアドレスが違いますか？ログアウト", "이메일이 잘못됐나요? 로그아웃", "بريد خاطئ؟ تسجيل الخروج"],
+        "Почта пока не подтверждена. Перейдите по ссылке из письма и нажмите ещё раз.": ["The email isn’t confirmed yet. Follow the link in the message and tap again.", "L’e-mail n’est pas encore confirmé. Suivez le lien du message puis réessayez.", "El correo aún no está confirmado. Sigue el enlace del mensaje y vuelve a pulsar.", "Die E-Mail ist noch nicht bestätigt. Folgen Sie dem Link in der Nachricht und tippen Sie erneut.", "L’email non è ancora confermata. Segui il link nel messaggio e riprova.", "邮箱尚未确认。请点击邮件中的链接后再试一次。", "まだメールが確認されていません。メールのリンクを開いてから、もう一度押してください。", "아직 인증되지 않았어요. 메일의 링크를 누른 뒤 다시 눌러 주세요.", "لم يتم تأكيد البريد بعد. اتبع الرابط في الرسالة ثم اضغط مرة أخرى."],
         "Слабый пароль": ["Weak password", "Mot de passe faible", "Contraseña débil", "Schwaches Passwort", "Password debole",
             "密码较弱", "弱いパスワード", "약한 비밀번호", "كلمة مرور ضعيفة"],
         "Средний пароль": ["Fair password", "Mot de passe moyen", "Contraseña media", "Mittleres Passwort", "Password medio",
@@ -34318,7 +34442,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         "Язык": ["Language", "Langue", "Idioma", "Sprache", "Lingua", "语言", "言語", "언어", "اللغة"],
         "Аккаунт: {0}": ["Account: {0}", "Compte : {0}", "Cuenta: {0}", "Konto: {0}", "Account: {0}", "账号：{0}",
             "アカウント：{0}", "계정: {0}", "الحساب: {0}"],
-        "Игрок": ["Player", "Joueur", "Jugador", "Spieler", "Giocatore", "玩家", "プレイヤー", "플레이어", "لاعب"]
+        "Пользователь": ["User", "Utilisateur", "Usuario", "Nutzer", "Utente", "用户", "ユーザー", "사용자", "مستخدم"]
       };
       for (var k in X) {
         if (!Object.prototype.hasOwnProperty.call(TRT, k)) TRT[k] = X[k]
@@ -34564,9 +34688,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var SUB = {
     login: 'С возвращением! Войдите, чтобы ваши колёса всегда были с вами.',
     reg: 'Создайте аккаунт: колёса и настройки сохранятся и откроются на любом устройстве.',
-    reset: 'Укажите почту — мы пришлём письмо со ссылкой для нового пароля.'
+    reset: 'Укажите почту — мы пришлём письмо со ссылкой для нового пароля.',
+    verify: 'Остался один шаг: подтвердите почту, и сервис откроется.'
   };
-  var ORDER = { login: 0, reg: 1, reset: 2 };
+  var ORDER = { login: 0, reg: 1, reset: 2, verify: 3 };
   var PALETTE = ['#a9ec5d', '#5ed6a5', '#6bc3ff', '#ffb44d', '#ff7aa8', '#b69cff', '#f2e35a', '#7be0e0'];
   var NAMERE = /^[^\u0000-\u001f\u007f]{1,24}$/;
 
@@ -34673,7 +34798,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 
   function syncTabs(v) {
     Array.prototype.forEach.call(tabs.querySelectorAll('[data-go]'), function(b) {
-      b.classList.toggle('on', b.dataset.go === (v === 'reset' ? 'login' : v))
+      b.classList.toggle('on', b.dataset.go === (v === 'reset' || v === 'verify' ? 'login' : v))
     })
   }
 
@@ -34686,7 +34811,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       old.classList.remove('on');
       nw.classList.add('on');
       S.view = v;
-      tabs.classList.toggle('off', v === 'reset');
+      tabs.classList.toggle('off', v === 'reset' || v === 'verify');
       tabs.dataset.m = v === 'reg' ? 'reg' : 'login';
       sub.textContent = SUB[v];
       syncTabs(v);
@@ -34701,8 +34826,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     old.classList.remove('on');
     nw.classList.add('on');
     S.view = v;
-    tabs.classList.toggle('off', v === 'reset');
-    if (v !== 'reset') tabs.dataset.m = v === 'reg' ? 'reg' : 'login';
+    tabs.classList.toggle('off', v === 'reset' || v === 'verify');
+    if (v !== 'reset' && v !== 'verify') tabs.dataset.m = v === 'reg' ? 'reg' : 'login';
     syncTabs(v);
     setSub(v);
     requestAnimationFrame(function() {
@@ -34763,6 +34888,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
 
   function errText(e) {
+    if (e && e.twMsg) return e.twMsg;
     var c = (e && e.code) || '';
     var BAD = 'Неверная почта или пароль. Проверьте данные и попробуйте ещё раз.';
     var M = {
@@ -34786,6 +34912,179 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)
   }
 
+  /* проверка адреса до создания аккаунта: опечатки в популярных доменах, «одноразовые» почты и домены без почтового сервера */
+  var MAIL_TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmail.ru': 'gmail.com',
+    'yandex.ry': 'yandex.ru', 'yandex.ri': 'yandex.ru', 'yadex.ru': 'yandex.ru', 'yande.ru': 'yandex.ru', 'yandx.ru': 'yandex.ru', 'yandex.com.ru': 'yandex.ru', 'mial.ru': 'mail.ru', 'mail.ry': 'mail.ru', 'mali.ru': 'mail.ru', 'maill.ru': 'mail.ru',
+    'mai.ru': 'mail.ru', 'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'yaho.com': 'yahoo.com', 'yahho.com': 'yahoo.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'bk.ry': 'bk.ru', 'inbox.ry': 'inbox.ru', 'list.ry': 'list.ru' };
+  var MAIL_TEMP = ('mailinator.com guerrillamail.com guerrillamail.net 10minutemail.com 10minutemail.net tempmail.com temp-mail.org temp-mail.io tempmail.net yopmail.com yopmail.net trashmail.com throwawaymail.com getnada.com sharklasers.com maildrop.cc ' +
+    'dispostable.com fakeinbox.com mintemail.com mohmal.com emailondeck.com tempail.com moakt.com mailnesia.com spamgourmet.com 1secmail.com 1secmail.net discard.email tmpmail.org burnermail.io mail.tm tmail.ws mytemp.email fakemail.net ' +
+    'harakirimail.com mailcatch.com spambox.us tempinbox.com throwam.com guerrillamailblock.com grr.la sharklasers.net dropmail.me emailfake.com tempr.email').split(' ');
+  var _mxCache = {};
+
+  async function dohHas(name, type) {
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function() {
+      try {
+        ctl && ctl.abort()
+      } catch (e) { TW.swallow(e, '21-account-cloud') }
+    }, 3500);
+    try {
+      var r = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type, { signal: ctl ? ctl.signal : undefined, cache: 'no-store' });
+      var j = await r.json();
+      clearTimeout(tm);
+      if (j.Status === 3) return 0;
+      return (j.Answer && j.Answer.some(function(a) {
+        return a.type === (type === 'MX' ? 15 : 1)
+      })) ? 1 : 0
+    } catch (e) {
+      clearTimeout(tm);
+      return -1
+    }
+  }
+
+  /* вернёт текст ошибки или '' (если всё нормально или проверить не удалось: офлайн не мешает регистрации) */
+  async function mailCheck(em) {
+    var dom = em.toLowerCase().split('@').pop();
+    if (MAIL_TEMP.indexOf(dom) >= 0) return 'Временные почты не принимаем. Укажите свой настоящий адрес.';
+    if (MAIL_TYPO[dom] && S.typoSeen !== em.toLowerCase()) {
+      S.typoSeen = em.toLowerCase();
+      return F('Возможно, вы имели в виду {0}? Если адрес верный — нажмите кнопку ещё раз.', em.split('@')[0] + '@' + MAIL_TYPO[dom])
+    }
+    if (_mxCache[dom] === undefined) {
+      var mx = await dohHas(dom, 'MX');
+      if (mx === 0) mx = await dohHas(dom, 'A');
+      _mxCache[dom] = mx
+    }
+    if (_mxCache[dom] === 0) return 'Такого почтового домена не существует. Проверьте адрес — вдруг в нём опечатка.';
+    return ''
+  }
+
+  /* оценка надёжности: не «сколько символов», а сколько попыток нужно, чтобы пароль подобрали */
+  var PW_COMMON = ('password pass passw0rd parol parolparol qwerty qwertyuiop qwerty123 asdfgh asdfghjkl zxcvbn zxcvbnm 1q2w3e 1q2w3e4r 1qaz2wsx qazwsx iloveyou ' +
+    'admin administrator login welcome letmein monkey dragon master hello freedom whatever trustno1 sunshine princess football baseball superman batman ' +
+    'abc123 abcdef abcd1234 secret shadow michael jordan hunter soccer killer pokemon starwars computer internet samsung iphone google tagunwheel wheel ' +
+    'privet privet123 qwertyu zaq12wsx zaq1zaq1 777777 000000 111111 123123 654321 696969 121212 112233 987654321 123456789 1234567890 12345678 123456 1234567 ' +
+    'natasha sasha masha dasha ivan maksim andrey dmitry alex anna nikita vlad kisa lubov love lyubov').split(' ');
+  var PW_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890', 'qazwsxedcrfv'];
+  var RU2EN = { 'й': 'q', 'ц': 'w', 'у': 'e', 'к': 'r', 'е': 't', 'н': 'y', 'г': 'u', 'ш': 'i', 'щ': 'o', 'з': 'p', 'х': '[', 'ъ': ']', 'ф': 'a', 'ы': 's', 'в': 'd', 'а': 'f', 'п': 'g', 'р': 'h', 'о': 'j', 'л': 'k', 'д': 'l', 'я': 'z', 'ч': 'x', 'с': 'c', 'м': 'v', 'и': 'b', 'т': 'n', 'ь': 'm', 'ё': '`' };
+  var LEET = { '0': 'o', '1': 'l', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i' };
+
+  var PW_WORDS = {};
+  'able about above accept account across action active actor admin after again agent alone along always amazing animal answer apple april around article artist august autumn babushka baby back ball bank base basket battery beach bear beautiful beauty beer before best better bike bird birthday black blue board boat body book born boss bottle brain bread bridge bright brother brown build burger business butter cake call camera candy captain card care carpet cartoon castle center chair change charlie cheese cherry chicken child chocolate church circle city class clean clock cloud club coffee cold color company computer cookie cool correct crazy cream crystal dance dark daughter dead death december deep desert diamond dinner doctor dollar door dragon dream drink drive drug druzya duck eagle earth east easy eight electric elephant email empty energy engine evening every face family famous fantasy farm fast father february fire fish five flower food football forest forever friend frog fruit future game garden gate ghost gift girl glass gold golden good grass great green group guitar hair hand happy hard head heart heaven hello help hero high history holiday home honey horse hospital house human hunter island jacket january jazz juice july jump june jungle king kitchen kitten knight kotik lady lake lamp last lemon letter life light lion little love lubov lucky lyubov magic mama march master matrix memory metal midnight milk mine monday money monkey monster moon morning moskva mother mountain mouse movie music name nature night ninja north november number ocean october office orange papa paper party password pencil people phone piano pink pirate pizza planet player pokaz pomogite pony power pretty prince princess privet purple queen rabbit rain rainbow river rock rocket rose rossiya royal runner sailor salad school secret semya shadow sheep shine silver sister sleep small smile snake snow soccer soldier solnce sonce song soul sound south space spasibo spider spring star storm strong summer sunday sunny sunshine super sweet sword table tiger time tomorrow tree turtle twelve uncle universe violet water west white wind window winter wizard wolf woman wonder world yellow young zaika zebra zero zombie zvezda'.split(' ').forEach(function(w) {
+    PW_WORDS[w] = 1
+  });
+  var TRL = { 'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e', 'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'c', 'ч': 'ch', 'ш': 'sh', 'щ': 'sh', 'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya' };
+  function translit(s) {
+    return s.toLowerCase().replace(/[а-яё]/g, function(c) {
+      return TRL[c]
+    })
+  }
+
+  function pwEval(p, ctx) {
+    var raw = p, low = p.toLowerCase(), lat = low.replace(/[а-яё]/g, function(c) {
+      return RU2EN[c] || c
+    });
+    var plain = lat.replace(/[0-9@$!]/g, function(c) {
+      return LEET[c] || c
+    }).replace(/[^a-z]/g, '');
+    var bad = '', tr = translit(raw).replace(/[0-9@$!]/g, function(c) {
+      return LEET[c] || c
+    }).replace(/[^a-z]/g, '');
+    var core = lat.replace(/^[^a-z0-9]+|[^a-z]+$/g, '').replace(/[0-9]+$/, '');
+    for (var i = 0; i < PW_COMMON.length; i++) {
+      var w = PW_COMMON[i];
+      if (lat === w || core === w || (plain && plain === w.replace(/[^a-z]/g, '') && w.length >= 4) || (tr && tr === w.replace(/[^a-z]/g, '') && w.length >= 4)) {
+        bad = 'common';
+        break
+      }
+    }
+    var pool = 0;
+    if (/[a-zа-яё]/.test(raw)) pool += 26;
+    if (/[A-ZА-ЯЁ]/.test(raw)) pool += 26;
+    if (/\d/.test(raw)) pool += 10;
+    if (/[^\w\s]/.test(raw)) pool += 32;
+    if (/\s/.test(raw)) pool += 1;
+    if (/[^\x00-\x7f]/.test(raw) && /[а-яёА-ЯЁ]/.test(raw)) pool += 6;
+    var per = Math.log(Math.max(pool, 10)) / Math.LN2, bits = 0, k = 0, n = lat.length;
+    while (k < n) {
+      var ch = lat.charAt(k), run = 1;
+      while (k + run < n && lat.charAt(k + run) === ch) run++;
+      if (run >= 3) {
+        bits += per + (run - 1) * .6;
+        k += run;
+        continue
+      }
+      var seq = 1, d = k + 1 < n ? lat.charCodeAt(k + 1) - lat.charCodeAt(k) : 0;
+      if (d === 1 || d === -1) {
+        while (k + seq < n && lat.charCodeAt(k + seq) - lat.charCodeAt(k + seq - 1) === d) seq++;
+      }
+      var row = 0, part = lat.substr(k, 3);
+      if (part.length === 3) for (var r = 0; r < PW_ROWS.length; r++) {
+        var ix = PW_ROWS[r].indexOf(part), rv = PW_ROWS[r].split('').reverse().join('').indexOf(part);
+        if (ix >= 0 || rv >= 0) {
+          row = 3;
+          var fwd = ix >= 0 ? PW_ROWS[r] : PW_ROWS[r].split('').reverse().join('');
+          var st = fwd.indexOf(part);
+          while (k + row < n && st + row < fwd.length && lat.charAt(k + row) === fwd.charAt(st + row)) row++;
+          break
+        }
+      }
+      var take = Math.max(seq >= 3 ? seq : 0, row);
+      if (take >= 3) {
+        bits += per + (take - 1) * .9;
+        k += take;
+        continue
+      }
+      var dec = lat.replace(/[0-9@$!]/g, function(c) {
+        return LEET[c] || c
+      }), wl = 0;
+      for (var L2 = Math.min(10, n - k); L2 >= 4; L2--) {
+        if (PW_WORDS[dec.substr(k, L2)] || PW_WORDS[translit(raw).substr(k, L2)]) {
+          wl = L2;
+          break
+        }
+      }
+      if (wl) {
+        bits += 11 + (/[0-9@$!]/.test(lat.substr(k, wl)) ? 3 : 0);
+        k += wl;
+        continue
+      }
+      bits += per;
+      k++
+    }
+    var yr = /(?:19|20)\d\d/.exec(raw);
+    if (yr) bits -= 6;
+    var low2 = lat;
+    (ctx || []).forEach(function(c) {
+      (c || '').toLowerCase().split(/[^a-zа-яё0-9]+/).forEach(function(x) {
+        if (x.length < 3) return;
+        var xs = [x, translit(x)];
+        for (var q = 0; q < xs.length; q++) if (low.indexOf(xs[q]) >= 0 || translit(raw).indexOf(xs[q]) >= 0) {
+          bits -= Math.min(24, x.length * 4);
+          bad = bad || 'self';
+          break
+        }
+      })
+    });
+    if (bad === 'common') bits = Math.min(bits, 12);
+    var uniq = {};
+    lat.split('').forEach(function(c) {
+      uniq[c] = 1
+    });
+    if (Object.keys(uniq).length < Math.max(3, n / 4)) bits = Math.min(bits, 18);
+    bits = Math.max(0, bits);
+    var s = bits < 30 ? 1 : bits < 45 ? 2 : bits < 62 ? 3 : 4;
+    if (n < 8) s = 1;
+    return { s: s, bits: Math.round(bits), bad: bad, ru: /[а-яё]/i.test(raw) }
+  }
+
+  function pwCtx() {
+    var v = function(id) {
+      var e = $(id);
+      return e ? e.value : ''
+    };
+    return [v('auRN'), (v('auRE') || '').split('@')[0]]
+  }
+
   function strength(p) {
     var box = $('auStr'), t = $('auStrT');
     if (!p) {
@@ -34794,16 +35093,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       t.textContent = '';
       return 0
     }
-    var s = 0;
-    if (p.length >= 8) s++;
-    if (/[a-zа-яё]/.test(p) && /[A-ZА-ЯЁ]/.test(p)) s++;
-    if (/\d/.test(p)) s++;
-    if (/[^\w\s]/.test(p) || p.length >= 12) s++;
-    if (p.length < 8) s = Math.min(s, 1);
-    if (s < 1) s = 1;
+    var e = pwEval(p, pwCtx()), s = e.s;
     box.classList.add('show');
     box.dataset.s = String(s);
-    t.textContent = ['', 'Слабый пароль', 'Средний пароль', 'Хороший пароль', 'Отличный пароль'][s];
+    var txt = ['', 'Слабый пароль', 'Средний пароль', 'Хороший пароль', 'Отличный пароль'][s];
+    if (e.bad === 'common') txt = 'Слишком простой — такие пароли подбирают первыми';
+    else if (e.bad === 'self') txt = 'Не используйте в пароле своё имя или почту';
+    else if (p.length < 8) txt = 'Слабый пароль — нужно минимум 8 символов';
+    t.textContent = L(txt) + (e.ru ? ' · ' + L('есть русские буквы, проверьте раскладку') : '');
     return s;
   }
 
@@ -34851,7 +35148,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       if (!NAMERE.test(nm)) return fail('Введите имя — любое, до 24 символов.', 'auRN');
       if (!validEmail(em)) return fail(BADMAIL, 'auRE');
       if (pw.length < 8) return fail('Пароль — минимум 8 символов.', 'auRP');
+      var pe = pwEval(pw, pwCtx());
+      if (pe.bad === 'common') return fail('Этот пароль слишком простой — его подбирают первым. Придумайте другой.', 'auRP');
       run(fr.querySelector('.au-btn'), async function() {
+        var mc = await mailCheck(em);
+        if (mc) {
+          var me = new Error(mc);
+          me.twMsg = mc;
+          throw me
+        }
         await ensure();
         S.regName = nm;
         S.justReg = true;
@@ -35147,7 +35452,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
 
   function nameOf(u) {
-    return (u && (u.displayName || (u.email || '').split('@')[0])) || 'Игрок'
+    return (u && (u.displayName || (u.email || '').split('@')[0])) || 'Пользователь'
   }
 
   var AVMEM = null, AVO = null, AVOK = 'tw_acc_avo';
@@ -35497,6 +35802,11 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       var n = $('taNameIn').value.trim();
       if (!NAMERE.test(n)) {
         say('Введите имя — любое, до 24 символов.');
+        return
+      }
+      /* имя не изменилось: ничего не пишем ни в аккаунт, ни в облако, просто закрываем панель */
+      if (S.user && n === nameOf(S.user)) {
+        closePanel();
         return
       }
       try {
@@ -35983,6 +36293,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         CR.ox = (st && st.x || 0) * V0;
         CR.oy = (st && st.y || 0) * V0
       }
+      CR.base = (st && st.keep) ? { z: CR.z, x: CR.ox / $('tcrCv').width, y: CR.oy / $('tcrCv').width } : null;
       cropDraw();
       $('twCrop').classList.add('show');
     };
@@ -36243,6 +36554,118 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     }, 480);
   }
 
+  /* маленькая аватарка в шапке: тает и собирается синхронно с большой (раньше менялась мгновенно) */
+  var MFX = { ghosts: [], held: [] };
+
+  function miniEls() {
+    var out = [];
+    ['accBtn', 'accBtnTop'].forEach(function(id) {
+      var b = $(id);
+      if (!b || !b.getClientRects().length) return;
+      var av = b.querySelector('.acc-av');
+      if (av) out.push({ b: b, av: av })
+    });
+    return out
+  }
+
+  /* слепок того, как кнопка выглядит сейчас: плавающий круг с тем же фоном и буквой */
+  function miniLook(m) {
+    var av = m.av, cs = getComputedStyle(av), g = document.createElement('span'), bb = av.querySelector('b');
+    g.className = 'acc-gh';
+    g.style.cssText = 'left:' + av.offsetLeft + 'px;top:' + av.offsetTop + 'px;width:' + av.offsetWidth + 'px;height:' + av.offsetHeight + 'px;background-image:' + cs.backgroundImage + ';background-color:' + cs.backgroundColor + ';background-size:' + cs.backgroundSize + ';background-position:' + cs.backgroundPosition + ';background-repeat:' + cs.backgroundRepeat + ';box-shadow:' + cs.boxShadow + ';color:' + cs.color + ';font-size:' + cs.fontSize;
+    if (m.b.classList.contains('in') && !av.classList.contains('ph') && bb) g.textContent = bb.textContent;
+    return g
+  }
+
+  function miniFxClear() {
+    MFX.ghosts.forEach(function(g) {
+      try {
+        g.remove()
+      } catch (e) { TW.swallow(e, '21-account-cloud') }
+    });
+    MFX.ghosts = [];
+    MFX.held.forEach(function(a) {
+      a.style.transition = '';
+      a.style.opacity = ''
+    });
+    MFX.held = []
+  }
+
+  function miniFxStart(mode, total) {
+    try {
+      var held = MFX.held.slice();
+      miniFxClear();
+      miniEls().forEach(function(m) {
+        var wasHeld = held.indexOf(m.av) >= 0, g = null;
+        if (!wasHeld) {
+          g = miniLook(m);
+          m.b.appendChild(g);
+          MFX.ghosts.push(g)
+        }
+        if (mode === 'out') {
+          if (g) {
+            var a = g.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: .55, transform: 'scale(.94)', offset: .45 }, { opacity: 0, transform:
+                'scale(.74)' }], { duration: Math.max(600, total * .96), easing: 'cubic-bezier(.4,0,.9,.55)', fill: 'forwards' });
+            a.onfinish = function() {
+              try {
+                g.remove()
+              } catch (e) { TW.swallow(e, '21-account-cloud') }
+            }
+          }
+          m.av.style.transition = 'none';
+          m.av.style.opacity = '0';
+          MFX.held.push(m.av)
+        } else {
+          m.av.style.opacity = '';
+          if (g) {
+            var a2 = g.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.78)' }], { duration: total * .4, easing:
+                'cubic-bezier(.4,0,.9,.55)', fill: 'forwards' });
+            a2.onfinish = function() {
+              try {
+                g.remove()
+              } catch (e) { TW.swallow(e, '21-account-cloud') }
+            }
+          }
+          m.av.animate([{ opacity: 0, transform: 'scale(.82)' }, { opacity: 0, transform: 'scale(.82)', offset: .42 }, { opacity: 1, transform: 'scale(1)' }], {
+            duration: total,
+            easing: 'cubic-bezier(.3,.6,.4,1)'
+          })
+        }
+      })
+    } catch (e) { TW.swallow(e, '21-account-cloud') }
+  }
+
+  /* аватарку убрали: после растворения на кнопке плавно проявляется буква */
+  function miniReveal() {
+    try {
+      MFX.held.forEach(function(a) {
+        a.style.transition = 'opacity .45s ease';
+        a.style.opacity = '';
+        a.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1.1)', offset: .55 }, { transform: 'scale(1)' }], { duration: 620, easing:
+            'cubic-bezier(.3,.6,.4,1)' })
+      });
+      var h = MFX.held.slice();
+      setTimeout(function() {
+        h.forEach(function(a) {
+          a.style.transition = ''
+        })
+      }, 520);
+      MFX.held = []
+    } catch (e) { TW.swallow(e, '21-account-cloud') }
+  }
+
+  /* большая аватарка собралась: маленькая «щёлкает» так же, как она */
+  function miniPulse() {
+    try {
+      miniEls().forEach(function(m) {
+        m.av.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)', offset: .28 }, { transform: 'scale(.96)', offset: .56 }, { transform: 'scale(1)' }], {
+          duration: 720,
+          easing: 'cubic-bezier(.3,.6,.4,1)'
+        })
+      })
+    } catch (e) { TW.swallow(e, '21-account-cloud') }
+  }
+
   function fxAvatar(mode, url, swap, done) {
     cardTop(function() {
       fxAvatar0(mode, url, swap, done)
@@ -36347,6 +36770,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       box.classList.add('fxing');
       fxSound(mode, total, P);
       fxHaptic(mode, total);
+      miniFxStart(mode, total);
       av.style.transition = 'none';
       if (mode === 'in') av.style.opacity = '0';
       if (swap) swap();
@@ -36432,6 +36856,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             av.style.transition = 'none';
             av.style.opacity = '';
             cv.remove();
+            miniPulse();
             box.classList.remove('fxing');
             requestAnimationFrame(function() {
               requestAnimationFrame(function() {
@@ -36462,6 +36887,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             cv.remove()
           }, 560);
           fxLock(false);
+          if (!done) miniReveal();
           if (done) done()
         }
       }
@@ -36472,6 +36898,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           cv.remove();
           box.classList.remove('fxing');
           av.style.opacity = '';
+          miniFxClear();
           fxLock(false)
         }
       }, 11000);
@@ -36642,6 +37069,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       if (!S.user) {
         say('Войдите в аккаунт, чтобы сохранить фото');
         return
+      }
+      /* фото открыли для правки и ничего не двигали: ничего не сохраняем, просто закрываем окно */
+      if (CR.base) {
+        var VB = $('tcrCv').width;
+        if (Math.abs(CR.z - CR.base.z) < .002 && Math.abs(CR.ox / VB - CR.base.x) < .001 && Math.abs(CR.oy / VB - CR.base.y) < .001) {
+          closeCrop();
+          return
+        }
       }
       CR.busy = true;
       var ok = $('tcrOk');
@@ -36917,6 +37352,102 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     }
   }
 
+  /* сервис открывается только после подтверждения почты */
+  var VER = { t: 0, cd: 0, cdT: 0, busy: false };
+
+  function needVerify(u) {
+    return !!(u && u.email && !u.emailVerified)
+  }
+
+  async function verCheck(manual) {
+    if (!S.needVer || !S.user || VER.busy) return;
+    VER.busy = true;
+    var btn = $('auVOk');
+    if (manual) btn.classList.add('load');
+    try {
+      try {
+        await S.user.reload()
+      } catch (e) {
+        if (manual) fail(errText(e), null);
+        return
+      }
+      if (S.user && S.user.emailVerified) {
+        S.needVer = false;
+        clearInterval(VER.t);
+        await onUser(S.user)
+      } else if (manual) {
+        fail('Почта пока не подтверждена. Перейдите по ссылке из письма и нажмите ещё раз.', null)
+      }
+    } finally {
+      VER.busy = false;
+      btn.classList.remove('load')
+    }
+  }
+
+  function verCooldown(sec) {
+    var b = $('auVRe');
+    clearInterval(VER.cdT);
+    VER.cd = sec;
+    var tick = function() {
+      if (VER.cd <= 0) {
+        clearInterval(VER.cdT);
+        b.disabled = false;
+        b.textContent = L('Отправить письмо ещё раз');
+        return
+      }
+      b.disabled = true;
+      b.textContent = F('Повторно через {0} с', VER.cd);
+      VER.cd--
+    };
+    tick();
+    if (sec > 0) VER.cdT = setInterval(tick, 1000)
+  }
+
+  function showVerify(u) {
+    var was = gateVisible();
+    S.needVer = true;
+    showGate();
+    $('auVT').textContent = F('Мы отправили письмо на {0}. Откройте его и перейдите по ссылке — сервис откроется сразу после подтверждения. Загляните и в «Спам».', u.email);
+    setView('verify', !was || S.view === 'login' && !was);
+    clearInterval(VER.t);
+    VER.t = setInterval(function() {
+      verCheck(false)
+    }, 4000);
+    if (VER.cd <= 0) verCooldown(0)
+  }
+
+  function bindVerify() {
+    $('auVOk').addEventListener('click', function() {
+      verCheck(true)
+    });
+    $('auVRe').addEventListener('click', async function() {
+      if (!S.user || VER.cd > 0) return;
+      verCooldown(60);
+      try {
+        await S.m.auth.sendEmailVerification(S.user);
+        good(F('Письмо отправлено на {0}', S.user.email))
+      } catch (e) {
+        verCooldown(0);
+        fail(errText(e), null)
+      }
+    });
+    $('auVOut').addEventListener('click', async function() {
+      S.needVer = false;
+      clearInterval(VER.t);
+      try {
+        sessionStorage.removeItem(GUEST)
+      } catch (e) { TW.swallow(e, '21-account-cloud') }
+      try {
+        await S.m.auth.signOut(S.auth)
+      } catch (e) { TW.swallow(e, '21-account-cloud') }
+      setView('login');
+      showGate()
+    });
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible' && S.needVer) verCheck(false)
+    })
+  }
+
   async function onUser(u) {
     S.user = u;
     if (u) {
@@ -36933,6 +37464,11 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         } catch (e) { TW.swallow(e, '21-account-cloud') }
       }
       S.regName = null;
+      if (needVerify(u)) {
+        renderAcc();
+        showVerify(u);
+        return
+      }
       lset(HINT, '1');
       try {
         sessionStorage.removeItem(GUEST)
@@ -36958,6 +37494,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         else html.classList.remove('tw-gate-on');
       }
     } else {
+      S.needVer = false;
+      clearInterval(VER.t);
       S.synced = false;
       signalStop();
       ldel(HINT);
@@ -37101,6 +37639,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   sub.textContent = SUB.login;
   if (html.classList.contains('tw-gate-on')) gate.classList.add('show');
   bindForms();
+  bindVerify();
   bindAcc();
   bindAvatar();
   bindLang();
@@ -38793,6 +39332,9 @@ window.twPwFx = function(inp, show) {
 
 #twTour .tt-p.typing .tt-t::after {
   content: '▍';
+  display: inline-block;
+  width: 0;
+  overflow: visible;
   margin-left: 1px;
   color: rgb(var(--c-a9ec5d));
   animation: ttBlink .7s steps(1) infinite;
@@ -39088,6 +39630,41 @@ html.tt-on #toast {
     animation: none;
   }
 }
+
+/* финальный распад знакомства */
+#twTour .tt-dis {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+#twTour .tt-dp {
+  position: fixed;
+  pointer-events: none;
+  font: 700 14px/1 "SF Mono",Menlo,Consolas,monospace;
+  font-style: normal;
+  color: rgb(var(--c-d9ff91));
+  text-shadow: 0 0 8px rgb(var(--c-a9ec5d) / .8);
+  opacity: 0;
+}
+
+#twTour.dis .tt-cap {
+  opacity: 0;
+  filter: blur(9px);
+  transform: scale(.96) translateY(-10px);
+  transition: opacity .9s ease,filter .9s ease,transform .9s ease;
+}
+
+#twTour.dis .tt-ring,
+#twTour.dis .tt-ptr,
+#twTour.dis .tt-xx {
+  opacity: 0;
+  transition: opacity .5s;
+}
+
 </style>
 <!-- [33] ЗНАКОМСТВО С TAGUNWHEEL (интерактивный тур) -->
 <script>
@@ -39415,13 +39992,19 @@ html.tt-on #toast {
         "Il tuo profilo avrà un nome e un avatar, e cambiano con la stessa eleganza. Accedi e guarda con i tuoi occhi! 🐬",
         "你的个人资料里会有名字和头像，它们的切换同样漂亮。登录后亲自看看吧！🐬", "プロフィールには名前とアバターがあり、同じくらい美しく切り替わります。ログインして、ご自身で見てみてください！🐬", "프로필에는 이름과 아바타가 있고, 똑같이 예쁘게 바뀌어요. 로그인하고 직접 확인해 보세요! 🐬",
         "سيكون في ملفك الشخصي اسم وصورة رمزية، وهما يتغيران بالجمال نفسه. سجّل الدخول وشاهد بنفسك! 🐬"],
-    "And here is the profile! Every player has their own name and avatar here. We will show how beautifully they change. We will not touch your real data!":
-        ["Et voici le profil ! Chaque joueur y a son nom et son avatar. Nous allons montrer comme ils changent joliment. Nous ne toucherons pas à vos vraies données !",
-        "¡Y aquí está el perfil! Cada jugador tiene aquí su nombre y su avatar. Te mostraremos lo bonito que cambian. ¡No tocaremos tus datos reales!",
-        "Und hier ist das Profil! Jeder Spieler hat hier seinen Namen und seinen Avatar. Wir zeigen, wie schön sie sich ändern. Ihre echten Daten rühren wir nicht an!",
-        "Ed ecco il profilo! Ogni giocatore ha qui il suo nome e il suo avatar. Ti mostreremo come cambiano con eleganza. Non toccheremo i tuoi dati reali!",
-        "这就是个人资料！每位玩家在这里都有自己的名字和头像。我们来演示它们切换得有多漂亮。不会动你的真实数据！", "これがプロフィールです！プレイヤーごとに、自分の名前とアバターがあります。切り替わる様子をお見せします。本物のデータには触れません！",
-        "여기가 프로필이에요! 플레이어마다 자기 이름과 아바타가 있어요. 얼마나 예쁘게 바뀌는지 보여 드릴게요. 실제 데이터는 건드리지 않아요!", "وهذا هو الملف الشخصي! لكل لاعب هنا اسمه وصورته الرمزية. سنُريك كم يتغيران بجمال. لن نمسّ بياناتك الحقيقية!"],
+    "And here is the profile! Every person has their own name and avatar here. We will show how beautifully they change. We will not touch your real data!":
+        ["Et voici le profil ! Chaque personne y a son nom et son avatar. Nous allons montrer comme ils changent joliment. Nous ne toucherons pas à vos vraies données !",
+        "¡Y aquí está el perfil! Cada persona tiene aquí su nombre y su avatar. Te mostraremos lo bonito que cambian. ¡No tocaremos tus datos reales!",
+        "Und hier ist das Profil! Jeder Mensch hat hier seinen Namen und seinen Avatar. Wir zeigen, wie schön sie sich ändern. Ihre echten Daten rühren wir nicht an!",
+        "Ed ecco il profilo! Ogni persona ha qui il suo nome e il suo avatar. Ti mostreremo come cambiano con eleganza. Non toccheremo i tuoi dati reali!",
+        "这就是个人资料！每个人在这里都有自己的名字和头像。我们来演示它们切换得有多漂亮。不会动你的真实数据！", "これがプロフィールです！一人ひとりに、自分の名前とアバターがあります。切り替わる様子をお見せします。本物のデータには触れません！",
+        "여기가 프로필이에요! 사람마다 자기 이름과 아바타가 있어요. 얼마나 예쁘게 바뀌는지 보여 드릴게요. 실제 데이터는 건드리지 않아요!", "وهذا هو الملف الشخصي! لكل شخص هنا اسمه وصورته الرمزية. سنُريك كم يتغيران بجمال. لن نمسّ بياناتك الحقيقية!"],
+    "The colours never repeat: each time they are picked at random from the chosen theme. Every theme has about a hundred shades that go well together, and across all themes there are more than fifteen hundred 🎨":
+        ["Les couleurs ne se répètent pas : à chaque fois, elles sont choisies au hasard dans le thème. Chaque thème compte une centaine de nuances qui vont bien ensemble, et tous thèmes confondus il y en a plus de quinze cents 🎨", "Los colores no se repiten: cada vez se eligen al azar del tema elegido. Cada tema tiene unos cien tonos que combinan bien, y entre todos los temas hay más de mil quinientos 🎨", "Die Farben wiederholen sich nicht: Jedes Mal werden sie zufällig aus dem gewählten Thema gewählt. Jedes Thema hat etwa hundert Töne, die gut zusammenpassen, und über alle Themen hinweg sind es mehr als fünfzehnhundert 🎨", "I colori non si ripetono: ogni volta vengono scelti a caso dal tema scelto. Ogni tema ha un centinaio di tonalità che stanno bene insieme, e in tutti i temi sono più di millecinquecento 🎨", "颜色不会重复：每次都从所选主题中随机挑选。每个主题约有一百种搭配和谐的色调，所有主题加起来超过一千五百种 🎨", "色は繰り返されません。毎回、選んだテーマの中からランダムに選ばれます。各テーマには相性のいい色が約100色あり、全テーマ合わせて1500色以上あります 🎨", "색은 겹치지 않아요. 매번 선택한 테마에서 무작위로 골라요. 테마마다 서로 잘 어울리는 색이 약 백 가지씩 있고, 모든 테마를 합치면 천오백 가지가 넘어요 🎨", "الألوان لا تتكرر: في كل مرة تُختار عشوائيًا من السمة المحددة. لكل سمة نحو مئة درجة متناسقة، وعبر كل السمات يزيد العدد على ألف وخمسمئة 🎨"],
+    "We are about to spin! But first we quickly switch on “Winner elimination”: the sector that wins will beautifully vanish from the wheel. Watch!":
+        ["On va tourner ! Mais d’abord, on active vite « Élimination du gagnant » : le secteur gagnant disparaîtra joliment de la roue. Regardez !", "¡Vamos a girar! Pero primero activamos rápido «Eliminar al ganador»: el sector ganador desaparecerá con elegancia de la ruleta. ¡Mira!", "Gleich drehen wir! Aber zuerst schalten wir kurz „Gewinner ausscheiden“ ein: Der Gewinnersektor verschwindet schön vom Rad. Schauen Sie!", "Stiamo per girare! Ma prima attiviamo al volo «Eliminazione del vincitore»: il settore vincente scomparirà con eleganza dalla ruota. Guarda!", "马上开转！不过先快速打开“淘汰获胜者”：中奖的扇区会漂亮地从转盘上消失。请看！", "もうすぐ回します！その前に「当選者を除外」をさっとオンにします。当たったセクターがホイールからきれいに消えますよ。見ていてください！", "곧 돌릴게요! 그 전에 ‘당첨자 제외’를 얼른 켤게요. 당첨된 섹터가 룰렛에서 예쁘게 사라져요. 지켜보세요!", "سندير العجلة الآن! لكن أولًا نفعّل بسرعة «إقصاء الفائز»: سيختفي القطاع الفائز بجمال من العجلة. شاهد!"],
+    "And the winner is announced! See, the sector dissolved and left the wheel: you can play by elimination until only one remains. Pretty, isn’t it? 🙃":
+        ["Et le gagnant est annoncé ! Voyez, le secteur s’est dissous et a quitté la roue : on peut jouer par élimination jusqu’à ce qu’il n’en reste qu’un. Joli, non ? 🙃", "¡Y el ganador está anunciado! Mira, el sector se disolvió y salió de la ruleta: puedes jugar por eliminación hasta que quede uno. ¿Bonito, verdad? 🙃", "Und der Gewinner steht fest! Sehen Sie, der Sektor hat sich aufgelöst und das Rad verlassen: So kann man bis zum letzten übrigen Eintrag ausscheiden lassen. Schön, oder? 🙃", "Ed ecco il vincitore! Vedi, il settore si è dissolto ed è uscito dalla ruota: puoi giocare per eliminazione finché ne resta uno. Bello, vero? 🙃", "获胜者揭晓！看，那个扇区溶解并离开了转盘：你可以一直淘汰，直到只剩一个。漂亮吧？🙃", "当選者が決まりました！ほら、セクターが溶けてホイールから消えましたね。最後の一つになるまで除外していく遊び方もできます。きれいでしょう？🙃", "당첨자가 발표됐어요! 보세요, 섹터가 녹아서 룰렛에서 사라졌죠. 하나만 남을 때까지 제외하며 즐길 수도 있어요. 예쁘죠? 🙃", "وأُعلن الفائز! انظر، ذاب القطاع وغادر العجلة: يمكنك اللعب بالإقصاء حتى يبقى واحد فقط. جميل، أليس كذلك؟ 🙃"],
     "Let’s start with the name. Watch it!": ["Commençons par le nom. Regardez-le bien !", "Empecemos por el nombre. ¡Míralo bien!",
         "Beginnen wir mit dem Namen. Schauen Sie genau hin!", "Cominciamo dal nome. Guardalo bene!", "先从名字开始。请盯紧它！",
         "まずは名前から。よく見ていてください！", "이름부터 시작해요. 잘 보세요!", "نبدأ بالاسم. راقبه جيدًا!"],
@@ -39630,6 +40213,41 @@ html.tt-on #toast {
         g.connect(c.destination);
         o.start(t);
         o.stop(t + .03)
+      } catch (e) { TW.swallow(e, '34-tour') }
+    },
+    /* финал: всё сделанное во время показа рассыпается и тает: глухой удар, затухающая россыпь искр и дрожь в такт */
+    dissolve: () => {
+      try {
+        const c = ensureAudio();
+        if (c && c.state === 'running') {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(140, t);
+          o.frequency.exponentialRampToValueAtTime(42, t + .4);
+          g.gain.setValueAtTime(.0001, t);
+          g.gain.exponentialRampToValueAtTime(.2, t + .02);
+          g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+          o.connect(g);
+          g.connect(c.destination);
+          o.start(t);
+          o.stop(t + .5);
+          for (let i = 0; i < 34; i++) {
+            const tt = t + .05 + i * .062 + Math.random() * .03, f = 2600 * Math.pow(.88, i / 2) * (1 + Math.random() * .1),
+                o2 = c.createOscillator(), g2 = c.createGain();
+            o2.type = 'sine';
+            o2.frequency.setValueAtTime(f, tt);
+            g2.gain.setValueAtTime(.0001, tt);
+            g2.gain.exponentialRampToValueAtTime(.022 * (1 - i / 44), tt + .004);
+            g2.gain.exponentialRampToValueAtTime(.0001, tt + .1);
+            o2.connect(g2);
+            g2.connect(c.destination);
+            o2.start(tt);
+            o2.stop(tt + .12)
+          }
+        }
+        hap('glitchBig');
+        for (let k = 1; k <= 8; k++) setTimeout(() => hap('glitch'), k * 190);
+        setTimeout(() => hap('tick'), 1900)
       } catch (e) { TW.swallow(e, '34-tour') }
     },
     fan: () => {
@@ -39864,6 +40482,32 @@ html.tt-on #toast {
     width: TOUCH ? 28 : 1,
     height: TOUCH ? 28 : 1
   });
+  /* плавное изменение высоты окна комментария: ничего не прыгает, даже если текст длиннее */
+  const fitP = (p, anim) => {
+    try {
+      const h0 = p.offsetHeight;
+      p.style.transition = 'none';
+      p.style.height = 'auto';
+      const h1 = p.offsetHeight;
+      if (!anim || Math.abs(h1 - h0) < 1) {
+        p.style.height = '';
+        void p.offsetWidth;
+        p.style.transition = '';
+        return
+      }
+      p.style.height = h0 + 'px';
+      p.style.overflow = 'hidden';
+      void p.offsetWidth;
+      p.style.transition = 'height .42s cubic-bezier(.22,1,.36,1)';
+      p.style.height = h1 + 'px';
+      setTimeout(() => {
+        p.style.height = '';
+        p.style.overflow = '';
+        p.style.transition = ''
+      }, 470)
+    } catch (e) { TW.swallow(e, '34-tour') }
+  };
+
   function mkHelpers(tok) {
     const dead = () => S.tok !== tok || !S.on;
     const chk = () => {
@@ -39903,8 +40547,19 @@ html.tt-on #toast {
       say: async(a, hold) => {
         chk();
         const txt = L(a), p = q('p'), T = p.firstChild, Rm = p.lastChild, ch = Array.from(txt), n = ch.length;
+        S.lastTxt = txt;
+        const hidden = R.classList.contains('q');
         T.textContent = '';
         Rm.textContent = txt;
+        fitP(p, !hidden);
+        if (hidden) {
+          /* окно появляется сразу пустым нужного размера и на нужном месте, а текст печатается с первой буквы */
+          S.place = 3;
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          chk();
+          R.classList.remove('q');
+          await h.raw(260)
+        }
         p.classList.add('typing');
         for (let i = 1; i <= n; i++) {
           chk();
@@ -39937,21 +40592,43 @@ html.tt-on #toast {
         S.el = null;
         R.classList.remove('hl');
         await h.quiet(true);
+        {
+          /* пока окно спрятано, старый текст стираем: при возвращении не мелькает прежний комментарий */
+          const p = q('p');
+          p.firstChild.textContent = '';
+          p.lastChild.textContent = ''
+        }
         try {
           await fn();
           chk();
-          await h.raw(500)
+          await h.raw(400)
         } finally {
           if (!dead()) {
             R.classList.remove('ptr', 'pd', 'hd')
           }
         }
+        chk()
+      },
+      /* если страница прокручена и нужная кнопка уехала под шапку или за экран, сначала возвращаем её на виду */
+      seen: async el => {
         chk();
-        R.classList.remove('q');
-        await h.raw(520)
+        if (!el || !el.getBoundingClientRect) return;
+        if (el.closest && (el.closest('header') || el.closest('#twAcc,.modal,#modal,#sectorPop,#wheelPop,#themePop,#exModal,#ask,#twWheelMenu'))) return;
+        if (!(window.scrollY > 1)) return;
+        const hd = document.querySelector('header'), hb = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, c = ctr(el), vh = innerHeight;
+        if (c.y > hb + 8 && c.y < vh - 8) return;
+        const want = Math.max(0, Math.round(window.scrollY + c.y - Math.max(hb + 90, vh * .3)));
+        try {
+          window.scrollTo({ top: want, behavior: 'smooth' })
+        } catch (e) {
+          window.scrollTo(0, want)
+        }
+        await h.until(() => Math.abs(window.scrollY - want) < 2, 1400, 60);
+        await h.raw(160)
       },
       moveTo: async(t, ms) => {
         chk();
+        if (t && t.nodeType) await h.seen(t);
         const p = (t && t.nodeType) ? ctr(t) : t;
         if (!p) return;
         const pe = R.querySelector('.tt-ptr');
@@ -40279,6 +40956,8 @@ html.tt-on #toast {
       h.ring(pick('#wheelStage'));
       await h.say(['Вот это поворот! Каждому варианту досталась своя краска, и всё это крутится, переливается и дышит 💚',
           'What a twist! Every option got its own colour, and it all spins, shimmers and breathes 💚']);
+      await h.say(['Цвета не повторяются: каждый раз они выбираются случайно из выбранной темы. В каждой теме около сотни оттенков, которые дружат между собой, а на все темы их больше полутора тысяч 🎨',
+          'The colours never repeat: each time they are picked at random from the chosen theme. Every theme has about a hundred shades that go well together, and across all themes there are more than fifteen hundred 🎨']);
     }
   },
   {
@@ -40412,8 +41091,8 @@ html.tt-on #toast {
         return
       }
       h.ring(ab);
-      await h.say(['А вот и профиль! У каждого игрока здесь своё имя и своя аватарка. Сейчас покажем, как красиво они меняются. Ваши настоящие данные мы не тронем!',
-          'And here is the profile! Every player has their own name and avatar here. We will show how beautifully they change. We will not touch your real data!']);
+      await h.say(['А вот и профиль! У каждого человека здесь своё имя и своя аватарка. Сейчас покажем, как красиво они меняются. Ваши настоящие данные мы не тронем!',
+          'And here is the profile! Every person has their own name and avatar here. We will show how beautifully they change. We will not touch your real data!']);
       await h.act(async() => {
         await openAccCard();
         await h.w(1800)
@@ -40421,9 +41100,13 @@ html.tt-on #toast {
       h.ring($('taName'));
       await h.say(['Начнём с имени. Смотрите на него!', 'Let’s start with the name. Watch it!'], 1200);
       const orig = $('taName').textContent, test = L(['Нео 🐬', 'Neo 🐬']);
+      let shown = orig;
       const nameFx = async to => {
         await openAccCard();
         await new Promise(res => au.cardTop(res));
+        /* карточка при открытии перерисовывается и возвращает настоящее имя: ставим то, что было на экране, иначе обратной анимации нечего показывать */
+        $('taName').textContent = shown;
+        shown = to;
         let nf = null;
         try {
           nf = twNameFxBegin(to, [{ sel: '#taName', z: 'var(--z-auth)' }])
@@ -40587,17 +41270,43 @@ html.tt-on #toast {
       await h.panel(false);
       const sb = pick('#spinBtn');
       h.ring(sb);
+      await h.say(['Сейчас крутим! Но сначала быстро включим «Выбывание победителя»: выпавший сектор будет красиво исчезать с колеса. Смотрим!',
+          'We are about to spin! But first we quickly switch on “Winner elimination”: the sector that wins will beautifully vanish from the wheel. Watch!'],
+          900);
+      const rw = $('removeWinner');
+      await h.act(async() => {
+        await h.panel(true);
+        const lb = rw && (rw.closest('label') || rw);
+        if (lb) await h.scrollTo(lb);
+        if (rw && !rw.checked) await h.tap(lb);
+        if (rw && !rw.checked) {
+          rw.checked = true;
+          fire(rw, ['input', 'change'])
+        }
+        await h.raw(700);
+        await h.panel(false);
+        await h.raw(300)
+      });
+      h.ring(sb);
       await h.say(['Ну всё, момент истины. Весь мир затаил дыхание…', 'This is it, the moment of truth. The whole world holds its breath…'],
-          1400);
+          1200);
       await h.act(async() => {
         await h.tap(sb);
         await h.until(() => flag('spinning'), 4000);
         await h.until(() => !flag('spinning'), 45000, 150);
-        await h.w(2400)
+        await h.w(2400);
+        await h.settled(9000)
       });
       h.ring(pick('#resultCard'));
-      await h.say(['И победитель объявлен! Ну как, красиво? Нам самим тоже нравится 🙃 Честное слово, мы пересматриваем это каждый день.',
-          'And the winner is announced! Pretty, isn’t it? We love it too 🙃 Honestly, we rewatch this every single day.']);
+      await h.say(['И победитель объявлен! Видите, сектор растворился и ушёл с колеса: так можно играть на выбывание, пока не останется один. Ну как, красиво? 🙃',
+          'And the winner is announced! See, the sector dissolved and left the wheel: you can play by elimination until only one remains. Pretty, isn’t it? 🙃']);
+      /* возвращаем обычный режим тихо, без лишних движений */
+      try {
+        if (rw && rw.checked) {
+          rw.checked = false;
+          fire(rw, ['input', 'change'])
+        }
+      } catch (e) { TW.swallow(e, '34-tour') }
     }
   },
   {
@@ -41035,6 +41744,94 @@ html.tt-on #toast {
     go(0);
   }
 
+  /* финальный распад: окно и подсветка рассыпаются искрами, по экрану проходит «цифровой дождь», а под ним сайт тихо возвращается в исходный вид */
+  function dissolveFx() {
+    return new Promise(res => {
+      try {
+        const rr = R;
+        let rm = false;
+        try {
+          rm = matchMedia('(prefers-reduced-motion:reduce)').matches
+        } catch (e) { TW.swallow(e, '34-tour') }
+        if (!rr || rm) {
+          res();
+          return
+        }
+        sfx.dissolve();
+        const GL = (typeof MX_GLYPHS !== 'undefined' && MX_GLYPHS.length) ? MX_GLYPHS : '01ｱｲｳｴｵｶｷｸｹｺ#$%&*+='.split('');
+        let col = [169, 236, 93];
+        try {
+          col = mxRGB()
+        } catch (e) { TW.swallow(e, '34-tour') }
+        const cr = CAP.getBoundingClientRect();
+        for (let i = 0; i < 46; i++) {
+          const d = document.createElement('i');
+          d.className = 'tt-dp';
+          d.textContent = GL[Math.random() * GL.length | 0];
+          d.style.left = (cr.left + Math.random() * cr.width).toFixed(1) + 'px';
+          d.style.top = (cr.top + Math.random() * cr.height).toFixed(1) + 'px';
+          rr.appendChild(d);
+          const dx = (Math.random() - .5) * 120, dy = -(40 + Math.random() * 170), dl = Math.random() * 520, du = 900 + Math.random() * 900;
+          const a = d.animate([{ opacity: 0, transform: 'translate(0,0) scale(1)' }, { opacity: 1, transform: 'translate(' + (dx * .2) + 'px,' + (dy * .15) + 'px) scale(1.15)', offset: .18 }, { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + ((Math.random() - .5) * 200) + 'deg) scale(.4)' }], { duration: du, delay: dl, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'both' });
+          a.onfinish = () => d.remove()
+        }
+        rr.classList.add('dis');
+        const W = innerWidth, Hh = innerHeight, fs = W < 600 ? 15 : 18, cv = document.createElement('canvas');
+        cv.className = 'tt-dis';
+        cv.width = W;
+        cv.height = Hh;
+        rr.appendChild(cv);
+        const c = cv.getContext('2d'), cols = Math.ceil(W / fs), st = [];
+        for (let i = 0; i < cols; i++) st.push({
+          x: i * fs + fs / 2,
+          d: Math.random() * 1000,
+          v: 620 + Math.random() * 520,
+          len: 8 + (Math.random() * 9 | 0),
+          g: Array.from({ length: 20 }, () => GL[Math.random() * GL.length | 0])
+        });
+        c.font = '700 ' + fs + 'px "SF Mono",Menlo,Consolas,monospace';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        let t0 = 0;
+        const end = 1000 + (Hh + 260) / 620 * 1000 + 200;
+        const frame = now => {
+          if (!cv.isConnected) {
+            res();
+            return
+          }
+          if (!t0) t0 = now;
+          const t = now - t0;
+          c.clearRect(0, 0, W, Hh);
+          for (const s of st) {
+            const e = t - s.d;
+            if (e < 0) continue;
+            const head = e * s.v / 1000 - 20;
+            for (let j = 0; j < s.len; j++) {
+              const y = head - j * fs;
+              if (y < -fs || y > Hh + fs) continue;
+              if (Math.random() < .05) s.g[j] = GL[Math.random() * GL.length | 0];
+              const a = j === 0 ? 1 : Math.pow(1 - j / s.len, 1.5);
+              c.globalAlpha = a * .95;
+              c.fillStyle = j === 0 ? '#eaffc4' : 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+              c.fillText(s.g[j], s.x, y)
+            }
+          }
+          c.globalAlpha = 1;
+          if (t < end) requestAnimationFrame(frame);
+          else {
+            cv.remove();
+            res()
+          }
+        };
+        requestAnimationFrame(frame);
+        setTimeout(res, 6000)
+      } catch (e) {
+        TW.swallow(e, '34-tour');
+        res()
+      }
+    })
+  }
+
   async function end(opt) {
     if (!S.on || S.ending) return;
     S.ending = true;
@@ -41042,6 +41839,8 @@ html.tt-on #toast {
     try {
       R.classList.remove('hl')
     } catch (e) { TW.swallow(e, '34-tour') }
+    const fxP = (opt && opt.done) ? dissolveFx() : null;
+    if (fxP) await sleep(650);
     let n = 0;
     while (busyNow() && n++ < 80) await sleep(150);
     await closeStuff();
@@ -41083,6 +41882,7 @@ html.tt-on #toast {
     try {
       if (sideCollapsed !== S.side0) setCollapsed(S.side0)
     } catch (e) { TW.swallow(e, '34-tour') }
+    if (fxP) await fxP;
     R.classList.remove('on', 'hl', 'q');
     const rr = R;
     setTimeout(() => {
@@ -41098,9 +41898,11 @@ html.tt-on #toast {
     S.ending = false;
     setFlags(!!(opt && opt.done));
     if (opt && opt.done) H.classList.add('tt-done');
-    try {
-      toast(L(['Знакомство всегда ждёт вас в профиле', 'The tour is always waiting in your profile']))
-    } catch (e) { TW.swallow(e, '34-tour') }
+    if (!(opt && opt.done)) {
+      try {
+        toast(L(['Знакомство всегда ждёт вас в профиле', 'The tour is always waiting in your profile']))
+      } catch (e) { TW.swallow(e, '34-tour') }
+    }
   }
 
   function confetti() {
@@ -41164,6 +41966,10 @@ html.tt-on #toast {
     try {
       await c.run(h);
       if (h.dead()) return;
+      {
+        const p = q('p');
+        if (!p.firstChild.textContent && !p.lastChild.textContent && S.lastTxt) p.firstChild.textContent = S.lastTxt
+      }
       R.classList.remove('q', 'ptr', 'pd', 'hd');
       nx.disabled = false;
       nx.classList.add('rdy');
@@ -41251,8 +42057,18 @@ html.tt-on #toast {
       x = Math.max(8, Math.min(vw - cw - 8, x));
       y = Math.max(st + 6, Math.min(vh - ch - sb - 6, y));
       const px = parseFloat(CAP.style.left) || 0, py = parseFloat(CAP.style.top) || 0;
-      if (Math.abs(px - x) > .8) CAP.style.left = x.toFixed(1) + 'px';
-      if (Math.abs(py - y) > .8) CAP.style.top = y.toFixed(1) + 'px';
+      if (S.place > 0) {
+        /* окно ещё спрятано: ставим его на место мгновенно, чтобы при появлении оно не «ехало» */
+        CAP.style.transition = 'top 0s,left 0s,opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)';
+        CAP.style.left = x.toFixed(1) + 'px';
+        CAP.style.top = y.toFixed(1) + 'px';
+        if (--S.place === 0) setTimeout(() => {
+          if (CAP) CAP.style.transition = ''
+        }, 80)
+      } else {
+        if (Math.abs(px - x) > .8) CAP.style.left = x.toFixed(1) + 'px';
+        if (Math.abs(py - y) > .8) CAP.style.top = y.toFixed(1) + 'px'
+      }
     } catch (e) { TW.swallow(e, '34-tour') }
   }
 
@@ -41331,6 +42147,17 @@ html.tt-on #toast {
       setTimeout(() => start(), 800)
     })
   }
+  /* вернулись из фона, а страница сама прокрутилась вниз: поднимаем её наверх, чтобы кнопки были на виду */
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !S.on) return;
+    if (window.scrollY > 1) {
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } catch (e) {
+        window.scrollTo(0, 0)
+      }
+    }
+  });
   window.TWTour = {
     dbg: () => ({ d: S.dbg, mine: S.mine }),
     start: () => start(),
