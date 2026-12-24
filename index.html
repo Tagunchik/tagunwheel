@@ -273,6 +273,12 @@ TW.swallow = function(e, where) {
         if (!m.has(id)) return;
         const mn = TW.rafMin || 0;
         if (!mn || ts === acc || ts - acc >= mn) {
+          /* каждый новый кадр анимаций сообщается регулятору производительности (он сам решает, когда облегчать эффекты) */
+          if (ts !== acc && TW.frameHook) {
+            try {
+              TW.frameHook(ts)
+            } catch (e) { TW.swallow(e, '02-raf-limiter') }
+          }
           acc = ts;
           m.delete(id);
           cb(ts)
@@ -12994,7 +13000,7 @@ try {
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.98</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.99</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -15142,9 +15148,17 @@ const PG = (() => {
   let lvl = PERF_TIER >= 2 ? 3 : ((PERF_TIER >= 1 || coarse) ? 1 : 0);
   try {
     const s = localStorage.getItem('tw_fx');
-    if (s !== null && +s >= 0 && +s <= 3) lvl = Math.max(PERF_TIER >= 2 ? 3 : 0, Math.min(+s, 1))
+    if (s !== null && +s >= 0 && +s <= 3) lvl = Math.max(PERF_TIER >= 2 ? 3 : 0, lvl, Math.min(+s, 2))
   } catch (e) { TW.swallow(e, '03-performance-governor') }
-  const P = { lvl, coarse };
+  const P = { lvl, coarse, floor: 0 };
+  /* результат калибровки хранится: слабое устройство не должно каждый запуск заново «учиться» на лагах */
+  try {
+    const cs = JSON.parse(localStorage.getItem('tw_fxc') || 'null');
+    if (cs && cs.v === 1 && Date.now() - cs.t < 14 * 864e5 && cs.l >= 0 && cs.l <= 3) {
+      P.floor = cs.l;
+      P.lvl = Math.max(P.lvl, cs.l)
+    }
+  } catch (e) { TW.swallow(e, '03-performance-governor') }
   let ema = 0, acc = 0, last = 0, upAt = 0, calmAt = 0, calm = 0;
   P.apply = () => {
     try {
@@ -15153,7 +15167,8 @@ const PG = (() => {
       c.add('fx-' + P.lvl);
       TW.fxLvl = P.lvl;
       TW.rafMin = P.lvl >= 2 ? 29 : (coarse ? 14 : 0);
-      if (coarse || P.lvl >= 2) localStorage.setItem('tw_fx', String(P.lvl))
+      if (coarse || P.lvl >= 2) localStorage.setItem('tw_fx', String(P.lvl));
+      if (TW.cometLevel) TW.cometLevel()
     } catch (e) { TW.swallow(e, '03-performance-governor') }
   };
   P.tick = (now) => {
@@ -15172,7 +15187,7 @@ const PG = (() => {
     }
     else if (ema < .04) {
       calm += 400;
-      if (calm > 9000 && P.lvl > (PERF_TIER >= 2 ? 3 : 0) && now - upAt > 9000) {
+      if (calm > 9000 && P.lvl > Math.max(P.floor, PERF_TIER >= 2 ? 3 : 0) && now - upAt > 9000) {
         P.lvl--;
         calm = 0;
         P.apply()
@@ -15181,6 +15196,53 @@ const PG = (() => {
     else calm = 0;
   };
   P.apply();
+  /* быстрая проверка мощности устройства (около 0,1 с, один раз в две недели): по ней сразу выбирается уровень красоты, и первые же анимации идут плавно */
+  P.calibrate = () => {
+    try {
+      const bench = () => {
+        const a = new Float64Array(4096);
+        let s = 0;
+        for (let k = 0; k < 60; k++) for (let i = 0; i < 4096; i++) {
+          a[i] = Math.sin(i * .37 + k) * Math.sqrt(i + 1);
+          s += a[i]
+        }
+        const c = document.createElement('canvas');
+        c.width = c.height = 256;
+        const x = c.getContext('2d');
+        for (let i = 0; i < 30; i++) {
+          const g = x.createLinearGradient(0, 0, 256, 256);
+          g.addColorStop(0, '#fff');
+          g.addColorStop(1, '#000');
+          x.fillStyle = g;
+          x.fillRect(0, 0, 256, 256)
+        }
+        x.getImageData(0, 0, 8, 8);
+        return s
+      };
+      const r = [];
+      for (let i = 0; i < 5; i++) {
+        const t0 = performance.now();
+        bench();
+        r.push(performance.now() - t0)
+      }
+      r.sort((a, b) => a - b);
+      const T = r[2], l = T < 16 ? 0 : (T < 30 ? 2 : 3);
+      localStorage.setItem('tw_fxc', JSON.stringify({ v: 1, t: Date.now(), l, T: Math.round(T) }));
+      P.floor = l;
+      TW.fxBench = Math.round(T);
+      if (l > P.lvl) {
+        P.lvl = l;
+        P.apply()
+      }
+    } catch (e) { TW.swallow(e, '03-performance-governor') }
+  };
+  TW.frameHook = P.tick;
+  try {
+    const cs = JSON.parse(localStorage.getItem('tw_fxc') || 'null');
+    if (!(cs && cs.v === 1 && Date.now() - cs.t < 14 * 864e5)) setTimeout(() => {
+      if (document.visibilityState === 'visible') P.calibrate()
+    }, 2600)
+  } catch (e) { TW.swallow(e, '03-performance-governor') }
   return P
 })();
 function INTRO_CAP() {
@@ -15513,7 +15575,8 @@ function changeLang(code, opts) {
       ov.classList.add('lang-old');
       document.body.appendChild(ov);
       ovIn = ov.firstChild
-    } else {
+    } else if ((TW.fxLvl || 0) < 3) {
+      /* на очень слабых устройствах копию старого вида не строим */
       ov = buildOldOverlay(CUR_THEME);
       ov.classList.add('lang-old');
       ov.querySelectorAll('#langPop,.lang-pop').forEach(n => n.remove());
@@ -17018,6 +17081,8 @@ function logoBase(el, cs) {
 
 function logoF(lg, val, p) {
   const s = lg.el.style;
+  /* на слабых устройствах фильтр логотипа без дорогих теней и контраста (они пересчитываются каждый кадр) */
+  if ((TW.fxLvl || 0) >= 2 && typeof val === 'string') val = val.replace(/\s*drop-shadow\([^)]*\)/g, '').replace(/\s*contrast\([^)]*\)/g, '');
   if (lg.dead) {
     if (p == null) {
       s.setProperty('filter', val, 'important');
@@ -17199,14 +17264,17 @@ function changeTheme(id) {
     apply2()
   };
   try {
-    try {
-      ov = buildOldOverlay(old);
-      document.body.appendChild(ov);
-      ovScrollApply(ov);
-      ovIn = ov.firstChild
-    } catch (e) {
-      ov = null;
-      console.warn('theme overlay', e)
+    /* на очень слабых устройствах (уровень fx-3) копию «старого вида» не строим: тема переключается мягким растворением, палочка всё равно пробегает */
+    if ((TW.fxLvl || 0) < 3) {
+      try {
+        ov = buildOldOverlay(old);
+        document.body.appendChild(ov);
+        ovScrollApply(ov);
+        ovIn = ov.firstChild
+      } catch (e) {
+        ov = null;
+        console.warn('theme overlay', e)
+      }
     }
     try {
       const _sb = Math.max(0, Math.round(innerWidth - document.documentElement.clientWidth));
@@ -18462,7 +18530,7 @@ if (IN_TG) {
 /* ====================================================================
  *  Версия, настройки по умолчанию и состояние приложения (state)
  * ==================================================================== */
-const BUILD = '0.47.98';
+const BUILD = '0.47.99';
 function paintBuild() {
   const el = $('buildTag');
   if (el) el.textContent = tf('TAGUNWHEEL · сборка {0}', BUILD)
@@ -26070,7 +26138,7 @@ function flyPieces(g, geo) {
             playPuff()
           }
           const sx = K.x0 + p.cl.x + ox, sy = K.y0 + p.cl.y + oy;
-          for (let s = 0; s < (LITE ? 4 : 7); s++) {
+          for (let s = 0; s < ((TW.fxLvl || 0) >= 3 ? 1 : ((TW.fxLvl || 0) >= 2 ? 2 : (LITE ? 4 : 7))); s++) {
             const a = rnd(0, TAU), v = rnd(.15, .5) * big;
             sparks.push({
               x: sx,
@@ -26337,7 +26405,7 @@ function flyIn(g, geo) {
   const sparks = [], t0 = performance.now();
   let last = t0, lastLand = -999, puffs = 0, wNeedF = false;
   const spark = (x, y, vx, vy, life, r) => {
-    if (sparks.length < 220 && !(TW.bx && TW.bx.nospark)) sparks.push({ x, y, vx, vy, life, age: 0,
+    if (sparks.length < ((TW.fxLvl || 0) >= 3 ? 60 : ((TW.fxLvl || 0) >= 2 ? 110 : 220)) && !(TW.bx && TW.bx.nospark)) sparks.push({ x, y, vx, vy, life, age: 0,
         r })
   };
   const step = () => {
@@ -29650,6 +29718,11 @@ addEventListener('keydown', e => {
   try {
     const ro = new ResizeObserver(() => {
       if (frozen()) return;
+      /* пока идёт смена языка/темы, размеры меняются каждый кадр: пересчитаем один раз по её окончании */
+      if (_busy()) {
+        _wait();
+        return
+      }
       const s = sig();
       if (s !== lastSig) {
         lastSig = s;
@@ -29669,7 +29742,8 @@ addEventListener('keydown', e => {
   const bTick = () => {
     bT = 0;
     if (busyNow()) {
-      const s = nm.textContent + '|' + innerWidth + '|' + sig();
+      /* при смене языка ширины меняются каждый кадр: итоговый пересчёт сделает выход из busy (см. ниже) */
+      const s = LANG_BUSY ? bSig : nm.textContent + '|' + innerWidth + '|' + sig();
       if (s !== bSig) {
         bSig = s;
         fit(true)
@@ -29678,13 +29752,17 @@ addEventListener('keydown', e => {
     }
   };
   try {
+    let wasBusy = false;
     const mo = new MutationObserver(() => {
       if (busyNow()) {
+        wasBusy = true;
         if (!bT) {
           bSig = '';
           bT = setTimeout(bTick, 0)
         }
-      } else {
+      } else if (wasBusy) {
+        /* пересчёт нужен только на выходе из «занято»; обычные смены классов (их много во время анимаций) его не вызывают */
+        wasBusy = false;
         clearTimeout(bT);
         bT = 0;
         fit(true);
@@ -29770,6 +29848,8 @@ function fitWinWord() {
   }
   const D = 11000, STEP = 52;
   let an = [];
+  /* сколько звеньев кометы живёт на текущем уровне эффектов */
+  const limit = () => (TW.fxLvl || 0) >= 3 ? 0 : ((TW.fxLvl || 0) >= 2 ? 6 : segs.length);
   const start = () => {
     an.forEach(a => {
       try {
@@ -29778,7 +29858,10 @@ function fitWinWord() {
     });
     an = [];
     const t = (document.timeline && document.timeline.currentTime) || performance.now();
+    const lim = limit();
     segs.forEach((b, k) => {
+      b.style.display = k < lim ? '' : 'none';
+      if (k >= lim) return;
       try {
         const a = b.animate([{ offsetDistance: '0%' }, { offsetDistance: '100%' }], { duration: D, iterations: Infinity,
             easing: 'linear' });
@@ -29786,9 +29869,17 @@ function fitWinWord() {
         an.push(a)
       } catch (_) { TW.swallow(_, '27-comet') }
     });
-    ring.style.visibility = 'hidden';
-    void ring.offsetWidth;
-    ring.style.visibility = '';
+    if (lim) {
+      ring.style.visibility = 'hidden';
+      void ring.offsetWidth;
+      ring.style.visibility = ''
+    }
+  };
+  /* смена уровня эффектов: только пересобрать звенья (без сброса цветов и принудительных раскладок) */
+  TW.cometLevel = () => {
+    try {
+      if (an.length !== limit()) start()
+    } catch (_) { TW.swallow(_, '27-comet') }
   };
   start();
   /* после смены темы Safari иногда оставляет у кометы старый цвет: сбрасываем свечение и цвет её звеньев и запускаем заново */
@@ -29808,7 +29899,7 @@ function fitWinWord() {
   };
   const check = () => {
     if (TW.idle || TW.gatePaused) return;
-    if (an.length !== segs.length || an.some(a => a.playState !== 'running')) start()
+    if (an.length !== limit() || an.some(a => a.playState !== 'running')) start()
   };
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && !TW.idle) {
@@ -38095,8 +38186,25 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
 
   try {
+    /* во время смены языка/темы текст подзаголовка меняется каждый кадр: пересчитываем один раз после, а не на каждое изменение (раньше это съедало заметную часть кадра) */
+    var pend = 0;
+    var busyNow = function() {
+      try {
+        return !!(window.__dtBusy || (typeof LANG_BUSY !== 'undefined' && LANG_BUSY) || (typeof THEME_BUSY !== 'undefined' && THEME_BUSY))
+      } catch (e) {
+        return false
+      }
+    };
+    var later = function() {
+      pend = 0;
+      if (busyNow()) {
+        pend = setTimeout(later, 250);
+        return
+      }
+      fit()
+    };
     new MutationObserver(function() {
-      setTimeout(fit, 0)
+      if (!pend) pend = setTimeout(later, 0)
     }).observe(d, { childList: true, characterData: true, subtree: true })
   } catch (e) { TW.swallow(e, '23-subheading-fit') }
   addEventListener('resize', function() {
@@ -39854,6 +39962,37 @@ html.tt-on #toast {
   border-color: transparent;
 }
 
+
+/* ===== уровни производительности (html.fx-0 … fx-3 ставит регулятор в 03-performance-governor.js) =====
+   fx-2 — слабое устройство: без размытия «стекла» за окнами и без вечных украшений, комета короче;
+   fx-3 — очень слабое: ещё и комета выключена. Движение и смысл интерфейса те же, урезана только «краса». */
+html.fx-2 *,
+html.fx-2 *::before,
+html.fx-2 *::after {
+  -webkit-backdrop-filter: none!important;
+  backdrop-filter: none!important;
+}
+
+html.fx-2 .soon-dot,
+html.fx-2 #soonBtn,
+html.fx-2 #soonRow,
+html.fx-2 .mus-off,
+html.fx-2 .nw-ico,
+html.fx-2 .ta-avbox,
+html.fx-2 #twAuth .au-orb,
+html.fx-2 #twAuth .au-ring {
+  animation: none!important;
+}
+
+html.fx-3 .wh-ring,
+html.fx-3 #twAuth .au-emb,
+html.fx-3 #twAuth .au-ver {
+  animation: none!important;
+}
+
+html.fx-3 .wh-ring {
+  display: none!important;
+}
 </style>
 <!-- [33] ЗНАКОМСТВО С TAGUNWHEEL (интерактивный тур) -->
 <script>
