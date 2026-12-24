@@ -13000,7 +13000,7 @@ try {
 </div>
 <button class="small dock" id="dockBtn" type="button" title="Потяни, чтобы переставить · тап открывает панель" aria-label="Меню">☰</button>
 </main>
-<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.101</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
+<footer><span id="buildTag">TAGUNWHEEL · сборка 0.47.103</span><span>Колёса хранятся на этом устройстве и в вашем аккаунте.</span></footer>
 <div class="modal ex-modal" id="exModal" aria-hidden="true"><div class="ex-dim" id="exDim"></div><div class="ex-spacer"></div><div class="ex-stage" id="exStage"><div class="modal-card ex-card" role="dialog" aria-modal="true" aria-labelledby="exTitle" data-nt><div class="ex-blur" aria-hidden="true"><i style="--b:1.1px;--f:48%;--e:84%"></i><i style="--b:2.8px;--f:32%;--e:68%"></i><i style="--b:6px;--f:16%;--e:52%"></i><i style="--b:11px;--f:0%;--e:36%"></i></div><div class="ex-head" id="exHead"><div class="ex-grab"></div><div class="ex-head-row"><div><h2 id="exTitle"></h2><p id="exSub"></p></div><button type="button" class="ex-x" id="exClose">✕</button></div></div><div class="ex-grid" id="exGrid"></div></div></div></div>
 <div class="ask" id="ask"><div class="ask-card"><p id="askText"></p><div class="ask-actions"><button id="askNo">Отмена</button><button class="danger" id="askYes">Подтвердить</button></div></div></div>
 </div>
@@ -14175,6 +14175,16 @@ const TRT = {
   "Дождитесь окончания прокрута": ["Wait for the spin to finish", "Attendez la fin de la rotation", "Espera a que termine el giro",
       "Warte, bis die Drehung beendet ist", "Attendi la fine della rotazione", "请等待旋转结束", "回転が終わるまでお待ちください", "회전이 끝날 때까지 기다려 주세요",
       "انتظر حتى ينتهي الدوران"],
+  "Анимации ограничены до 30 кадров/с — вероятно, включён режим энергосбережения. Для максимальной плавности выключите его.": ["Animations are limited to 30 fps — Low Power Mode is probably on. Turn it off for maximum smoothness.",
+      "Les animations sont limitées à 30 i/s — le mode économie d'énergie est probablement activé. Désactivez-le pour une fluidité maximale.",
+      "Las animaciones están limitadas a 30 fps: probablemente el modo de bajo consumo está activado. Desactívalo para la máxima fluidez.",
+      "Animationen sind auf 30 FPS begrenzt – wahrscheinlich ist der Stromsparmodus aktiv. Schalte ihn für maximale Flüssigkeit aus.",
+      "Le animazioni sono limitate a 30 fps: probabilmente è attiva la modalità risparmio energetico. Disattivala per la massima fluidità.",
+      "动画被限制在 30 帧/秒——可能开启了低电量模式。关闭它可获得最流畅的体验。",
+      "アニメーションが30fpsに制限されています。低電力モードがオンの可能性があります。最高の滑らかさにはオフにしてください。",
+      "애니메이션이 30fps로 제한되어 있습니다. 저전력 모드가 켜져 있을 수 있습니다. 최대한 부드럽게 쓰려면 꺼 주세요.",
+      "الرسوم المتحركة محدودة بـ 30 إطارًا في الثانية، ربما بسبب تفعيل وضع توفير الطاقة. أوقفه للحصول على أقصى سلاسة."],
+  "Понятно": ["Got it", "Compris", "Entendido", "Verstanden", "Capito", "知道了", "了解", "확인", "حسنًا"],
   "Изменения сохранены": ["Changes saved", "Modifications enregistrées", "Cambios guardados", "Änderungen gespeichert",
       "Modifiche salvate", "更改已保存", "変更を保存しました", "변경 사항이 저장되었습니다", "تم حفظ التغييرات"],
   "Изменить сектор": ["Edit sector", "Modifier le secteur", "Editar sector", "Sektor bearbeiten", "Modifica settore",
@@ -15179,7 +15189,7 @@ const PG = (() => {
     const dt = last ? now - last : 0;
     last = now;
     if (dt <= 0 || dt > 400 || now < 1800) return;
-    const tgt = Math.max(16.7, TW.rafMin || 0), bad = dt > tgt * 1.55 + 5 ? 1 : 0;
+    const tgt = Math.max(TW.lpm ? 33.4 : 16.7, TW.rafMin || 0), bad = dt > tgt * 1.55 + 5 ? 1 : 0;
     ema = ema * .92 + bad * .08;
     if (now - acc < 400) return;
     acc = now;
@@ -15200,6 +15210,65 @@ const PG = (() => {
     else calm = 0;
   };
   P.apply();
+  /* режим энергосбережения iOS режет кадры до 30 (это делает система, обойти нельзя): замечаем это по реальному интервалу кадров и облегчаем эффекты, чтобы ровные 30 кадров не проседали */
+  {
+    const base = () => PERF_TIER >= 2 ? 3 : ((PERF_TIER >= 1 || coarse) ? 1 : 0);
+    let byLpm = false, skips = 0;
+    const sample = done => {
+      const d = [];
+      let prev = 0;
+      const f = ts => {
+        if (prev) {
+          const x = ts - prev;
+          if (x < 250) d.push(x)
+        }
+        prev = ts;
+        if (d.length < 36 && document.visibilityState === 'visible') requestAnimationFrame(f);
+        else done(d)
+      };
+      requestAnimationFrame(f)
+    };
+    const probe = () => {
+      let skip = document.hidden || TW.idle || window.__dtBusy;
+      try {
+        skip = skip || LANG_BUSY || THEME_BUSY || spinning || document.documentElement.classList.contains('lang-busy')
+      } catch (e) { TW.swallow(e, '03-performance-governor') }
+      if (skip) {
+        /* пользователь занят анимацией: пробуем ещё раз чуть позже, не дожидаясь общего интервала */
+        if (++skips < 8) setTimeout(probe, 3000);
+        return
+      }
+      skips = 0;
+      sample(d => {
+        if (d.length < 24) {
+          if (++skips < 8) setTimeout(probe, 3000);
+          return
+        }
+        d.sort((a, b) => a - b);
+        const med = d[d.length >> 1], now = med > 28 && med < 45;
+        if (now && !TW.lpm) {
+          TW.lpm = true;
+          document.documentElement.classList.add('lpm');
+          if (P.lvl < 2) {
+            P.lvl = 2;
+            byLpm = true;
+            P.apply()
+          }
+        }
+        else if (!now && TW.lpm && med < 24) {
+          TW.lpm = false;
+          document.documentElement.classList.remove('lpm');
+          if (byLpm && P.lvl === 2) {
+            P.lvl = base();
+            P.apply()
+          }
+          byLpm = false
+        }
+      })
+    };
+    setTimeout(probe, 2800);
+    setInterval(probe, 15000)
+  }
   /* быстрая проверка мощности устройства (около 0,1 с, один раз в две недели): по ней сразу выбирается уровень красоты, и первые же анимации идут плавно */
   P.calibrate = () => {
     try {
@@ -18527,7 +18596,7 @@ if (IN_TG) {
 /* ====================================================================
  *  Версия, настройки по умолчанию и состояние приложения (state)
  * ==================================================================== */
-const BUILD = '0.47.101';
+const BUILD = '0.47.103';
 function paintBuild() {
   const el = $('buildTag');
   if (el) el.textContent = tf('TAGUNWHEEL · сборка {0}', BUILD)
@@ -34157,6 +34226,81 @@ try {
   TW.idleWake = wake;
   TW.idleSleep = sleep;
 })();
+/* ===== подсказка про режим энергосбережения: показываем один раз за сеанс, ненадолго, и только когда пользователь ничем не занят ===== */
+(function() {
+  const MSG = 'Анимации ограничены до 30 кадров/с — вероятно, включён режим энергосбережения. Для максимальной плавности выключите его.', OK = 'Понятно', KEY = 'tw_lpm_off', SES = 'tw_lpm_seen';
+  let el = null, hideT = 0, tries = 0;
+  const muted = () => {
+    try {
+      const t = +localStorage.getItem(KEY) || 0;
+      return Date.now() - t < 14 * 864e5
+    } catch (e) {
+      return false
+    }
+  };
+  const seen = () => {
+    try {
+      return !!sessionStorage.getItem(SES)
+    } catch (e) {
+      return false
+    }
+  };
+  const calm = () => {
+    const c = document.documentElement.classList;
+    if (c.contains('tw-gate-on') || c.contains('tt-on') || c.contains('theme-busy') || c.contains('lang-busy')) return false;
+    /* окна, приглашение в тур и любые затемнения поверх страницы — тоже «занято» */
+    if (document.querySelector('#exModal.open,#modal.open,#ask.open,#settingsModal.open,#twTourOffer')) return false;
+    try {
+      if (THEME_BUSY || LANG_BUSY || spinning) return false
+    } catch (e) { TW.swallow(e, '36-lpm-notice') }
+    return !document.hidden && !TW.idle
+  };
+  const hide = () => {
+    clearTimeout(hideT);
+    if (!el) return;
+    const n = el;
+    el = null;
+    n.classList.remove('show');
+    setTimeout(() => n.remove(), 400)
+  };
+  const show = () => {
+    try {
+      sessionStorage.setItem(SES, '1')
+    } catch (e) { TW.swallow(e, '36-lpm-notice') }
+    el = document.createElement('div');
+    el.className = 'lpm-note';
+    el.setAttribute('role', 'status');
+    if (typeof LANG !== 'undefined' && LANG === 'ar') el.dir = 'rtl';
+    const tx = document.createElement('span');
+    tx.textContent = tr(MSG);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = tr(OK);
+    b.addEventListener('click', () => {
+      try {
+        localStorage.setItem(KEY, String(Date.now()))
+      } catch (e) { TW.swallow(e, '36-lpm-notice') }
+      hide()
+    });
+    el.append(tx, b);
+    document.body.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el && el.classList.add('show')));
+    hideT = setTimeout(hide, 14000)
+  };
+  setInterval(() => {
+    if (el && !TW.lpm) {
+      hide();
+      return
+    }
+    if (el || !TW.lpm || seen() || muted()) return;
+    if (!calm()) return;
+    /* ждём, пока пользователь спокойно смотрит на экран (два замера подряд) */
+    if (++tries >= 2) {
+      tries = 0;
+      show()
+    }
+  }, 2000)
+})();
 </script>
 <!-- [17] Регистрация service worker (работа офлайн) -->
 <script>
@@ -39989,6 +40133,44 @@ html.fx-3 #twAuth .au-ver {
 
 html.fx-3 .wh-ring {
   display: none!important;
+}
+
+/* подсказка про режим энергосбережения (36-lpm-notice.js) */
+.lpm-note {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(92 * var(--u-vw));
+  padding: 10px 12px 10px 16px;
+  border-radius: 14px;
+  background: rgb(var(--c-eaffd5));
+  color: rgb(var(--c-18240f));
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: opacity .3s, transform .3s;
+}
+
+.lpm-note.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.lpm-note button {
+  flex: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 900;
+  background: rgb(var(--c-18240f));
+  color: rgb(var(--c-eaffd5));
 }
 </style>
 <!-- [33] ЗНАКОМСТВО С TAGUNWHEEL (интерактивный тур) -->
